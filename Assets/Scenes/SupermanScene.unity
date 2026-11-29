@@ -28559,14 +28559,14 @@ RectTransform:
   m_GameObject: {fileID: 1018793360}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 13.346626, y: 3.2225723, z: 3.2397542}
+  m_LocalScale: {x: 13.346626, y: 3.3659768, z: 3.2397542}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1149132776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -217, y: -366}
+  m_AnchoredPosition: {x: -217, y: -369}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1018793362
@@ -28596,7 +28596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.98039216}
+  m_Color: {r: 0.802935, g: 0.0412938, b: 0, a: 0.972549}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -31524,7 +31524,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1115281915
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31633,7 +31633,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   tvFlashColor: {r: 0, g: 0, b: 0, a: 0.9}
   tvFlashMaterial: {fileID: 0}
-  tvWhiteFadeDuration: 5
+  tvWhiteFadeDuration: 2
   tvWhiteFadeCurve:
     serializedVersion: 2
     m_Curve:
@@ -33048,7 +33048,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1167822680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33076,7 +33076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.98039216}
+  m_Color: {r: 0.8039216, g: 0, b: 0, a: 0.972549}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -33110,14 +33110,14 @@ RectTransform:
   m_GameObject: {fileID: 1167822679}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 8.12, y: 2.82, z: 2.8895}
+  m_LocalScale: {x: 8.12, y: 2.867094, z: 2.8895}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1471085946}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 29, y: -356.2}
+  m_AnchoredPosition: {x: 28, y: -352}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1168249947
@@ -37628,7 +37628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.98039216}
+  m_Color: {r: 0.8039216, g: 0, b: 0, a: 0.972549}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -37662,7 +37662,7 @@ RectTransform:
   m_GameObject: {fileID: 1300136942}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 13.08, y: 2.4, z: 2.8895}
+  m_LocalScale: {x: 13.153248, y: 2.4805117, z: 2.8895}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 539514585}
@@ -58111,7 +58111,7 @@ MonoBehaviour:
   errorDisplaySeconds: 0.2
   keyPressVisualSeconds: 0.12
   minDigits: 8
-  maxDigits: 80
+  maxDigits: 10
   useRealPhoneFormats: 1
   dashChance: 0.7
   starCodeChance: 0.25
