@@ -32,6 +32,9 @@ public class IntroCutscene : MonoBehaviour
     [Tooltip("Game UI (RectTransform). Placed below its normal position when the scene loads")]
     [SerializeField] private RectTransform gameUI;
 
+    [Tooltip("GameObject with the MusicSoundManager script. PlayPlayerDrop() is called when the Player starts falling")]
+    [SerializeField] private GameObject musicSoundManager;
+
     [Tooltip("Play the cutscene automatically when the scene loads. If off, call PlayIntro() from another script")]
     [SerializeField] private bool playOnStart = true;
 
@@ -339,6 +342,12 @@ public class IntroCutscene : MonoBehaviour
         // 1. Player falls from the sky to the start position (camera stays still)
         if (player != null)
         {
+            // Play the drop sound on MusicSoundManager as the fall starts
+            if (musicSoundManager != null)
+            {
+                musicSoundManager.SendMessage("PlayPlayerDrop", SendMessageOptions.RequireReceiver);
+            }
+
             Tween drop = player.DOMove(playerLandPos, dropDuration).SetEase(dropCurve).SetId(this);
             yield return drop.WaitForCompletion();
 

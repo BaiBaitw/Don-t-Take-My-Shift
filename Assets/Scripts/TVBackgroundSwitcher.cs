@@ -8,7 +8,7 @@ using UnityEngine.Video;
 ///           -> swap to the other Quad -> ScaleX expands back -> ScaleY expands back.
 /// The closer the image gets to a thin line, the closer it gets to pure white.
 ///
-/// Auto mode: follows GameState.SupermanSelected (true = Quad B, false = Quad A).
+/// Auto mode: follows MenuManager.SupermanSelected (true = Quad B, false = Quad A).
 /// It only looks at the CURRENT value, so rapid toggling can never desync it:
 ///   - If the value flips back while waiting for the video to prepare, the switch is cancelled.
 ///   - At the white-dot moment it re-checks the value; if it flipped back, it reopens
@@ -24,10 +24,14 @@ public class TVBackgroundSwitcher : MonoBehaviour
     [SerializeField] private VideoPlayer quadB;
 
     [Header("Auto Switching")]
-    [Tooltip("Follow GameState.SupermanSelected automatically (true = Quad B, false = Quad A)")]
+    [Tooltip("Follow MenuManager.SupermanSelected automatically (true = Quad B, false = Quad A)")]
     [SerializeField] private bool followSupermanSelected = true;
     [Tooltip("Only used when auto switching is off: show Quad A first (otherwise Quad B)")]
     [SerializeField] private bool startWithA = true;
+
+    [Header("Sound")]
+    [Tooltip("GameObject with the MenuManager script (plays TV turn-off / turn-on sounds)")]
+    [SerializeField] private MenuManager menuManager;
 
     [Header("Animation Durations (seconds)")]
     [SerializeField] private float shrinkYDuration = 0.18f;
@@ -79,6 +83,9 @@ public class TVBackgroundSwitcher : MonoBehaviour
         // If using Material Override, make the VideoPlayer write into our material instance
         SetupOverrideTarget(quadA);
         SetupOverrideTarget(quadB);
+
+        if (menuManager == null)
+            Debug.LogWarning("[TVBackgroundSwitcher] MenuManager is not assigned; TV switch sounds will not play.", this);
 
         // Start directly on the correct Quad (no animation)
         current = followSupermanSelected ? DesiredQuad() : (startWithA ? quadA : quadB);
@@ -153,6 +160,9 @@ public class TVBackgroundSwitcher : MonoBehaviour
 
         Vector3 curScale = OriginalScale(current);
 
+        // Turning the background off
+        if (menuManager != null) menuManager.PlayTVSwitchTurnOffSound();
+
         // 1. Current: shrink ScaleY to ~0 while fading to white
         yield return Animate(shrinkYDuration, t =>
         {
@@ -187,6 +197,9 @@ public class TVBackgroundSwitcher : MonoBehaviour
 
         if (holdDuration > 0f) yield return Wait(holdDuration);
 
+        // Turning the background on (also when reopening the same Quad)
+        if (menuManager != null) menuManager.PlayTVSwitchTurnOnSound();
+
         // 4. Expand ScaleX back to original (still a white line)
         yield return Animate(expandXDuration, t =>
         {
@@ -214,7 +227,6 @@ public class TVBackgroundSwitcher : MonoBehaviour
 
     // ---------------- Helpers ----------------
 
-    // TODO: replace GameState with the class that actually holds SupermanSelected
     private VideoPlayer DesiredQuad() => MenuManager.SupermanSelected ? quadB : quadA;
 
     private void ResetVisuals()

@@ -537,6 +537,7 @@ GameObject:
   - component: {fileID: 8161594295978059173}
   - component: {fileID: 3363741319620841441}
   - component: {fileID: 7428421279267803585}
+  - component: {fileID: 4724244442717180813}
   - component: {fileID: 1549529745263558273}
   - component: {fileID: 5611048132781359004}
   m_Layer: 0
@@ -639,6 +640,89 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4724244442717180813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8209618321318358955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2c17a9f4e3cbc459c71481103fddc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speakingSource: {fileID: 0}
+  walkingSource: {fileID: 0}
+  bossSpeaking:
+  - name: bossSpeaking1
+    clip: {fileID: 8300000, guid: ce94aff6de78ce24eb82e8ea3e85e5eb, type: 3}
+    volume: 1
+    offset: 0
+  - name: bossSpeaking2
+    clip: {fileID: 8300000, guid: 6f470d71024a03446aa5b1bdb5050214, type: 3}
+    volume: 1
+    offset: 0
+  - name: bossSpeaking3
+    clip: {fileID: 8300000, guid: 38daf95b18369ff4798d992c3a6c7d83, type: 3}
+    volume: 1
+    offset: 0
+  - name: bossSpeaking4
+    clip: {fileID: 8300000, guid: 33d112eaff8034045b8e4c86efaa62ef, type: 3}
+    volume: 1
+    offset: 0
+  - name: bossSpeaking5
+    clip: {fileID: 8300000, guid: f183092d97b25e94f9191edf87fce4e4, type: 3}
+    volume: 1
+    offset: 0
+  - name: bossSpeaking6
+    clip: {fileID: 8300000, guid: e9d97894cd62db54788deebe40b9819f, type: 3}
+    volume: 1
+    offset: 0
+  bossSpeakingForPass:
+  - name: BossSpeakingForPass1
+    clip: {fileID: 8300000, guid: 7c5e386c074efff429d384d691d5fedd, type: 3}
+    volume: 1
+    offset: 0
+  - name: BossSpeakingForPass2
+    clip: {fileID: 8300000, guid: 90acd8cfd4d5c2e4b949247979d6cbf6, type: 3}
+    volume: 1
+    offset: 0
+  avoidRepeat: 1
+  interruptPreviousSpeaking: 1
+  walking:
+    name: walking
+    clip: {fileID: 8300000, guid: ddbb83488e0e0894cb1fd02155ab0ff2, type: 3}
+    volume: 1
+    offset: 0
+  panRange: 1
+  edgeVolumeMultiplier: 1
+  panCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  useUnscaledTime: 0
+  testWalkDuration: 3
 --- !u!114 &1549529745263558273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -654,6 +738,7 @@ MonoBehaviour:
   stage: 0
   animator: {fileID: 7428421279267803585}
   gameManager: {fileID: 0}
+  bossSound: {fileID: 4724244442717180813}
   bossSpeechPrefab: {fileID: 4154840975195906037, guid: a370a8b60eae9df4a8e69ff45a3a10d3, type: 3}
   bossBubbleChatPrefab: {fileID: 5194055715634574214, guid: cb8d94d0a948aaf4fb79a06f33b199be, type: 3}
   blackGradientPrefab: {fileID: 1370402061553006608, guid: c8d7f468047e9a240be191b77ca2b4e8, type: 3}

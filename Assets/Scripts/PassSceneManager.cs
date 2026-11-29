@@ -15,12 +15,14 @@ using UnityEditor;
 /// Pass scene (shown after a level is cleared).
 ///
 /// Flow:
+///   0. On scene start: MusicSoundManager.PlayPassMusic().
 ///   1. Another scene calls PassSceneManager.LoadPassScene(level) (or SetIncomingLevel(level) and loads the scene itself).
 ///   2. Only that level's Player / Background are shown; the other five are hidden.
 ///      Boss: that level's Boss is shown. If it isn't assigned yet, the first assigned Boss is used instead.
 ///   3. Player Animator "Walk" = true, the Player walks in from the left edge of the screen to the Stop Point,
 ///      then "Walk" = false.
 ///   4. Boss Animator "WinSay" = true, and smallBubbleChat pops up from the bottom-right with a random line.
+///      BossSoundManager.PlayBossSpeakingForPass(Win Say Duration) plays for exactly as long as WinSay is true.
 ///   5. After Win Say Duration, "WinSay" = false. The bubble stays on screen.
 ///   6. After Return To Menu Delay, MenuManager.CompleteLevelAndReturn(level) is called.
 ///      The level is whichever of the six Player / Background objects is currently active
@@ -140,6 +142,14 @@ public class PassSceneManager : MonoBehaviour
     [SerializeField, Min(0f)] private float delayBeforeBossSay = 0.3f;
     [Tooltip("Seconds WinSay stays true. The bubble stays on screen afterwards")]
     [SerializeField, Min(0f)] private float winSayDuration = 3f;
+
+    [Header("Sound")]
+    [Tooltip("musicSoundManager (MusicSoundManager). Empty = found by name \"musicSoundManager\", then MusicSoundManager.Instance")]
+    [SerializeField] private MusicSoundManager musicSoundManager;
+    [Tooltip("bossSoundManager (BossSoundManager). Empty = found by name \"bossSoundManager\"")]
+    [SerializeField] private BossSoundManager bossSoundManager;
+    [Tooltip("Call PlayPassMusic() as soon as this scene starts")]
+    [SerializeField] private bool playPassMusicOnStart = true;
 
     [Header("Small Bubble Chat")]
     [Tooltip("smallBubbleChat Prefab (must have a Text / TextMeshPro on a child)")]
@@ -276,6 +286,7 @@ public class PassSceneManager : MonoBehaviour
     {
         EnsureLevelArray();
         if (worldCamera == null) worldCamera = Camera.main;
+        FindSoundManagers();
 
         for (int i = 0; i < LevelCount; i++)
         {
@@ -288,6 +299,8 @@ public class PassSceneManager : MonoBehaviour
     {
         LevelType level = hasPendingLevel ? pendingLevel : defaultLevel;
         hasPendingLevel = false;
+
+        if (playPassMusicOnStart) PlayPassMusic();
 
         if (playOnStart) Play(level);
         else ApplyLevelVisibility(level);
@@ -315,12 +328,28 @@ public class PassSceneManager : MonoBehaviour
 
         SetAnimBool(playerAnimator, walkParam, false);
         SetAnimBool(bossAnimator, winSayParam, false);
+        if (bossSoundManager != null) bossSoundManager.StopSpeaking();
 
         int idx = (int)CurrentLevel;
         if (levels != null && idx < levels.Length && levels[idx].player != null)
             levels[idx].player.transform.position = playerHomePositions[idx];
 
         CurrentPhase = "Idle";
+    }
+
+    /// <summary>Calls MusicSoundManager.PlayPassMusic().</summary>
+    public void PlayPassMusic()
+    {
+        MusicSoundManager music = Music();
+        if (music != null) music.PlayPassMusic();
+        else Debug.LogWarning("[PassSceneManager] MusicSoundManager not found; Pass music will not play.", this);
+    }
+
+    /// <summary>Calls BossSoundManager.PlayBossSpeakingForPass(Win Say Duration).</summary>
+    public void PlayBossSpeakingSound()
+    {
+        if (bossSoundManager != null) bossSoundManager.PlayBossSpeakingForPass(winSayDuration);
+        else Debug.LogWarning("[PassSceneManager] BossSoundManager not found; the Boss voice will not play.", this);
     }
 
     /// <summary>Pops a bubble with a random line right now (test).</summary>
@@ -440,6 +469,7 @@ public class PassSceneManager : MonoBehaviour
 
         CurrentPhase = "Boss Saying";
         SetAnimBool(bossAnimator, winSayParam, true);
+        PlayBossSpeakingSound();   // length = Win Say Duration, so the voice ends when WinSay turns false
         ShowBubble(PickLine());
         onBossSay.Invoke();
 
@@ -485,6 +515,42 @@ public class PassSceneManager : MonoBehaviour
     {
         if (transitionInstance != null) Destroy(transitionInstance);
         transitionInstance = null;
+    }
+
+    // ============================================================
+    //  Sound managers
+    // ============================================================
+    private void FindSoundManagers()
+    {
+        if (musicSoundManager == null)
+        {
+            GameObject go = FindByName("musicSoundManager");
+            if (go != null) musicSoundManager = go.GetComponent<MusicSoundManager>();
+        }
+        if (bossSoundManager == null)
+        {
+            GameObject go = FindByName("bossSoundManager");
+            if (go != null) bossSoundManager = go.GetComponent<BossSoundManager>();
+        }
+    }
+
+    /// <summary>The musicSoundManager in this scene, or MusicSoundManager.Instance. Null = no sound</summary>
+    private MusicSoundManager Music()
+    {
+        if (musicSoundManager != null) return musicSoundManager;
+        MusicSoundManager instance = MusicSoundManager.Instance;
+        return instance != null ? instance : null;   // Unity's null check, so a destroyed Instance counts as null
+    }
+
+    /// <summary>Searches this scene by name (hidden objects included).</summary>
+    private GameObject FindByName(string objName)
+    {
+        Scene scene = gameObject.scene;
+        if (!scene.IsValid() || !scene.isLoaded) return null;
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name == objName) return t.gameObject;
+        return null;
     }
 
     private static Canvas FindAnyCanvas()
@@ -879,6 +945,11 @@ public class PassSceneManagerEditor : Editor
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button("Show Bubble Only")) mgr.ShowBubbleNow();
             if (GUILayout.Button("Stop & Reset")) mgr.StopAndReset();
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Play Pass Music")) mgr.PlayPassMusic();
+            if (GUILayout.Button("Play Boss Speaking")) mgr.PlayBossSpeakingSound();
             EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.BeginHorizontal();

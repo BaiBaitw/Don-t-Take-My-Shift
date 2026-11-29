@@ -56,6 +56,16 @@ public class IllustratorGame : MonoBehaviour
     public CountdownBar countdownBar;
     [Tooltip("Value passed to CountdownBar.ApplyPenalty() on each mistake")]
     public float penaltyAmount = 1f;
+    [Tooltip("Optional: MusicSoundManager component; PlayError() is called each time the cursor leaves the path")]
+    public MusicSoundManager musicSoundManager;
+
+    [Header("Drawing Sound")]
+    [Tooltip("One of these two clips is picked at random and played from the start while the player is drawing; it stops when drawing stops")]
+    public AudioClip drawing1;
+    public AudioClip drawing2;
+    [Range(0f, 1f)] public float drawingVolume = 1f;
+    [Tooltip("Repeat the clip if the player keeps drawing longer than it lasts")]
+    public bool drawingLoop = true;
 
     [Header("Cursor")]
     [Tooltip("Custom mouse cursor for this level; leave empty to keep the system cursor. Set the image's Texture Type to Cursor")]
@@ -111,6 +121,8 @@ public class IllustratorGame : MonoBehaviour
     SupermanPlayerScript supermanPlayerScript;
     bool initialized;
     bool gameOver;
+    bool drawingMusicOn;
+    AudioSource drawingAudio;   // created at runtime to play drawing1 / drawing2
 
     /// <summary>Completion from 0 to 1, useful for a progress bar</summary>
     public float Progress01 => total > 0f ? progress / total : 0f;
@@ -127,6 +139,8 @@ public class IllustratorGame : MonoBehaviour
     {
         // Restore the system cursor when leaving this level
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+        StopDrawingMusic();
+        drawingMusicOn = false;
     }
 
     void Awake()
@@ -147,6 +161,9 @@ public class IllustratorGame : MonoBehaviour
             enabled = false;
             return;
         }
+
+        drawingAudio = gameObject.AddComponent<AudioSource>();
+        drawingAudio.playOnAwake = false;
 
         circleSprite = MakeCircleSprite();
         SetupUI(pathRoots[validPaths[0]]);
@@ -243,7 +260,12 @@ public class IllustratorGame : MonoBehaviour
     {
         ApplyAppearance();
         CheckGameOver();
-        if (gameOver || done) return;
+        if (!gameOver && !done) HandleInput();
+        SyncDrawingMusic();
+    }
+
+    void HandleInput()
+    {
         if (!ReadMouse(out Vector2 m, out bool down, out bool held, out bool up)) return;
 
         // 1. Press: drawing only starts near the progress marker
@@ -282,6 +304,7 @@ public class IllustratorGame : MonoBehaviour
             TriggerError();
             if (screenShake != null) screenShake.Shake();
             if (countdownBar != null) countdownBar.ApplyPenalty(penaltyAmount);
+            if (musicSoundManager != null) musicSoundManager.PlayError();
             if (playerScript != null) playerScript.PlayWrongAnimation();
             else if (supermanPlayerScript != null) supermanPlayerScript.PlayWrongAnimation();
             onPaused.Invoke();
@@ -348,6 +371,37 @@ public class IllustratorGame : MonoBehaviour
         ShowErrorRedbox(false);
         ResetDrawing();
         onNewPuzzle.Invoke();
+    }
+
+    // ---------- Drawing music ----------
+
+    /// <summary>
+    /// Starts a random drawing track (from the beginning) when drawing starts,
+    /// and stops it as soon as drawing stops for any reason.
+    /// </summary>
+    void SyncDrawingMusic()
+    {
+        if (drawing == drawingMusicOn) return;
+        drawingMusicOn = drawing;
+
+        StopDrawingMusic();
+        if (!drawing || drawingAudio == null) return;
+
+        AudioClip clip;
+        if (drawing1 != null && drawing2 != null) clip = Random.value < 0.5f ? drawing1 : drawing2;
+        else clip = drawing1 != null ? drawing1 : drawing2;
+        if (clip == null) return;
+
+        drawingAudio.clip = clip;
+        drawingAudio.volume = drawingVolume;
+        drawingAudio.loop = drawingLoop;
+        drawingAudio.time = 0f;   // always from the start
+        drawingAudio.Play();
+    }
+
+    void StopDrawingMusic()
+    {
+        if (drawingAudio != null) drawingAudio.Stop();
     }
 
     // ---------- Error feedback ----------

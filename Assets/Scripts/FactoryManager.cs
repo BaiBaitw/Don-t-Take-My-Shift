@@ -56,6 +56,10 @@ public class FactoryManager : MonoBehaviour
     private PlayerScript playerScript;
     private SupermanPlayerScript supermanPlayerScript;
 
+    [Header("Sound")]
+    [Tooltip("Drag in the musicSoundManager object (with the MusicSoundManager script attached)")]
+    public MusicSoundManager musicSoundManager;
+
     [Header("Screen Shake")]
     [Tooltip("ScreenShake component; the whole screen shakes on a wrong input")]
     public ScreenShake screenShake;
@@ -162,9 +166,22 @@ public class FactoryManager : MonoBehaviour
                        (pressedRight && !buttonIsLeft[currentIndex]);
 
         if (correct)
+        {
+            // Correct input sound: right = Rip, left = Tear
+            if (musicSoundManager != null)
+            {
+                if (pressedRight)
+                    musicSoundManager.PlayRip();
+                else
+                    musicSoundManager.PlayTear();
+            }
+
             OnCorrect();
+        }
         else
+        {
             ShowError();
+        }
     }
 
     // ================= Public API =================
@@ -316,6 +333,10 @@ public class FactoryManager : MonoBehaviour
         // Apply the time penalty for a wrong input
         if (countdownBar != null)
             countdownBar.ApplyPenalty();
+
+        // Play the error sound
+        if (musicSoundManager != null)
+            musicSoundManager.PlayError();
 
         // Play the player's wrong animation
         if (playerScript != null)

@@ -50,6 +50,8 @@ public class ScamManager : MonoBehaviour
     [SerializeField] private GameObject screenShakeObject;
     [Tooltip("Must have the playerScript script (falls back to supermanPlayerScript)")]
     [SerializeField] private GameObject Player;
+    [Tooltip("Must have the MusicSoundManager script (optional)")]
+    [SerializeField] private GameObject musicSoundManager;
 
     // --------------------------- Settings ---------------------------
     [Header("Display")]
@@ -111,6 +113,7 @@ public class ScamManager : MonoBehaviour
     private GameManager gameManager;
     private CountdownBar countdown;
     private ScreenShake screenShake;
+    private MusicSoundManager musicSound;
 
     // Player script found on Player, and its PlayWrongAnimation() method
     private Component playerComponent;
@@ -233,6 +236,7 @@ public class ScamManager : MonoBehaviour
         if (gameManagerObject != null) gameManager = gameManagerObject.GetComponent<GameManager>();
         if (countdownBar != null) countdown = countdownBar.GetComponent<CountdownBar>();
         if (screenShakeObject != null) screenShake = screenShakeObject.GetComponent<ScreenShake>();
+        if (musicSoundManager != null) musicSound = musicSoundManager.GetComponent<MusicSoundManager>();
         FindPlayerScript();
 
         if (phoneText == null) Debug.LogError("[ScamManager] No TextMeshPro - Text (UI) found on phoneNumberContainer", this);
@@ -242,6 +246,7 @@ public class ScamManager : MonoBehaviour
         if (gameManager == null) Debug.LogError("[ScamManager] No GameManager found on gameManagerObject", this);
         if (countdown == null) Debug.LogWarning("[ScamManager] No CountdownBar found on countdownBar; mistakes will not apply a penalty", this);
         if (screenShakeObject != null && screenShake == null) Debug.LogWarning("[ScamManager] No ScreenShake found on screenShakeObject", this);
+        if (musicSoundManager != null && musicSound == null) Debug.LogWarning("[ScamManager] No MusicSoundManager found on musicSoundManager", this);
 
         if (phoneText != null)
         {
@@ -491,6 +496,7 @@ public class ScamManager : MonoBehaviour
         if (!CanAcceptInput()) return;
 
         if (fromKeyboard && keyButtons.TryGetValue(key, out var btn)) PlayPressVisual(btn);
+        PlayKeySound(key);
 
         // Number is already complete; the player should press Call now
         if (progress >= keyPositions.Count)
@@ -521,6 +527,7 @@ public class ScamManager : MonoBehaviour
         if (!CanAcceptInput()) return;
 
         if (fromKeyboard && callBtn != null) PlayPressVisual(callBtn);
+        if (musicSound != null) musicSound.PlayCall();
 
         // Pressing Call before the number is complete counts as a mistake
         if (progress < keyPositions.Count)
@@ -547,6 +554,20 @@ public class ScamManager : MonoBehaviour
         }
 
         NextQuestion();
+    }
+
+    /// <summary>
+    /// Plays the key sound through MusicSoundManager:
+    /// 1-9 -> PlayDial(number), * -> PlayDialX(), # -> PlayDialXX().
+    /// </summary>
+    private void PlayKeySound(char key)
+    {
+        if (musicSound == null) return;
+
+        if (key >= '1' && key <= '9') musicSound.PlayDial(key - '0');
+        else if (key == '*') musicSound.PlayDialX();
+        else if (key == '#') musicSound.PlayDialXX();
+        // '0' has no sound assigned yet
     }
 
     private static bool IsKeyChar(char c) => (c >= '0' && c <= '9') || c == '*' || c == '#';
@@ -773,12 +794,13 @@ public class ScamManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Handles a mistake: shows error_Redbox, plays the player's wrong animation,
+    /// Handles a mistake: shows error_Redbox, plays the error sound and the player's wrong animation,
     /// applies the countdown penalty and shakes the screen.
     /// </summary>
     private void RegisterMistake(bool isWrongCall)
     {
         ShowError();
+        if (musicSound != null) musicSound.PlayError();
         PlayPlayerWrongAnimation();
 
         if (isWrongCall && !penalizeWrongCall) return;

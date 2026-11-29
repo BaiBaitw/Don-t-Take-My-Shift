@@ -16,6 +16,8 @@ using UnityEngine.UI;
 ///    (answer1~answer7 by length) is added to answerContainer.
 ///    Wrong: error_Redbox is shown for a few seconds, CountdownBar.ApplyPenalty() is called
 ///    and the screen shakes (ScreenShake).
+///    Sounds (MusicSoundManager): PlayMouseClick() on every click, PlayError() on a wrong click,
+///    PlayFinishCode() when all options of a question are done.
 /// 4. When the question is complete: GameManager.CompleteCurrentStage() is called and all
 ///    spawned objects are cleared.
 ///    GameManager.IsFinished == true  -> stop, keep the existing objects.
@@ -59,6 +61,10 @@ public class EngineerManager : MonoBehaviour
     [Header("Player")]
     [Tooltip("Player object with a PlayerScript (or SupermanPlayerScript) component")]
     public GameObject player;
+
+    [Header("Sound")]
+    [Tooltip("Object with the MusicSoundManager script")]
+    public MusicSoundManager musicSoundManager;
 
     [Header("Wrong Click Feedback")]
     [Tooltip("Object with the CountdownBar script")]
@@ -435,6 +441,9 @@ public class EngineerManager : MonoBehaviour
         if (!options.Contains(entry)) return;
         if (nextTokenIndex >= currentTokens.Count) return;
 
+        if (musicSoundManager != null)
+            musicSoundManager.PlayMouseClick();
+
         string expected = currentTokens[nextTokenIndex];
         bool correct = entry.token == expected;
 
@@ -465,6 +474,9 @@ public class EngineerManager : MonoBehaviour
         ShowError();
         PlayPlayerWrongAnimation();
 
+        if (musicSoundManager != null)
+            musicSoundManager.PlayError();
+
         if (countdownBar != null)
             countdownBar.ApplyPenalty(penaltyAmount);
 
@@ -487,6 +499,9 @@ public class EngineerManager : MonoBehaviour
     {
         isPlaying = false;
         int finishedRound = roundId;
+
+        if (musicSoundManager != null)
+            musicSoundManager.PlayFinishCode();
 
         if (gameManager != null)
             gameManager.CompleteCurrentStage();

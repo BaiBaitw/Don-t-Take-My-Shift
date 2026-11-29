@@ -49,6 +49,10 @@ public class GameManager : MonoBehaviour
     [Tooltip("Boss GameObject. A child object under it has the BossManager script. BossBubbleChat() is called when the stage is completed")]
     [SerializeField] private GameObject boss;
 
+    [Header("Music & Sound Settings")]
+    [Tooltip("GameObject with the MusicSoundManager script. PlayGameOverMusic() is called on Game Over, PlayIrisTransition() when IrisTransition is spawned")]
+    [SerializeField] private GameObject musicSoundManager;
+
     [Header("Exit Settings")]
     [Tooltip("Object with the ExitTransition script. StartExit() is called when the stage has been finished Stages To Exit times")]
     [SerializeField] private ExitTransition exitTransition;
@@ -179,6 +183,12 @@ public class GameManager : MonoBehaviour
     /// Public property to read the delay (seconds) between pressing Next and the next-level setup.
     /// </summary>
     public float NextStageDelay => nextStageDelay;
+
+    /// <summary>
+    /// Public property to read the delay (seconds) before the Game Over scene is loaded.
+    /// Transition ON: counted from when IrisTransition is spawned. Transition OFF: counted from when Game Over starts.
+    /// </summary>
+    public float GameOverLoadDelay => gameOverLoadDelay;
 
     private void Awake()
     {
@@ -446,6 +456,12 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;
         Debug.Log("Game Over");
 
+        // Play Game Over music on MusicSoundManager
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.SendMessage("PlayGameOverMusic", SendMessageOptions.RequireReceiver);
+        }
+
         // Call GameOver() on PlayerScript attached to player GameObject
         if (player != null)
         {
@@ -560,6 +576,12 @@ public class GameManager : MonoBehaviour
 
         GameObject iris = Instantiate(irisTransition, irisCanvas.transform, false);
         iris.transform.SetAsLastSibling();   // drawn on top of everything else in this canvas
+
+        // Play the iris transition sound on MusicSoundManager
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.SendMessage("PlayIrisTransition", SendMessageOptions.RequireReceiver);
+        }
     }
 
     private void OnDestroy()

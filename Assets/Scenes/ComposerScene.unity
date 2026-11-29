@@ -733,6 +733,71 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 72929964}
   m_CullTransparentMesh: 1
+--- !u!1001 &74187158
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.291519
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5764136
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.25464427
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090688373364207486, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7177143701544955117, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: m_Name
+      value: MusicSoundManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8278603635286862609, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: currentLevelMusic
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8278603635286862609, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: gameManagerObject
+      value: 
+      objectReference: {fileID: 2104768297}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
 --- !u!1 &119861781 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5729410723788758140, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
@@ -1215,6 +1280,22 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &230090047 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7177143701544955117, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+  m_PrefabInstance: {fileID: 74187158}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &230090048 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8278603635286862609, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+  m_PrefabInstance: {fileID: 74187158}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230090047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee304b6ba1e9e44293e6d87740034e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &248413511 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4091891295111752164, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
@@ -1731,6 +1812,7 @@ MonoBehaviour:
   Error_RedBox: {fileID: 308558470}
   gameManager: {fileID: 2104768297}
   player: {fileID: 915582420}
+  musicSoundManager: {fileID: 230090047}
   keyboard0: {fileID: 1556203410}
   keyboard1: {fileID: 1101929700}
   keyboard2: {fileID: 1876004779}
@@ -5403,6 +5485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myAnimator: {fileID: 915582423}
+  musicSoundManager: {fileID: 230090048}
   scamScene: 0
   robot: {fileID: 7711758881537971445, guid: 00f0e69e479a1bc4c8b6ff1dab6f7681, type: 3}
   robotEntrySide: 4
@@ -9838,6 +9921,67 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 532611118859471708, guid: a583a31580c234b40bc172584a9947c4, type: 3}
   m_PrefabInstance: {fileID: 658906429}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1827210103
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.35644883
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.9576029
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.7801557
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553975172186577283, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3456876460436525532, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: m_Name
+      value: RobotSoundManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914178940232220038, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
+      propertyPath: countdownTimer
+      value: 
+      objectReference: {fileID: 1533609219}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8c840972a92e2f84eb57b44af6f42032, type: 3}
 --- !u!1 &1843757404 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1357133119915325978, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
@@ -11347,6 +11491,10 @@ PrefabInstance:
       value: MenuScene
       objectReference: {fileID: 0}
     - target: {fileID: 3838081984079701929, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
+      propertyPath: musicSoundManager
+      value: 
+      objectReference: {fileID: 230090047}
+    - target: {fileID: 3838081984079701929, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
       propertyPath: 'npcObjects.Array.data[0]'
       value: 
       objectReference: {fileID: 1348037626}
@@ -11422,6 +11570,10 @@ PrefabInstance:
       propertyPath: targetCamera
       value: 
       objectReference: {fileID: 1268654217}
+    - target: {fileID: 4364363967565202919, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
+      propertyPath: musicSoundManager
+      value: 
+      objectReference: {fileID: 230090047}
     - target: {fileID: 4464440422401292969, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
       propertyPath: player
       value: 
@@ -11455,3 +11607,5 @@ SceneRoots:
   - {fileID: 462255677}
   - {fileID: 482090294}
   - {fileID: 1068445396}
+  - {fileID: 1827210103}
+  - {fileID: 74187158}

@@ -22,6 +22,9 @@ public class ComposerManager : MonoBehaviour
     [Tooltip("Player object (has PlayerScript or SupermanPlayerScript attached)")]
     public GameObject player;
 
+    [Tooltip("Object that has the MusicSoundManager script attached")]
+    public GameObject musicSoundManager;
+
     [Header("Keyboard Visuals")]
     [Tooltip("Keyboard background (always visible)")]
     public GameObject keyboard0;
@@ -78,6 +81,7 @@ public class ComposerManager : MonoBehaviour
     private CountdownBar countdown;
     private PlayerScript playerScript;
     private SupermanPlayerScript supermanPlayerScript;
+    private MusicSoundManager musicSound;
     private Coroutine errorCoroutine;
 
     // Index 1-5 used; index 0 unused
@@ -109,6 +113,13 @@ public class ComposerManager : MonoBehaviour
 
             if (playerScript == null && supermanPlayerScript == null)
                 Debug.LogWarning("[ComposerManager] Neither PlayerScript nor SupermanPlayerScript found on player.");
+        }
+
+        if (musicSoundManager != null)
+        {
+            musicSound = musicSoundManager.GetComponent<MusicSoundManager>();
+            if (musicSound == null)
+                Debug.LogWarning("[ComposerManager] MusicSoundManager not found on musicSoundManager.");
         }
 
         keyboards = new GameObject[] { keyboard0, keyboard1, keyboard2, keyboard3, keyboard4, keyboard5 };
@@ -174,6 +185,9 @@ public class ComposerManager : MonoBehaviour
 
         holdCounts[n]++;
         SetKeyboardVisual(n, true);
+
+        if (musicSound != null)
+            musicSound.PlayNote();
 
         CheckInput(n);
     }
@@ -261,6 +275,9 @@ public class ComposerManager : MonoBehaviour
         {
             // Wrong
             ShowError();
+
+            if (musicSound != null)
+                musicSound.PlayErrorComposer();
 
             if (screenShake != null)
                 screenShake.Shake();

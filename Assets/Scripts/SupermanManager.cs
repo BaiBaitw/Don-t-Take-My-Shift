@@ -5,6 +5,7 @@ using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -218,6 +219,8 @@ public class SupermanGameManager : GameManager
     [SerializeField] private Button restartButton;
     [Tooltip("Zooms in (Home Zoom-in settings), then calls MenuManager.CompleteCurrentLevelAndReturnWithFisheye(). Empty = found by name \"homeButton\" (hidden objects included)")]
     [SerializeField] private Button homeButton;
+    [Tooltip("Seconds to wait after restartButton / homeButton is released before its action starts (lets the click sound play)")]
+    [SerializeField] private float buttonActionDelay = 1f;
 
     [Header("Home Zoom-in (homeButton -> Menu)")]
     [Tooltip("Play the zoom-in before going back to the Menu")]
@@ -323,6 +326,25 @@ public class SupermanGameManager : GameManager
     [Tooltip("Bool parameter in the Player's Animator (read from Player Object): true while Fever is on, false otherwise")]
     [SerializeField] private string feverAnimParam = "Fever";
 
+    [Header("Sound (MusicSoundManager.Instance)")]
+    [Tooltip("Play Superman sounds through MusicSoundManager.Instance (Countdown, Go, GetPoint, FeverGetPointAddTime, FisheyeZoomOut)")]
+    [SerializeField] private bool playSounds = true;
+    [Tooltip("restartButton / homeButton (and Start / Next in Debug Mode): PlayButtonClick on press, PlayButtonClickRelease on release")]
+    [SerializeField] private bool playButtonSounds = true;
+
+    [Header("Music: Leaderboard BGM (after Game Over)")]
+    [Tooltip("Music played on the leaderboard after Game Over")]
+    [SerializeField] private AudioClip leaderBoardBGM;
+    [Range(0f, 1f)][SerializeField] private float leaderBoardBGMVolume = 1f;
+    [Tooltip("The main music AudioSource that is playing SupermanMusic. Empty = the playing (looping) AudioSource on MusicSoundManager.Instance")]
+    [SerializeField] private AudioSource musicSource;
+    [Tooltip("Seconds SupermanMusic fades out at Game Over, before the Leaderboard BGM starts")]
+    [SerializeField] private float gameOverMusicFadeOut = 2f;
+    [Tooltip("Seconds the Leaderboard BGM fades out after homeButton is pressed (the Menu loads after it has faded)")]
+    [SerializeField] private float homeMusicFadeOut = 1f;
+    [Tooltip("Stop the Leaderboard BGM right away when restartButton is pressed (matters if the music object survives scene loads)")]
+    [SerializeField] private bool stopMusicOnRestart = true;
+
     [Header("Events")]
     [SerializeField] private IntEvent onScoreChanged = new IntEvent();
     [SerializeField] private UnityEvent onFeverStart = new UnityEvent();
@@ -333,6 +355,10 @@ public class SupermanGameManager : GameManager
     [SerializeField] private IntEvent onNewHighScore = new IntEvent();
     [Tooltip("Called for each countdown step: 3, 2, 1, then 0 for GO (e.g. play a sound)")]
     [SerializeField] private IntEvent onCountdownStep = new IntEvent();
+    [Tooltip("Called the moment homeButton is pressed (before the zoom-in)")]
+    [SerializeField] private UnityEvent onHomePressed = new UnityEvent();
+    [Tooltip("Called the moment restartButton is pressed (before the scene reloads)")]
+    [SerializeField] private UnityEvent onRestartPressed = new UnityEvent();
 
     // ============================================================
     //  Runtime state
@@ -405,6 +431,13 @@ public class SupermanGameManager : GameManager
     public bool IsSliding { get; private set; }
     public bool IsCountingDown { get; private set; }
     public bool IsPlayingIntro { get; private set; }
+
+    /// <summary>True from the moment homeButton is pressed (zoom-in playing, then going back to the Menu)</summary>
+    public bool IsGoingHome { get; private set; }
+    /// <summary>True from the moment restartButton is pressed (this scene is reloading)</summary>
+    public bool IsRestarting { get; private set; }
+    /// <summary>True once either homeButton or restartButton has been pressed</summary>
+    public bool IsLeaving => IsGoingHome || IsRestarting;
 
     // Intro zoom-out runtime
     private LensDistortion lensDistortion;
@@ -548,6 +581,12 @@ public class SupermanGameManager : GameManager
         else Debug.LogWarning("[SupermanGameManager] \"restartButton\" not found.", this);
         if (homeButton != null) homeButton.onClick.AddListener(GoHome);
         else Debug.LogWarning("[SupermanGameManager] \"homeButton\" not found.", this);
+
+        // Press / release sounds
+        AddButtonSounds(restartButton);
+        AddButtonSounds(homeButton);
+        AddButtonSounds(startGameButton);
+        AddButtonSounds(nextGameButton);
 
         // Apply the zoom-out start look right away, so the first frame is already zoomed in
         SetupIntro();
@@ -711,6 +750,7 @@ public class SupermanGameManager : GameManager
     {
         IsPlayingIntro = true;
         ApplyIntroPose(0f);
+        PlaySound(m => m.PlayFisheyeZoomOut());
 
         if (introHoldTime > 0f) yield return Wait(introHoldTime);
 
@@ -979,6 +1019,8 @@ public class SupermanGameManager : GameManager
         if (IsFever) SetFever(false);
         if (DebugMode && nextGameButton != null) nextGameButton.gameObject.SetActive(true);
         SaveRecords();
+        // SupermanMusic fades out (2 s), then the main music source switches to the Leaderboard BGM
+        StartMusicRoutine(GameOverMusicRoutine());
         onTimeUp.Invoke();
     }
 
@@ -987,7 +1029,17 @@ public class SupermanGameManager : GameManager
     {
         if (leaving) return;
         leaving = true;
+        IsRestarting = true;
         SetLeaveButtonsInteractable(false);
+        onRestartPressed.Invoke();
+        StartCoroutine(RestartRoutine());
+    }
+
+    private IEnumerator RestartRoutine()
+    {
+        if (buttonActionDelay > 0f) yield return new WaitForSecondsRealtime(buttonActionDelay);
+
+        if (stopMusicOnRestart) StopLeaderBoardMusicNow();
 
         skipIntroOnce = true;
         Time.timeScale = 1f;
@@ -999,15 +1051,23 @@ public class SupermanGameManager : GameManager
     {
         if (leaving) return;
         leaving = true;
+        IsGoingHome = true;
         SetLeaveButtonsInteractable(false);
+        onHomePressed.Invoke();
         StartCoroutine(HomeRoutine());
     }
 
     private IEnumerator HomeRoutine()
     {
+        if (buttonActionDelay > 0f) yield return new WaitForSecondsRealtime(buttonActionDelay);
+
+        // Leaderboard BGM fades out (1 s) while the zoom-in plays
+        StartMusicRoutine(FadeOutMusicRoutine(homeMusicFadeOut));
+
         if (playHomeZoom)
         {
             PrepareZoom(homeFocus, homeFocusTarget, homeFocusOffset, homeFisheye, homeZoomCanvas);
+            PlaySound(m => m.PlayFisheyeZoomOut());   // same sound as the intro zoom-out
 
             float t = 0f;
             float d = Mathf.Max(0f, homeZoomDuration);
@@ -1027,6 +1087,9 @@ public class SupermanGameManager : GameManager
         }
 
         if (homeHoldTime > 0f) yield return Wait(homeHoldTime);
+
+        // Make sure the music has finished fading before the scene changes
+        while (musicRoutine != null) yield return null;
 
         // Marks this level as cleared and goes back to the Menu (MenuManager handles the scene change)
         Time.timeScale = 1f;
@@ -1103,6 +1166,7 @@ public class SupermanGameManager : GameManager
         {
             countdownNumber.text = n.ToString();
             onCountdownStep.Invoke(n);
+            PlaySound(m => m.PlayCountdown());
 
             float t = 0f;
             float d = Mathf.Max(0.01f, numberDuration);
@@ -1118,6 +1182,7 @@ public class SupermanGameManager : GameManager
         // GO (grow + shake)
         countdownNumber.text = goText;
         onCountdownStep.Invoke(0);
+        PlaySound(m => m.PlayGo());
         {
             float t = 0f;
             float d = Mathf.Max(0.01f, goDuration);
@@ -1151,6 +1216,150 @@ public class SupermanGameManager : GameManager
     }
 
     private float DeltaTime() => useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
+
+    // ============================================================
+    //  Music (SupermanMusic -> Leaderboard BGM -> fade out on Home)
+    // ============================================================
+    private Coroutine musicRoutine;
+    private AudioClip musicOriginalClip;
+    private float musicOriginalVolume = 1f;
+    private bool musicOriginalLoop;
+    private bool musicCaptured;
+
+    private AudioSource GetMusicSource()
+    {
+        if (musicSource != null) return musicSource;
+
+        MusicSoundManager m = MusicSoundManager.Instance;
+        if (m == null) return null;
+
+        AudioSource fallback = null;
+        foreach (AudioSource src in m.GetComponentsInChildren<AudioSource>(true))
+        {
+            if (src.isPlaying && src.loop) { musicSource = src; return src; }
+            if (fallback == null && src.isPlaying) fallback = src;
+        }
+        musicSource = fallback;
+        if (musicSource == null)
+            Debug.LogWarning("[SupermanGameManager] No playing music AudioSource found on MusicSoundManager. Assign Music Source.", this);
+        return musicSource;
+    }
+
+    private void StartMusicRoutine(IEnumerator routine)
+    {
+        if (musicRoutine != null) StopCoroutine(musicRoutine);
+        musicRoutine = StartCoroutine(RunMusic(routine));
+    }
+
+    private IEnumerator RunMusic(IEnumerator routine)
+    {
+        yield return routine;
+        musicRoutine = null;
+    }
+
+    /// <summary>Game Over: SupermanMusic fades out and stops, then the same source plays the Leaderboard BGM.</summary>
+    private IEnumerator GameOverMusicRoutine()
+    {
+        AudioSource src = GetMusicSource();
+        if (src == null) yield break;
+
+        if (!musicCaptured)
+        {
+            musicOriginalClip = src.clip;
+            musicOriginalVolume = src.volume;
+            musicOriginalLoop = src.loop;
+            musicCaptured = true;
+        }
+
+        yield return FadeVolume(src, src.volume, 0f, gameOverMusicFadeOut);
+        src.Stop();
+
+        if (leaderBoardBGM == null)
+        {
+            Debug.LogWarning("[SupermanGameManager] Leader Board BGM is not assigned.", this);
+            yield break;
+        }
+
+        src.clip = leaderBoardBGM;
+        src.loop = true;
+        src.volume = leaderBoardBGMVolume;
+        src.Play();
+    }
+
+    /// <summary>Fades out whatever the music source is playing, stops it and puts its original settings back.</summary>
+    private IEnumerator FadeOutMusicRoutine(float duration)
+    {
+        AudioSource src = GetMusicSource();
+        if (src == null) yield break;
+
+        if (src.isPlaying) yield return FadeVolume(src, src.volume, 0f, duration);
+        src.Stop();
+        RestoreMusicSource(src);
+    }
+
+    private void StopLeaderBoardMusicNow()
+    {
+        if (musicRoutine != null) { StopCoroutine(musicRoutine); musicRoutine = null; }
+        AudioSource src = musicSource;
+        if (src == null) return;
+        src.Stop();
+        RestoreMusicSource(src);
+    }
+
+    // So a music object that lives on into the next scene isn't left silent or on the wrong clip
+    private void RestoreMusicSource(AudioSource src)
+    {
+        if (!musicCaptured || src == null) return;
+        src.clip = musicOriginalClip;
+        src.volume = musicOriginalVolume;
+        src.loop = musicOriginalLoop;
+    }
+
+    private IEnumerator FadeVolume(AudioSource src, float from, float to, float duration)
+    {
+        float t = 0f;
+        while (t < duration && src != null)
+        {
+            src.volume = Mathf.Lerp(from, to, t / duration);
+            yield return null;
+            t += Time.unscaledDeltaTime;   // keeps fading even if Time.timeScale is 0
+        }
+        if (src != null) src.volume = to;
+    }
+
+    /// <summary>PlayButtonClick when the button is pressed, PlayButtonClickRelease when it is released.</summary>
+    private void AddButtonSounds(Button button)
+    {
+        if (button == null) return;
+
+        EventTrigger trigger = button.GetComponent<EventTrigger>();
+        if (trigger == null) trigger = button.gameObject.AddComponent<EventTrigger>();
+
+        var down = new EventTrigger.Entry { eventID = EventTriggerType.PointerDown };
+        down.callback.AddListener(_ =>
+        {
+            if (playButtonSounds && button.interactable) PlaySound(m => m.PlayButtonClick());
+        });
+        trigger.triggers.Add(down);
+
+        var up = new EventTrigger.Entry { eventID = EventTriggerType.PointerUp };
+        up.callback.AddListener(_ =>
+        {
+            // interactable is checked before onClick runs, so the release of the press that triggers it still plays
+            if (playButtonSounds && button.interactable) PlaySound(m => m.PlayButtonClickRelease());
+        });
+        trigger.triggers.Add(up);
+    }
+
+    /// <summary>Calls a sound on MusicSoundManager.Instance (skipped if sounds are off or it isn't in the scene).</summary>
+    private void PlaySound(Action<MusicSoundManager> play)
+    {
+        if (!playSounds) return;
+        MusicSoundManager m = MusicSoundManager.Instance;
+        if (m == null) return;
+        try { play(m); }
+        catch (Exception e) { Debug.LogException(e, this); }
+    }
 
     private IEnumerator FirstLevelRoutine()
     {
@@ -1292,6 +1501,10 @@ public class SupermanGameManager : GameManager
         Score += amount;
         UpdateScoreUI();
         onScoreChanged.Invoke(Score);
+
+        // Fever clear = score + bonus time, so it gets its own sound
+        if (IsFever) PlaySound(m => m.PlayFeverGetPointAddTime());
+        else PlaySound(m => m.PlayGetPoint());
 
         // "+200" (or "+400" during Fever)
         GameObject pop = SpawnPopup(scorePopup, amount.ToString(), IsFever ? scorePopupFeverScale : 1f);
@@ -1663,7 +1876,7 @@ public class SupermanGameManagerEditor : Editor
         }
 
         EditorGUILayout.LabelField(
-            $"Level: {gm.CurrentLevelIndex}   Diff: {gm.DifficultyLevel}   Score: {gm.Score}   Streak: {gm.Streak}   Fever: {gm.IsFever}   Sliding: {gm.IsSliding}   Intro: {gm.IsPlayingIntro}   Countdown: {gm.IsCountingDown}   Debug: {gm.DebugMode}");
+            $"Level: {gm.CurrentLevelIndex}   Diff: {gm.DifficultyLevel}   Score: {gm.Score}   Streak: {gm.Streak}   Fever: {gm.IsFever}   Sliding: {gm.IsSliding}   Intro: {gm.IsPlayingIntro}   Countdown: {gm.IsCountingDown}   Debug: {gm.DebugMode}   GoingHome: {gm.IsGoingHome}   Restarting: {gm.IsRestarting}");
 
         EditorGUILayout.BeginHorizontal();
         if (GUILayout.Button("Start")) gm.StartSuperman();

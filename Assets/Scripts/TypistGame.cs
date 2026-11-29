@@ -66,6 +66,8 @@ public class TypistGame : MonoBehaviour
     public GameObject countdownBar;
     [Tooltip("Value passed to CountdownBar.ApplyPenalty() on every typo.")]
     public float countdownPenalty = 1f;
+    [Tooltip("MusicSoundManager GameObject. Its MusicSoundManager component is fetched at runtime to play PlayType() / PlayEnter() / PlayError().")]
+    public GameObject musicSoundManager;
 
     // Player script fetched from the Player GameObject (PlayerScript first, SupermanPlayerScript as fallback)
     private PlayerScript playerScript;
@@ -73,6 +75,9 @@ public class TypistGame : MonoBehaviour
 
     // CountdownBar component fetched from the CountdownBar GameObject
     private CountdownBar countdownBarScript;
+
+    // MusicSoundManager component fetched from the musicSoundManager GameObject
+    private MusicSoundManager soundManager;
 
     // Internal state variables
     private string currentTargetText = "";
@@ -137,13 +142,24 @@ public class TypistGame : MonoBehaviour
                 Debug.LogWarning("TypistGame: CountdownBar script was not found on the CountdownBar GameObject.", countdownBar);
             }
         }
+
+        // Get the MusicSoundManager component from the musicSoundManager GameObject
+        if (musicSoundManager != null)
+        {
+            soundManager = musicSoundManager.GetComponent<MusicSoundManager>();
+            if (soundManager == null)
+            {
+                Debug.LogWarning("TypistGame: MusicSoundManager script was not found on the musicSoundManager GameObject.", musicSoundManager);
+            }
+        }
     }
 
     private void Start()
     {
         if (enterButton != null)
         {
-            enterButton.onClick.AddListener(OnEnterPressed);
+            // Mouse click on EnterButton: play the Enter sound, then try to advance
+            enterButton.onClick.AddListener(OnEnterButtonClicked);
         }
 
         SetErrorRedboxVisible(false);
@@ -168,6 +184,12 @@ public class TypistGame : MonoBehaviour
         if (enterKeyDown)
         {
             PlayEnterButtonPressedVisual();
+            if (soundManager != null) soundManager.PlayEnter();
+        }
+        else if (IsKeyboardKeyDown())
+        {
+            // Any other keyboard key: typing sound (mouse clicks are excluded)
+            if (soundManager != null) soundManager.PlayType();
         }
 
         if (isLineCompleted)
@@ -369,6 +391,12 @@ public class TypistGame : MonoBehaviour
         {
             countdownBarScript.ApplyPenalty(countdownPenalty);
         }
+
+        // Error sound
+        if (soundManager != null)
+        {
+            soundManager.PlayError();
+        }
     }
 
     /// <summary>
@@ -482,6 +510,28 @@ public class TypistGame : MonoBehaviour
             int cursorIndex = Mathf.Clamp(currentIndex, 0, textContainer.childCount - 1);
             ShowErrorCursor(cursorIndex);
         }
+    }
+
+    /// <summary>
+    /// True when a keyboard key (not a mouse button) was pressed this frame.
+    /// </summary>
+    private bool IsKeyboardKeyDown()
+    {
+        if (!Input.anyKeyDown) return false;
+
+        bool mouseDown = Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2);
+        return !mouseDown;
+    }
+
+    /// <summary>
+    /// Called when EnterButton is clicked with the mouse: plays the Enter sound and tries to advance.
+    /// </summary>
+    private void OnEnterButtonClicked()
+    {
+        if (!isGameActive) return;
+
+        if (soundManager != null) soundManager.PlayEnter();
+        OnEnterPressed();
     }
 
     /// <summary>

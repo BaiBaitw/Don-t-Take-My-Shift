@@ -19,6 +19,10 @@ public class PlayerScript : MonoBehaviour
 
     public Animator myAnimator;
 
+    [Header("Sound")]
+    [Tooltip("Object with the MusicSoundManager script attached.")]
+    public MusicSoundManager musicSoundManager;
+
     [Header("Scene Mode")]
     [Tooltip("When true, game over also spawns the guard.\n" +
              "The robot waits for the player to start walking left before it moves sideways.\n" +
@@ -207,6 +211,9 @@ public class PlayerScript : MonoBehaviour
         // Only auto-assign if not set in the Inspector
         if (myAnimator == null)
             myAnimator = GetComponent<Animator>();
+
+        if (musicSoundManager == null)
+            Debug.LogWarning($"[{name}] PlayerScript: musicSoundManager is not assigned, sounds will not play.", this);
     }
 
     public void PlayWrongAnimation()
@@ -330,6 +337,13 @@ public class PlayerScript : MonoBehaviour
 
         playerStartedWalkingLeft = true;
         SetAnimatorBool(myAnimator, "Walk", true);
+
+        // Scam scene: play the hard cry once as soon as the walk starts
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.PlayPlayerCryHard();
+        }
+
         yield return MoveTransformTo(transform, ScamPlayerLeftPos, scamPlayerLeftSpeed);
         SetAnimatorBool(myAnimator, "Walk", false);
 
@@ -400,6 +414,12 @@ public class PlayerScript : MonoBehaviour
 
         Transform spawnParent = spawnUnderPlayerParent ? transform.parent : null;
         GameObject newRobot = Instantiate(robot, robotPath[0], robot.transform.rotation, spawnParent);
+
+        // Robot has spawned and is entering
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.PlayRobotSlideWalk();
+        }
 
         if (spawnParent != null)
         {
@@ -545,6 +565,12 @@ public class PlayerScript : MonoBehaviour
         }
 
         SetAnimatorBool(myAnimator, "Lose", true);
+
+        // Lose animation starts: play the cry sound
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.PlayPlayerCry();
+        }
     }
 
     // ======================================================================

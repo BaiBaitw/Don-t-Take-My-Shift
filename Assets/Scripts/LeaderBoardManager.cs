@@ -64,6 +64,8 @@ public class LeaderBoardManager : MonoBehaviour
     [SerializeField] private GameObject newBest;
     [Tooltip("Hidden at game over")]
     [SerializeField] private GameObject scoreUI;
+    [Tooltip("The MusicSoundManager on the \"musicSoundManager\" GameObject. Empty = found by name, then MusicSoundManager.Instance")]
+    [SerializeField] private MusicSoundManager musicSoundManager;
 
     [Header("Old TV Turn-On Effect (personalRecord / rank)")]
     [SerializeField] private bool playTvEffect = true;
@@ -417,6 +419,10 @@ public class LeaderBoardManager : MonoBehaviour
         target.gameObject.SetActive(false);
         if (delay > 0f) yield return TvWait(delay);
         target.gameObject.SetActive(true);
+
+        // One turn-on sound per panel, at the moment it switches on
+        MusicSoundManager snd = Sound();
+        if (snd != null) snd.PlayLeaderboardTurnOn();
 
         if (!playTvEffect)
         {
@@ -860,6 +866,7 @@ public class LeaderBoardManager : MonoBehaviour
         if (nameInputField == null) nameInputField = FindComponent<TMP_InputField>("nameInputField");
         if (newBest == null) newBest = FindByName("NewBest");
         if (scoreUI == null) scoreUI = FindByName("scoreUI");
+        if (musicSoundManager == null) musicSoundManager = FindComponent<MusicSoundManager>("musicSoundManager");
 
         WarnIfMissing(personalRecord, "personalRecord");
         WarnIfMissing(rank, "rank");
@@ -871,6 +878,8 @@ public class LeaderBoardManager : MonoBehaviour
         WarnIfMissing(nameInputField, "nameInputField");
         WarnIfMissing(newBest, "NewBest");
         WarnIfMissing(scoreUI, "scoreUI");
+        if (musicSoundManager == null && MusicSoundManager.Instance == null)
+            Debug.LogWarning("[LeaderBoardManager] MusicSoundManager not found. Sounds will not play.", this);
     }
 
     private void WarnIfMissing(UnityEngine.Object obj, string objName)
@@ -905,6 +914,17 @@ public class LeaderBoardManager : MonoBehaviour
         foreach (TMP_Text t in parent.GetComponentsInChildren<TMP_Text>(true))
             if (t.name == childName) return t;
         return null;
+    }
+
+    // ============================================================
+    //  Sound
+    // ============================================================
+    /// <summary>The musicSoundManager in this scene, or MusicSoundManager.Instance. Null = no sound</summary>
+    private MusicSoundManager Sound()
+    {
+        if (musicSoundManager != null) return musicSoundManager;
+        MusicSoundManager instance = MusicSoundManager.Instance;
+        return instance != null ? instance : null;   // Unity's null check, so a destroyed Instance counts as null
     }
 
     private static void SetText(TMP_Text t, string value)

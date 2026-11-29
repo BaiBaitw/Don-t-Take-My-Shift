@@ -1,0 +1,401 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7177143701544955117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6090688373364207486}
+  - component: {fileID: 790560953269919960}
+  - component: {fileID: 8278603635286862609}
+  m_Layer: 0
+  m_Name: MusicSoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6090688373364207486
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7177143701544955117}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.291519, y: -2.5764136, z: 0.25464427}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &790560953269919960
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7177143701544955117}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &8278603635286862609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7177143701544955117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee304b6ba1e9e44293e6d87740034e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentLevelMusic: 1
+  playLevelMusicOnStart: 1
+  musicVolume: 0.8
+  sfxVolume: 1
+  musicMixerGroup: {fileID: 0}
+  sfxMixerGroup: {fileID: 0}
+  musicSource: {fileID: 790560953269919960}
+  sfxVoices: 12
+  common:
+    error:
+      clip: {fileID: 8300000, guid: 7a814f3b9b399cf45812882d699ebe3d, type: 3}
+      volume: 1
+      offset: 0
+    gameOverMusic:
+      clip: {fileID: 8300000, guid: 09964bc73271f5747982f31c33c4f4ae, type: 3}
+      volume: 1
+      offset: 0
+    gameOverMusicLoop: 1
+    playerCry:
+      clip: {fileID: 8300000, guid: 506d9a987fa18c948b38693634e9dfa7, type: 3}
+      volume: 1
+      offset: 0
+    playerCryHard:
+      clip: {fileID: 8300000, guid: ea4e5ab09d846544e9e2c2f8b7eb1c9a, type: 3}
+      volume: 1
+      offset: 0
+    playerDrop:
+      clip: {fileID: 8300000, guid: ae866e20b514b9648903aec82c7170c6, type: 3}
+      volume: 0.5
+      offset: 0.6
+    robotSlideWalkSound:
+      clip: {fileID: 8300000, guid: e7cafb7255146764f8f7b55af233cbea, type: 3}
+      volume: 0.5
+      offset: 0
+    irisTransition:
+      clip: {fileID: 8300000, guid: a1882d01c02dadf43a65b0c512f790c0, type: 3}
+      volume: 0.2
+      offset: 1.5
+  levelMusic:
+    TypistMusic:
+      clip: {fileID: 8300000, guid: e334185149e8ccf42aef5672d4dcc242, type: 3}
+      volume: 1
+      offset: 0
+    IllustratorMusic:
+      clip: {fileID: 8300000, guid: fe550346a23fefa4baa5a932c62df5fc, type: 3}
+      volume: 1
+      offset: 0
+    ComposerMusic:
+      clip: {fileID: 8300000, guid: d8ab0e7f7c459cc43ab16a8b42f56ccd, type: 3}
+      volume: 1
+      offset: 0
+    FactoryMusic:
+      clip: {fileID: 8300000, guid: 1296be2d56e543f47944ba3605b59010, type: 3}
+      volume: 0.6
+      offset: 0
+    EngineerMusic:
+      clip: {fileID: 8300000, guid: 6f55255b3f256194c9c911a27e9dfa0f, type: 3}
+      volume: 1
+      offset: 0
+    ScamMusic:
+      clip: {fileID: 8300000, guid: 62fb7c3b0dc804c4ca166d06b4df73c8, type: 3}
+      volume: 1
+      offset: 0
+    SupermanMusic:
+      clip: {fileID: 8300000, guid: 84918a8dff55196448be79674a3d55b8, type: 3}
+      volume: 1
+      offset: 0
+  typist:
+    type:
+    - clip: {fileID: 8300000, guid: a47e60dd3b630c045b0cf7a305ca1775, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: e7d8a020a94061f4989aa41649127dd0, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: 1b07213fb99274e47a67081bbab3d7f1, type: 3}
+      volume: 1
+      offset: 0
+    enter:
+      clip: {fileID: 8300000, guid: b7504cba43b537c42a5e01f282c8a5b9, type: 3}
+      volume: 1
+      offset: 0
+  composer:
+    note:
+    - clip: {fileID: 8300000, guid: b78831fb330f4a546abb1cdb4679828c, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: f48de26d995f97b43a42c786861f6287, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: 5a4d20e2bd8856f41bcd3053798d82a2, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: d2fa333003591354e80b2a3e722bb7b9, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: 30104ae4bc8910b4c8564a9a9a9a890e, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: 6aa99fb6ea3d89f448c2502a79717fdb, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: c71fa2d9665b85e4f8596b6be59b0189, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: 2606f872ad78b6d47ae072728008fce9, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: bbb6b2c79e6d17c4b9a226e2fc458a11, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: cbe7203d9449d254b9a892d2da6e8aa8, type: 3}
+      volume: 1
+      offset: 0
+    errorComposer:
+    - clip: {fileID: 8300000, guid: 7f5bae5bcd7519f47b5a7323ff73e645, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: d3dada8b9f6bd264fad84e76810110c0, type: 3}
+      volume: 1
+      offset: 0
+  factory:
+    tear:
+      clip: {fileID: 8300000, guid: fc8cadcfb7cc9294cbf6ff0776d62e2f, type: 3}
+      volume: 1
+      offset: 0
+    rip:
+      clip: {fileID: 8300000, guid: 94b8e3d4b59bcde43a27845a8cf75631, type: 3}
+      volume: 1
+      offset: 0
+  engineer:
+    mouseClick:
+    - clip: {fileID: 8300000, guid: 675b32378e9bb254db8aa8372bf07b7e, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: a8560ef4f08d2a94b8be1d970831fc61, type: 3}
+      volume: 1
+      offset: 0
+    - clip: {fileID: 8300000, guid: 6db0a8ecd1e0b2e419497aad4a2a3b6d, type: 3}
+      volume: 1
+      offset: 0
+    finishCode:
+      clip: {fileID: 8300000, guid: aaa5a7153c0e74547af536db2c378ad4, type: 3}
+      volume: 1
+      offset: 0
+  scam:
+    dial1:
+      clip: {fileID: 8300000, guid: 9a061db9e2cff1747b08ab167fb7ba91, type: 3}
+      volume: 1
+      offset: 0
+    dial2:
+      clip: {fileID: 8300000, guid: 106ce38055b6aad4f96fed0be9584a71, type: 3}
+      volume: 1
+      offset: 0
+    dial3:
+      clip: {fileID: 8300000, guid: eb5748417328cb54e9fe6a863266a31d, type: 3}
+      volume: 1
+      offset: 0
+    dial4:
+      clip: {fileID: 8300000, guid: 1e6b736c4e0e3174c855c5ce92ce9369, type: 3}
+      volume: 1
+      offset: 0
+    dial5:
+      clip: {fileID: 8300000, guid: c276fb8ee5898c34182493fbe5016f2b, type: 3}
+      volume: 1
+      offset: 0
+    dial6:
+      clip: {fileID: 8300000, guid: 60b8f524700681245b0ea6a477262e6c, type: 3}
+      volume: 1
+      offset: 0
+    dial7:
+      clip: {fileID: 8300000, guid: 53a62358e32def44883bb22cfe2c68b7, type: 3}
+      volume: 1
+      offset: 0
+    dial8:
+      clip: {fileID: 8300000, guid: 2832fadfbe04f604ca93a92750ea9db3, type: 3}
+      volume: 1
+      offset: 0
+    dial9:
+      clip: {fileID: 8300000, guid: b4b0a0b43e97cf9459db6d245d54cf4c, type: 3}
+      volume: 1
+      offset: 0
+    dialx:
+      clip: {fileID: 8300000, guid: 405299955be8d8c4a950955ebf5f199f, type: 3}
+      volume: 1
+      offset: 0
+    dialxx:
+      clip: {fileID: 8300000, guid: 45dd9fe08c2d5914fad5d457e67d1879, type: 3}
+      volume: 1
+      offset: 0
+    call:
+      clip: {fileID: 8300000, guid: a560d458567457547b614acd8fc42d7f, type: 3}
+      volume: 1
+      offset: 0
+  superman:
+    countdownSfx:
+      clip: {fileID: 8300000, guid: 05a06156c4694964a8057f13eb5144bf, type: 3}
+      volume: 1
+      offset: 0
+    goSfx:
+      clip: {fileID: 8300000, guid: 9ba6f4610d5cd6e428aacf105b39d06b, type: 3}
+      volume: 1
+      offset: 0
+    getPoint:
+      clip: {fileID: 8300000, guid: 9c9e1383e19016245b87481af2f766b9, type: 3}
+      volume: 1
+      offset: 0
+    feverGetPoint_addTime:
+      clip: {fileID: 8300000, guid: 2fb78e42e19640149a2c880dcd2273c9, type: 3}
+      volume: 1
+      offset: 0
+    leaderboardTurnOn:
+      clip: {fileID: 8300000, guid: 48bce588845920f449459b48d40febd4, type: 3}
+      volume: 1
+      offset: 0
+    buttonClickSfx:
+      clip: {fileID: 8300000, guid: 87860380ec230b14ba3214eb32e7c085, type: 3}
+      volume: 1
+      offset: 0
+    buttonClickReleseSfx:
+      clip: {fileID: 8300000, guid: 476e4a5a5d47b06488250e89bf3fc097, type: 3}
+      volume: 1
+      offset: 0
+    fisheyeZoomInSfx:
+      clip: {fileID: 8300000, guid: 519d0692dbcd1a940859a8396eb52a51, type: 3}
+      volume: 1
+      offset: 0
+    fisheyeZoomOutSfx:
+      clip: {fileID: 8300000, guid: a74d8449a07d2a744a87f19e0de44cd9, type: 3}
+      volume: 1
+      offset: 0
+    leaderBoardBGM:
+      clip: {fileID: 8300000, guid: 310bd351ad9174441b414006606b74da, type: 3}
+      volume: 1
+      offset: 0
+    leaderBoardBGMLoop: 1
+  pass:
+    PassMusic:
+      clip: {fileID: 8300000, guid: 5c5613f4c65a95941bf75dbd7c9e513e, type: 3}
+      volume: 1
+      offset: 0
+    passMusicLoop: 1
+  gameManagerObject: {fileID: 0}
+  gameManagerObjectName: GameManager
+  gameManagerTypeName: GameManager
+  stageCountMember: FinishedStageCount
+  fadeOutAtStage: 3
+  fadeTimeMember: GameOverLoadDelay
+  supermanManagerObject: {fileID: 0}
+  supermanManagerTypeName: SupermanGameManager
+  menuSceneName: Menu
+  isGameOverMember: IsGameOver
+  isLeavingMember: IsLeaving
+  gameOverFadeTime: 1
+  leavingFadeTime: 1
+  waitForFadeBeforeNextMusic: 0
+  avoidSameClipTwice: 1

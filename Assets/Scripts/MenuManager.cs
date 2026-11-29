@@ -43,6 +43,52 @@ public class MenuManager : MonoBehaviour
     public enum HideEffect { Shrink, Fade, ShrinkAndFade, FlyUp, FallDown, SpinOut, FlipOut }
     public enum IntroOrder { FrontToBack, LeftToRight, RightToLeft, SlotOrder, AllAtOnce }
     public enum ZoomFocus { SelectedLevel, ScreenCenter }
+    public enum StartMusic { None, BackgroundMusic, MatrixBackgroundMusic }
+
+    [System.Serializable]
+    public class Sfx
+    {
+        public AudioClip clip;
+        [Range(0f, 1f)] public float volume = 1f;
+        [Tooltip("Seconds. > 0 = start later. < 0 = start earlier (scheduled sounds) or skip the beginning of the clip")]
+        public float offset = 0f;
+    }
+
+    [System.Serializable]
+    public class MusicTrack
+    {
+        public AudioClip clip;
+        [Range(0f, 1f)] public float volume = 1f;
+        [Tooltip("Seconds. > 0 = start playing after this delay. < 0 = start this far into the track")]
+        public float offset = 0f;
+    }
+
+    [System.Serializable]
+    public class MenuSounds
+    {
+        [Tooltip("Ring rotates left / right")]
+        public Sfx slide = new Sfx();
+        [Tooltip("Question mark disappears (unlock sequence). Can start up to revealDelay earlier")]
+        public Sfx questionMarkHide = new Sfx();
+        [Tooltip("New level pops in (unlock sequence). Can start up to gapWaitTime earlier")]
+        public Sfx reveal = new Sfx();
+        [Tooltip("Mouse button / Enter PRESSED on the front level")]
+        public Sfx confirm = new Sfx();
+        [Tooltip("Mouse button / Enter RELEASED on the front level")]
+        public Sfx confirmReleaseButton = new Sfx();
+        [Tooltip("Fisheye zoom in (going into the level). The offset is relative to when the zoom starts")]
+        public Sfx fisheyeZoomIn = new Sfx();
+        [Tooltip("Fisheye zoom out (coming back to the menu). The offset is relative to when the zoom-out starts")]
+        public Sfx fisheyeZoomOut = new Sfx();
+        [Tooltip("Title screen: any key pressed")]
+        public Sfx pressAny = new Sfx();
+        [Tooltip("Title screen: level items appear. Scheduled at the key press, so it can start up to (pressAny fade + logo delay + logo move + appear delay) earlier")]
+        public Sfx introAppear = new Sfx();
+        [Tooltip("Played by PlayTVSwitchTurnOffSound()")]
+        public Sfx tvSwitchTurnOff = new Sfx();
+        [Tooltip("Played by PlayTVSwitchTurnOnSound()")]
+        public Sfx tvSwitchTurnOn = new Sfx();
+    }
 
     enum SlotState { Locked, Hiding, Gap, Revealing, Unlocked }
 
@@ -255,12 +301,35 @@ public class MenuManager : MonoBehaviour
     [Tooltip("Use time that ignores Time.timeScale")]
     public bool useUnscaledTime = true;
 
-    [Header("Audio (optional)")]
+    [Header("Audio - Sound Effects")]
+    [Tooltip("Optional: sound effects and music copy this AudioSource's Output (Audio Mixer Group). Leave empty for the default output")]
     public AudioSource audioSource;
-    public AudioClip slideSfx;
-    public AudioClip questionMarkHideSfx;
-    public AudioClip revealSfx;
-    public AudioClip confirmSfx;
+    [Range(0f, 1f)] public float sfxMasterVolume = 1f;
+    [Tooltip("Print to the Console when each sound is scheduled / played (handy for calibrating offsets)")]
+    public bool debugLogSfx = false;
+    [Tooltip("Every sound has its own clip, volume and offset.\nOffset > 0: starts later by that many seconds.\nOffset < 0: starts earlier. Scheduled sounds (introAppear, questionMarkHide, reveal, fisheyeZoomIn/Out) can really start earlier, up to the wait before them; beyond that (and for input sounds like confirm / slide) the beginning of the clip is skipped instead")]
+    public MenuSounds sounds = new MenuSounds();
+
+    [Header("Audio - Music (looping, AudioSource.Play)")]
+    [Range(0f, 1f)] public float musicMasterVolume = 1f;
+    public MusicTrack backgroundMusic = new MusicTrack();
+    public MusicTrack matrixBackgroundMusic = new MusicTrack();
+    [Tooltip("Matrix music while Superman is at the front, BackgroundMusic for every other level (crossfades). If on, musicOnStart is ignored")]
+    public bool autoMusicBySelection = true;
+    [Tooltip("Seconds to fade between the two tracks")]
+    public float musicCrossfadeDuration = 1f;
+    [Tooltip("Stay on the new selection this long before the music switches (avoids switching while scrolling past Superman)")]
+    public float musicSwitchDelay = 0.2f;
+    [Tooltip("When switching back to a track, start it from the beginning (off = continue where it was paused)")]
+    public bool restartMusicOnSwitch = false;
+    [Tooltip("Which music starts when the menu loads (only used when autoMusicBySelection is off)")]
+    public StartMusic musicOnStart = StartMusic.BackgroundMusic;
+
+    // Old single-clip fields: hidden, copied into 'sounds' automatically (keeps clips you assigned before)
+    [HideInInspector] public AudioClip slideSfx;
+    [HideInInspector] public AudioClip questionMarkHideSfx;
+    [HideInInspector] public AudioClip revealSfx;
+    [HideInInspector] public AudioClip confirmSfx;
 
     [Header("Superman Flag")]
     [Tooltip("Name of the button GameObject that sets SupermanSelected (case-insensitive)")]
@@ -292,6 +361,10 @@ public class MenuManager : MonoBehaviour
     [Tooltip("Also spawn it the first time the menu loads after the game starts (otherwise only when coming back from another scene)")]
     [FormerlySerializedAs("fadeInOnGameStart")]
     public bool irisBackTransitionOnGameStart = false;
+    [Tooltip("Object with the MusicSoundManager script. Its PlayIrisTransition() is called when the IrisBackTransition is spawned")]
+    public GameObject musicSoundManager;
+    [Tooltip("Method called on musicSoundManager when the IrisBackTransition is spawned")]
+    public string irisTransitionSoundMethod = "PlayIrisTransition";
 
     [Header("Title Screen (first game start only, scene changes don't count)")]
     [Tooltip("Show the logo + press-any-key screen the first time the game starts")]
@@ -378,9 +451,8 @@ public class MenuManager : MonoBehaviour
     [Tooltip("Used when cameraRestoreEase is Custom")]
     public AnimationCurve cameraRestoreCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-    [Header("Title - Audio (optional)")]
-    public AudioClip pressAnySfx;
-    public AudioClip introAppearSfx;
+    [HideInInspector] public AudioClip pressAnySfx;      // old field, moved to sounds.pressAny
+    [HideInInspector] public AudioClip introAppearSfx;   // old field, moved to sounds.introAppear
 
     static bool menuLoadedBefore;
     static bool pendingFisheyeReturn; // set by ReturnToMenuWithFisheye()
@@ -460,6 +532,11 @@ public class MenuManager : MonoBehaviour
     int pointerPressIndex = -1; // slot currently held down by the mouse / touch
     int keyPressIndex = -1;     // slot currently held down by Enter
     GameObject currentIrisTransition;
+    readonly List<AudioSource> sfxPool = new List<AudioSource>();
+    readonly List<double> sfxBusyUntil = new List<double>();
+
+    /// <summary>The MenuManager in the loaded menu scene (null when no menu scene is loaded).</summary>
+    public static MenuManager Instance { get; private set; }
     Coroutine returnZoomRoutine;
     bool returnZoomPlaying;
 
@@ -499,6 +576,9 @@ public class MenuManager : MonoBehaviour
     {
         string menuName = string.IsNullOrEmpty(menuSceneName) ? gameObject.scene.name : menuSceneName;
         PlayerPrefs.SetString(KeyMenuScene, menuName);
+        Instance = this;
+        MigrateOldSoundFields(false);
+        PreloadAudio();
         SupermanSelected = false;
         supermanIndex = -1;
 
@@ -659,6 +739,11 @@ public class MenuManager : MonoBehaviour
             SetupWithoutIntro();
             if (fisheyeReturn) returnZoomRoutine = StartCoroutine(ReturnZoomRoutine());
         }
+
+        // Music starts at full volume (no fade-in) on the track that matches the current selection
+        if (autoMusicBySelection) SetMusicTarget(SupermanAtFront() ? 2 : 1, true);
+        else if (musicOnStart == StartMusic.BackgroundMusic) SetMusicTarget(1, true);
+        else if (musicOnStart == StartMusic.MatrixBackgroundMusic) SetMusicTarget(2, true);
     }
 
     // ------------------------- Title screen -------------------------
@@ -716,8 +801,16 @@ public class MenuManager : MonoBehaviour
             if (waited >= pressAnyInputDelay && AnyKeyPressed()) break;
             yield return null;
         }
-        Play(pressAnySfx);
+        PlaySfx(sounds.pressAny);
         pressAnyBlinking = false;
+
+        // The items start appearing after: pressAny fade -> logo delay -> logo move -> appear delay.
+        // Scheduling the sound now lets a negative offset really start it earlier.
+        float appearAt = (pressAny != null ? Mathf.Max(0f, pressAnyFadeOutDuration) : 0f)
+                       + Mathf.Max(0f, logoMoveDelay)
+                       + (logo != null ? Mathf.Max(0f, logoMoveDuration) : 0f)
+                       + Mathf.Max(0f, levelsAppearDelay);
+        PlaySfx(sounds.introAppear, appearAt);
 
         // Camera returns (runs in parallel)
         cameraRoutine = StartCoroutine(CameraRestoreRoutine());
@@ -759,7 +852,6 @@ public class MenuManager : MonoBehaviour
         float stagger = introAppearOrder == IntroOrder.AllAtOnce ? 0f : Mathf.Max(0f, introAppearStagger);
         float dur = Mathf.Max(0f, introAppearDuration);
         float totalTime = (order.Count > 0 ? (order.Count - 1) * stagger : 0f) + dur;
-        Play(introAppearSfx);
         float time = 0f;
         while (time < totalTime)
         {
@@ -899,9 +991,22 @@ public class MenuManager : MonoBehaviour
 
         GameObject transition = Instantiate(irisBackTransitionPrefab, target.transform, false);
         currentIrisTransition = transition;
+        CallMusicSoundManager(irisTransitionSoundMethod);
         transition.transform.SetAsLastSibling(); // last child = drawn on top
         Debug.Log($"[MenuManager] Spawned \"{transition.name}\" under Canvas \"{target.name}\".", transition);
         StartCoroutine(IrisBackTransitionRoutine(transition));
+    }
+
+    // Calls a method on the MusicSoundManager object (works for public or private methods)
+    void CallMusicSoundManager(string method)
+    {
+        if (string.IsNullOrEmpty(method)) return;
+        if (musicSoundManager == null)
+        {
+            Debug.LogWarning($"[MenuManager] musicSoundManager is not assigned, so {method}() was not called.", this);
+            return;
+        }
+        musicSoundManager.SendMessage(method, SendMessageOptions.RequireReceiver);
     }
 
     // Spawned -> hold on the first frame (animations paused) -> play animations -> destroy
@@ -945,6 +1050,7 @@ public class MenuManager : MonoBehaviour
 
     void OnValidate()
     {
+        MigrateOldSoundFields(true);
         // apply color changes immediately
         if (options != null) foreach (var v in options) if (v != null) v.appliedDim = -1f;
         if (marks != null) foreach (var v in marks) if (v != null) v.appliedDim = -1f;
@@ -959,6 +1065,7 @@ public class MenuManager : MonoBehaviour
         UpdateSupermanFlag();
         ApplyLayout(dt);
         UpdateTitleVisuals();
+        UpdateMusic(dt);
     }
 
     void UpdateSupermanFlag()
@@ -1060,15 +1167,15 @@ public class MenuManager : MonoBehaviour
                 StartSlide(NearestTarget(k));
                 while (sliding) yield return null;
             }
+            var m = marks[k];
+            if (m != null) PlaySfx(sounds.questionMarkHide, Mathf.Max(0f, revealDelay)); // timed to the hide start
             yield return Wait(revealDelay);
 
             // 2. Question mark hides while the neighbours close the gap
-            var m = marks[k];
             states[k] = SlotState.Hiding;
             spaceProgress[k] = 0f;
             if (m != null)
             {
-                Play(questionMarkHideSfx);
                 float t = 0f;
                 while (t < questionMarkHideDuration)
                 {
@@ -1086,6 +1193,7 @@ public class MenuManager : MonoBehaviour
             ApplyLayout(0f);
 
             // 3. Wait
+            PlaySfx(sounds.reveal, Mathf.Max(0f, gapWaitTime)); // timed to the pop-in start
             yield return Wait(gapWaitTime);
 
             // 4. Level pops in while the space opens
@@ -1102,7 +1210,6 @@ public class MenuManager : MonoBehaviour
             // Apply the start state right now: coroutines run after Update, so without this
             // the button would be drawn for one frame at its old size (the "flash")
             ApplyLayout(0f);
-            Play(revealSfx);
             float rt = 0f;
             while (rt < revealDuration)
             {
@@ -1186,7 +1293,7 @@ public class MenuManager : MonoBehaviour
             if (IsNavigable(j))
             {
                 StartSlide(ringTarget + dir * s);
-                Play(slideSfx);
+                PlaySfx(sounds.slide);
                 return;
             }
         }
@@ -1254,7 +1361,12 @@ public class MenuManager : MonoBehaviour
     {
         // Release the mouse press first, even if we return early below (e.g. loading already started on release)
         if (pointerPressIndex >= 0 && (!PointerHeld() || swipedThisPress || pointerPressIndex != FrontIndex))
+        {
+            // Press mode: the level already started on press, so the release only plays its sound
+            if (!activateOnRelease && !PointerHeld() && !swipedThisPress && pointerPressIndex == FrontIndex)
+                PlaySfx(sounds.confirmReleaseButton);
             pointerPressIndex = -1;
+        }
 
         if (slotCount == 0 || isLoading || introPlaying) { pointerTracking = false; return; }
 
@@ -1301,8 +1413,12 @@ public class MenuManager : MonoBehaviour
             int f = FrontIndex;
             pointerPressIndex = -1;
             if (f >= 0 && states[f] == SlotState.Unlocked && options[f] != null && options[f].go.activeInHierarchy &&
+                (!sliding || allowClickWhileSliding) &&
                 RectTransformUtility.RectangleContainsScreenPoint(options[f].rect, PointerPos(), UICamera()))
+            {
                 pointerPressIndex = f;
+                PlaySfx(sounds.confirm); // pressed
+            }
         }
         if (pointerPressIndex >= 0 && (swipedThisPress || !PointerHeld() || pointerPressIndex != FrontIndex))
             pointerPressIndex = -1;
@@ -1321,6 +1437,7 @@ public class MenuManager : MonoBehaviour
             {
                 int idx = keyPressIndex;
                 EndKeyboardPress();
+                PlaySfx(sounds.confirmReleaseButton); // released
                 TrySelect(idx, false);
             }
         }
@@ -1349,7 +1466,11 @@ public class MenuManager : MonoBehaviour
             Debug.LogWarning($"[MenuManager] Level {index + 1} ({levels[index].label}) has no sceneName set.", this);
             return;
         }
-        if (fromPointer && activateOnRelease) pointerPressIndex = -1; // released -> grow back
+        if (fromPointer && activateOnRelease)
+        {
+            PlaySfx(sounds.confirmReleaseButton); // released (Button onClick fires on release)
+            pointerPressIndex = -1; // grow back
+        }
         if (!fromPointer && !activateOnRelease) StartCoroutine(KeyboardPressRoutine(index));
         StartCoroutine(LoadRoutine(index, scene));
     }
@@ -1364,6 +1485,7 @@ public class MenuManager : MonoBehaviour
         if (keyPressIndex >= 0) EndKeyboardPress();
         keyPressIndex = index;
         options[index].keyHeld = true;
+        PlaySfx(sounds.confirm); // pressed
         if (showButtonPressedStateOnEnter) SetButtonPressedVisual(levels[index].button, true);
     }
 
@@ -1382,9 +1504,11 @@ public class MenuManager : MonoBehaviour
         Button b = levels[index].button;
         if (v != null) v.keyHeld = true;
         if (showButtonPressedStateOnEnter) SetButtonPressedVisual(b, true);
+        PlaySfx(sounds.confirm); // pressed
 
         if (keyboardPressHoldTime > 0f) yield return new WaitForSecondsRealtime(keyboardPressHoldTime);
 
+        PlaySfx(sounds.confirmReleaseButton); // released
         if (v != null) v.keyHeld = false;
         if (showButtonPressedStateOnEnter) SetButtonPressedVisual(b, false);
     }
@@ -1425,8 +1549,9 @@ public class MenuManager : MonoBehaviour
         isLoading = true;
         PlayerPrefs.SetInt(KeyLastLaunched, index);
         PlayerPrefs.Save();
-        Play(confirmSfx);
         if (enableSelectZoom || UseFisheye(index)) StartCoroutine(SelectZoomRoutine(index));
+        if (UseFisheye(index))
+            PlaySfx(sounds.fisheyeZoomIn, Mathf.Max(0f, loadDelay - selectZoomDuration)); // timed to the zoom start
         if (loadDelay > 0f) yield return new WaitForSecondsRealtime(loadDelay);
         Time.timeScale = 1f;
         SceneManager.LoadScene(scene);
@@ -1463,6 +1588,7 @@ public class MenuManager : MonoBehaviour
         float amount = Mathf.Max(0.01f, selectZoomAmount);
 
         ApplyZoomRig(rig, amount, 1f); // fully zoomed in from the very first frame
+        PlaySfx(sounds.fisheyeZoomOut, Mathf.Max(0f, returnZoomHoldTime)); // timed to the zoom-out start
         if (returnZoomHoldTime > 0f) yield return new WaitForSecondsRealtime(returnZoomHoldTime);
 
         float dur = Mathf.Max(0f, returnZoomDuration);
@@ -1792,9 +1918,239 @@ public class MenuManager : MonoBehaviour
         v.appliedDim = v.dim;
     }
 
-    void Play(AudioClip clip)
+    // ------------------------- Audio -------------------------
+    /// <summary>Plays a sound effect with its own volume and offset. extraDelay = seconds from now until the moment the sound belongs to.</summary>
+    void PlaySfx(Sfx sfx, float extraDelay = 0f)
     {
-        if (audioSource != null && clip != null) audioSource.PlayOneShot(clip);
+        if (sfx == null || sfx.clip == null) return;
+        float vol = Mathf.Clamp01(sfx.volume) * Mathf.Clamp01(sfxMasterVolume);
+        if (vol <= 0f) return;
+
+        float start = extraDelay + sfx.offset;   // seconds from now
+        float len = sfx.clip.length;
+        if (debugLogSfx)
+            Debug.Log($"[MenuManager] Sfx '{sfx.clip.name}': event in {extraDelay:0.000}s, offset {sfx.offset:0.000}s -> " +
+                      (start >= 0f ? $"starts in {start:0.000}s" : $"starts now, skipping the first {-start:0.000}s of the clip") +
+                      $" (loadState: {sfx.clip.loadState})", this);
+        if (start < 0f && -start >= len) return; // the whole clip would be skipped
+
+        // Find a free AudioSource (several sounds can overlap)
+        double now = AudioSettings.dspTime;
+        int idx = -1;
+        for (int i = 0; i < sfxPool.Count; i++)
+            if (sfxPool[i] != null && sfxBusyUntil[i] <= now && !sfxPool[i].isPlaying) { idx = i; break; }
+        if (idx < 0)
+        {
+            sfxPool.Add(CreateAudioSource("Sfx_" + sfxPool.Count));
+            sfxBusyUntil.Add(0);
+            idx = sfxPool.Count - 1;
+        }
+
+        AudioSource a = sfxPool[idx];
+        a.Stop();
+        a.clip = sfx.clip;
+        a.volume = vol;
+        a.loop = false;
+        if (start >= 0f)
+        {
+            a.time = 0f;
+            a.PlayScheduled(now + start);        // sample-accurate start
+            sfxBusyUntil[idx] = now + start + len;
+        }
+        else
+        {
+            a.Play();
+            a.time = -start;                     // start part-way into the clip
+            sfxBusyUntil[idx] = now + (len + start);
+        }
+    }
+
+    // Loads every clip's audio data now, so the first play has no loading delay
+    void PreloadAudio()
+    {
+        if (sounds != null)
+        {
+            Preload(sounds.slide); Preload(sounds.questionMarkHide); Preload(sounds.reveal);
+            Preload(sounds.confirm); Preload(sounds.confirmReleaseButton);
+            Preload(sounds.fisheyeZoomIn); Preload(sounds.fisheyeZoomOut);
+            Preload(sounds.pressAny); Preload(sounds.introAppear);
+            Preload(sounds.tvSwitchTurnOff); Preload(sounds.tvSwitchTurnOn);
+        }
+        if (backgroundMusic != null && backgroundMusic.clip != null) backgroundMusic.clip.LoadAudioData();
+        if (matrixBackgroundMusic != null && matrixBackgroundMusic.clip != null) matrixBackgroundMusic.clip.LoadAudioData();
+    }
+
+    static void Preload(Sfx s)
+    {
+        if (s != null && s.clip != null && s.clip.loadState != AudioDataLoadState.Loaded) s.clip.LoadAudioData();
+    }
+
+    AudioSource CreateAudioSource(string name)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(transform, false);
+        var a = go.AddComponent<AudioSource>();
+        a.playOnAwake = false;
+        a.spatialBlend = 0f;
+        if (audioSource != null) a.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;
+        return a;
+    }
+
+    // ---- Music: two looping channels with crossfade ----
+    class MusicChannel
+    {
+        public AudioSource src;
+        public float weight;   // 0..1 fade level
+        public bool active;    // playing (or scheduled)
+        public bool paused;
+    }
+    readonly MusicChannel bgmChannel = new MusicChannel();
+    readonly MusicChannel matrixChannel = new MusicChannel();
+    int musicTarget;          // 0 = none, 1 = BackgroundMusic, 2 = MatrixBackgroundMusic
+    int pendingMusic = -1;
+    float pendingMusicTimer;
+
+    /// <summary>Fades to BackgroundMusic. Turns off autoMusicBySelection.</summary>
+    public void PlayBackgroundMusic() { autoMusicBySelection = false; SetMusicTarget(1, false); }
+
+    /// <summary>Fades to MatrixBackgroundMusic. Turns off autoMusicBySelection.</summary>
+    public void PlayMatrixBackgroundMusic() { autoMusicBySelection = false; SetMusicTarget(2, false); }
+
+    /// <summary>Fades all music out. Turns off autoMusicBySelection.</summary>
+    public void StopMusic() { autoMusicBySelection = false; SetMusicTarget(0, false); }
+
+    /// <summary>Turns automatic music (Matrix on Superman, BackgroundMusic elsewhere) back on.</summary>
+    public void EnableAutoMusic() { autoMusicBySelection = true; }
+
+    bool SupermanAtFront()
+    {
+        return supermanIndex >= 0 && FrontIndex == supermanIndex &&
+               (states[supermanIndex] == SlotState.Unlocked || states[supermanIndex] == SlotState.Revealing);
+    }
+
+    void SetMusicTarget(int track, bool instant)
+    {
+        musicTarget = track;
+        pendingMusic = -1;
+        if (instant)
+        {
+            bgmChannel.weight = track == 1 ? 1f : 0f;
+            matrixChannel.weight = track == 2 ? 1f : 0f;
+            UpdateMusic(0f);
+        }
+    }
+
+    void UpdateMusic(float dt)
+    {
+        // Automatic: Superman at the front -> Matrix music, anything else -> BackgroundMusic
+        if (autoMusicBySelection && slotCount > 0)
+        {
+            int want = SupermanAtFront() ? 2 : 1;
+            if (want == musicTarget) pendingMusic = -1;
+            else
+            {
+                if (want != pendingMusic) { pendingMusic = want; pendingMusicTimer = 0f; }
+                pendingMusicTimer += dt;
+                if (pendingMusicTimer >= musicSwitchDelay) SetMusicTarget(want, false);
+            }
+        }
+
+        float rate = musicCrossfadeDuration > 0f ? dt / musicCrossfadeDuration : 1f;
+        TickMusicChannel(bgmChannel, backgroundMusic, musicTarget == 1 ? 1f : 0f, rate, "BackgroundMusic");
+        TickMusicChannel(matrixChannel, matrixBackgroundMusic, musicTarget == 2 ? 1f : 0f, rate, "MatrixBackgroundMusic");
+    }
+
+    void TickMusicChannel(MusicChannel ch, MusicTrack track, float target, float rate, string name)
+    {
+        if (track == null || track.clip == null)
+        {
+            if (ch.src != null && ch.active) ch.src.Stop();
+            ch.active = false; ch.paused = false; ch.weight = 0f;
+            return;
+        }
+
+        ch.weight = rate >= 1f ? target : Mathf.MoveTowards(ch.weight, target, rate);
+
+        // Fading in: start (or resume) the track
+        if (ch.weight > 0f && !ch.active)
+        {
+            if (ch.src == null) ch.src = CreateAudioSource(name);
+            if (ch.paused && !restartMusicOnSwitch && ch.src.clip == track.clip) ch.src.UnPause();
+            else StartMusicTrack(ch.src, track);
+            ch.active = true;
+            ch.paused = false;
+        }
+
+        if (ch.src != null)
+            ch.src.volume = Mathf.Clamp01(track.volume) * Mathf.Clamp01(musicMasterVolume) * ch.weight;
+
+        // Faded out completely: pause (resume later) or stop (restart later)
+        if (ch.weight <= 0f && ch.active)
+        {
+            if (restartMusicOnSwitch) ch.src.Stop();
+            else { ch.src.Pause(); ch.paused = true; }
+            ch.active = false;
+        }
+    }
+
+    void StartMusicTrack(AudioSource src, MusicTrack track)
+    {
+        src.Stop();
+        src.clip = track.clip;
+        src.loop = true;
+        if (track.offset > 0f)
+        {
+            src.PlayDelayed(track.offset);
+        }
+        else
+        {
+            src.Play();
+            if (track.offset < 0f) src.time = Mathf.Repeat(-track.offset, track.clip.length);
+        }
+    }
+
+    /// <summary>Plays TVSwitchTurnOffSound. Call from other scripts (MenuManager.Instance) or a UnityEvent.</summary>
+    public void PlayTVSwitchTurnOffSound() => PlaySfx(sounds.tvSwitchTurnOff);
+
+    /// <summary>Plays TVSwitchTurnOnSound. Call from other scripts (MenuManager.Instance) or a UnityEvent.</summary>
+    public void PlayTVSwitchTurnOnSound() => PlaySfx(sounds.tvSwitchTurnOn);
+
+    /// <summary>Static shortcut: MenuManager.TVSwitchTurnOff() (only while the menu scene is loaded).</summary>
+    public static void TVSwitchTurnOff()
+    {
+        if (Instance != null) Instance.PlayTVSwitchTurnOffSound();
+        else Debug.LogWarning("[MenuManager] TVSwitchTurnOff: no MenuManager in the loaded scenes.");
+    }
+
+    /// <summary>Static shortcut: MenuManager.TVSwitchTurnOn() (only while the menu scene is loaded).</summary>
+    public static void TVSwitchTurnOn()
+    {
+        if (Instance != null) Instance.PlayTVSwitchTurnOnSound();
+        else Debug.LogWarning("[MenuManager] TVSwitchTurnOn: no MenuManager in the loaded scenes.");
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    // Copies clips from the old single-clip fields into 'sounds' (only fills empty slots)
+    void MigrateOldSoundFields(bool clearOld)
+    {
+        if (sounds == null) sounds = new MenuSounds();
+        Migrate(ref slideSfx, sounds.slide, clearOld);
+        Migrate(ref questionMarkHideSfx, sounds.questionMarkHide, clearOld);
+        Migrate(ref revealSfx, sounds.reveal, clearOld);
+        Migrate(ref confirmSfx, sounds.confirm, clearOld);
+        Migrate(ref pressAnySfx, sounds.pressAny, clearOld);
+        Migrate(ref introAppearSfx, sounds.introAppear, clearOld);
+    }
+
+    static void Migrate(ref AudioClip old, Sfx target, bool clearOld)
+    {
+        if (old == null || target == null) return;
+        if (target.clip == null) target.clip = old;
+        if (clearOld) old = null;
     }
 
     // ------------------------- Static API for other scenes -------------------------
@@ -1903,6 +2259,8 @@ public class MenuManager : MonoBehaviour
             var go = GameObject.Find("pressAny");
             if (go != null) pressAny = go.transform as RectTransform;
         }
+        if (musicSoundManager == null)
+            musicSoundManager = GameObject.Find("musicSoundManager");
     }
 
     // ------------------------- Scene view helper lines -------------------------
@@ -2121,6 +2479,18 @@ public class MenuManagerEditor : Editor
             if (GUILayout.Button("Press Front Level (loads scene)")) m.TrySelect(m.FrontIndex, false);
             if (GUILayout.Button("Replay Title Screen")) m.PlayIntro();
             if (GUILayout.Button("Test Fisheye Zoom Out (return)")) m.PlayReturnZoom();
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Play BGM")) m.PlayBackgroundMusic();
+                if (GUILayout.Button("Play Matrix BGM")) m.PlayMatrixBackgroundMusic();
+                if (GUILayout.Button("Stop Music")) m.StopMusic();
+                if (GUILayout.Button("Auto Music")) m.EnableAutoMusic();
+            }
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("TV Switch Off Sound")) m.PlayTVSwitchTurnOffSound();
+                if (GUILayout.Button("TV Switch On Sound")) m.PlayTVSwitchTurnOnSound();
+            }
         }
         else
         {

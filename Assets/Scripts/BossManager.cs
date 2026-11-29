@@ -55,6 +55,10 @@ public class BossManager : MonoBehaviour
     public Animator animator;
     [Tooltip("Object holding the GameManager script")]
     public GameObject gameManager;
+    [Tooltip("BossSoundManager script (drag the object that has it)")]
+    public BossSoundManager bossSound;
+    [Tooltip("Fade-out seconds when the voice is stopped because the Boss left a speaking animation (0 = stop instantly)")]
+    [Min(0f)] public float speakingStopFade = 0.3f;
     [Tooltip("Boss speech bubble PREFAB (RectTransform). A child must have a TextMeshPro - Text (UI)")]
     public GameObject bossSpeechPrefab;
     [Tooltip("BossBubbleChat PREFAB (RectTransform). Spawned before BossSpeech and always drawn on top of it")]
@@ -445,6 +449,7 @@ public class BossManager : MonoBehaviour
     {
         CacheHome();
         if (actRoutine != null) StopCoroutine(actRoutine);
+        if (bossSound != null) bossSound.StopWalking();   // in case a previous act was interrupted
         usedChatLines.Clear();   // New appearance -> lines can be reused again
         actRoutine = StartCoroutine(BossActRoutine());
     }
@@ -506,16 +511,32 @@ public class BossManager : MonoBehaviour
 
         // 1. Enter
         transform.position = enterStart;
-        SetAnim(RandomWalkHash());
+        int enterWalk = RandomWalkHash();
+        SetAnim(enterWalk);
+        if (bossSound != null)
+        {
+            float t = MoveDuration(enterStart, homePosition);
+            bool left = currentEnterSide == MoveSide.Left;
+            if (left) bossSound.WalkInFromLeft(t); else bossSound.WalkInFromRight(t);
+
+            // Talking while walking in: voice pans from the side to the center
+            if (enterWalk == WalknSpeechHash)
+            {
+                if (left) bossSound.SpeakInFromLeft(t, false, t); else bossSound.SpeakInFromRight(t, false, t);
+            }
+        }
         yield return MoveTo(homePosition);
+        if (bossSound != null) bossSound.StopWalking();
 
         // 2. Hardbreath
         SetAnim(HardbreathHash);
         yield return new WaitForSeconds(hardbreathTime.Get());
 
-        // 3. Speech
+        // 3. Speech (voice from the center, same length as the animation, fades at the end)
+        float speechDuration = speechTime.Get();
         SetAnim(SpeechHash);
-        yield return new WaitForSeconds(speechTime.Get());
+        if (bossSound != null) bossSound.PlayBossSpeaking(speechDuration);
+        yield return new WaitForSeconds(speechDuration);
 
         // 4. Idle in place
         SetAnim(0);
@@ -523,8 +544,22 @@ public class BossManager : MonoBehaviour
 
         // 5. Exit
         CallGameManager("CameraBackToDefault");
-        SetAnim(RandomWalkHash());
+        int exitWalk = RandomWalkHash();
+        SetAnim(exitWalk);
+        if (bossSound != null)
+        {
+            float t = MoveDuration(transform.position, exitEnd);
+            bool left = currentExitSide == MoveSide.Left;
+            if (left) bossSound.WalkOutToLeft(t); else bossSound.WalkOutToRight(t);
+
+            // Talking while walking out: voice pans from the center to the side
+            if (exitWalk == WalknSpeechHash)
+            {
+                if (left) bossSound.SpeakOutToLeft(t, false, t); else bossSound.SpeakOutToRight(t, false, t);
+            }
+        }
         yield return MoveTo(exitEnd);
+        if (bossSound != null) bossSound.StopWalking();
 
         // 6. Done
         SetAnim(0);
@@ -682,6 +717,7 @@ public class BossManager : MonoBehaviour
         SetAnim(BossWinsayingHash);
         yield return new WaitForSeconds(winSayingTime.Get());
         animator.SetBool(BossWinsayingHash, false);
+        if (bossSound != null) bossSound.StopSpeaking(speakingStopFade);   // speaking animation ended
         sayRoutine = null;
     }
 
@@ -747,6 +783,14 @@ public class BossManager : MonoBehaviour
         if (bossBubbleChatInstance != null) bossBubbleChatInstance.transform.SetAsLastSibling();
         bossSpeechInstance.SetActive(true);
 
+        // BossSpeech pops up -> Boss speaks until the bubbles finish hiding (fades out with them)
+        if (bossSound != null)
+        {
+            float hide = LongestHideDuration();
+            float wait = callNextStage ? Mathf.Max(0f, ReadNextStageDelay() - hide) : 0f;
+            bossSound.PlayBossSpeaking(bossSpeechScaleDuration + bubbleShowTime + wait + hide);
+        }
+
         // BossSpeech pops up -> play BossBubbleChat's "BubbleChat" animation for a while
         if (bossBubbleChatInstance != null)
         {
@@ -788,10 +832,7 @@ public class BossManager : MonoBehaviour
         yield return new WaitForSeconds(bubbleShowTime);
 
         // Longest hide animation, so hiding can start early and finish right when the next stage begins
-        float longest = 0f;
-        if (bossBubbleChatInstance != null) longest = Mathf.Max(longest, bubbleChatHideDuration);
-        if (bossSpeechInstance != null) longest = Mathf.Max(longest, bossSpeechHideDuration);
-        if (blackGradientInstance != null) longest = Mathf.Max(longest, blackGradientHideDuration);
+        float longest = LongestHideDuration();
 
         if (callNextStage)
         {
@@ -826,6 +867,16 @@ public class BossManager : MonoBehaviour
 
         DestroyBubble();
         bubbleRoutine = null;
+    }
+
+    /// <summary>Longest of the hide animations for the bubbles currently on screen</summary>
+    float LongestHideDuration()
+    {
+        float longest = 0f;
+        if (bossBubbleChatInstance != null) longest = Mathf.Max(longest, bubbleChatHideDuration);
+        if (bossSpeechInstance != null) longest = Mathf.Max(longest, bossSpeechHideDuration);
+        if (blackGradientInstance != null) longest = Mathf.Max(longest, blackGradientHideDuration);
+        return longest;
     }
 
     IEnumerator BubbleChatAnimRoutine(Animator chatAnimator)
@@ -962,6 +1013,12 @@ public class BossManager : MonoBehaviour
         transform.position = target;
     }
 
+    /// <summary>Seconds MoveTo() takes between two points at moveSpeed</summary>
+    float MoveDuration(Vector3 from, Vector3 to)
+    {
+        return moveSpeed > 0f ? Vector3.Distance(from, to) / moveSpeed : 0f;
+    }
+
     int RandomWalkHash()
     {
         bool talk = Random.value < walknSpeechChance;
@@ -978,7 +1035,21 @@ public class BossManager : MonoBehaviour
 
         // Chat bubble appears whenever WalknSpeech or Speech is turned on
         if (activeHash == WalknSpeechHash || activeHash == SpeechHash)
+        {
             ShowChatBubble();
+            // Voice is started by BossActRoutine, because it needs the length
+            // (and, for WalknSpeech, the move direction).
+        }
+        else if (!IsSpeakingAnim(activeHash) && bossSound != null)
+        {
+            bossSound.StopSpeaking(speakingStopFade);   // not in a speaking animation -> fade the voice out
+        }
+    }
+
+    /// <summary>Animations where the Boss is talking (voice is allowed to keep playing)</summary>
+    static bool IsSpeakingAnim(int hash)
+    {
+        return hash == WalknSpeechHash || hash == SpeechHash || hash == BossWinsayingHash;
     }
 
     static MoveSide ResolveSide(MoveSide side)
@@ -1020,6 +1091,15 @@ public class BossManager : MonoBehaviour
     /// <summary>Calls GameManager.OnNextButtonClicked() and returns nextStageDelay</summary>
     float CallNextButtonAndGetDelay()
     {
+        float delay = ReadNextStageDelay();
+        if (gameManager != null)
+            gameManager.SendMessage("OnNextButtonClicked", SendMessageOptions.RequireReceiver);
+        return delay;
+    }
+
+    /// <summary>Reads GameManager.nextStageDelay without calling anything</summary>
+    float ReadNextStageDelay()
+    {
         if (gameManager == null)
         {
             Debug.LogWarning("[BossManager] gameManager is not assigned");
@@ -1049,7 +1129,6 @@ public class BossManager : MonoBehaviour
                 Debug.LogWarning("[BossManager] float nextStageDelay not found in GameManager");
         }
 
-        gameManager.SendMessage("OnNextButtonClicked", SendMessageOptions.RequireReceiver);
         return Mathf.Max(0f, delay);
     }
 
