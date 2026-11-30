@@ -4,54 +4,69 @@ public class RobotScript : MonoBehaviour
 {
     public Animator myAnimator;
 
-    [Header("Countdown Bar")]
-    public string timerManagerName = "TimerManager";   // Name of the object to search for in the scene
+    [Header("Scene Objects")]
+    public string timerManagerName = "TimerManager";
+    public string supermanManagerName = "SupermanManager";
 
     private CountdownBar countdownBar;
-    private bool lastWorkState = false;
+    private bool useIsActive = false;    // True when SupermanManager exists in the scene
 
     private static readonly int WalkHash = Animator.StringToHash("Walk");
     private static readonly int WorkHash = Animator.StringToHash("Work");
 
-    private void Start()
+    private void Awake()
     {
         myAnimator = GetComponent<Animator>();
+
+        // Search the whole scene for SupermanManager
+        GameObject supermanObj = GameObject.Find(supermanManagerName);
+        if (supermanObj != null && supermanObj.GetComponent<SupermanGameManager>() != null)
+        {
+            useIsActive = true;
+        }
+
         FindCountdownBar();
+    }
+
+    private void OnEnable()
+    {
+        // The level was switched back on: the Animator was reset while disabled,
+        // so apply the current state again right away
+        ApplyWork();
     }
 
     private void FindCountdownBar()
     {
-        // Searches the whole scene by name, regardless of hierarchy path
         GameObject timerManager = GameObject.Find(timerManagerName);
-
         if (timerManager != null)
         {
             countdownBar = timerManager.GetComponent<CountdownBar>();
         }
-
-        if (countdownBar == null)
-        {
-            Debug.LogWarning($"{name}: Could not find '{timerManagerName}' with a CountdownBar component in the scene.");
-        }
     }
 
-    private void Update()
+    // LateUpdate: read after CountdownBar has finished its Update this frame
+    private void LateUpdate()
     {
-        // Retry if TimerManager wasn't ready when this robot spawned
+        ApplyWork();
+    }
+
+    private void ApplyWork()
+    {
+        if (myAnimator == null || !myAnimator.isActiveAndEnabled) return;
+
         if (countdownBar == null)
         {
             FindCountdownBar();
             if (countdownBar == null) return;
         }
 
-        bool isRunning = countdownBar.IsRunning;
+        // Superman mode: IsActive (stays true between questions)
+        // Otherwise:     IsRunning
+        bool shouldWork = useIsActive ? countdownBar.IsActive : countdownBar.IsRunning;
 
-        // Only update the Animator when the state changes
-        if (isRunning != lastWorkState)
-        {
-            myAnimator.SetBool(WorkHash, isRunning);
-            lastWorkState = isRunning;
-        }
+        // Set every frame (cheap). A cached value would go out of sync
+        // when the Animator is reset by the level being disabled.
+        myAnimator.SetBool(WorkHash, shouldWork);
     }
 
     public void Walk()

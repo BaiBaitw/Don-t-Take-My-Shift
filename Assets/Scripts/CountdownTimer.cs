@@ -187,6 +187,16 @@ public class CountdownBar : MonoBehaviour
     /// <summary>True if the countdown was paused because GameManager.IsFinished became true</summary>
     public bool StoppedByGameManager => stoppedByGameManager;
 
+    /// <summary>
+    /// True while a round is in progress, including the short pause between questions
+    /// (when GameManager.IsFinished briefly turns true). False when paused manually,
+    /// reset, time is up, or the game is over.
+    /// </summary>
+    public bool IsActive =>
+        (running || stoppedByGameManager)
+        && timeLeft > 0f
+        && !(gameManager != null && gameManager.IsGameOver);
+
     float TargetFill => totalTime > 0f ? Mathf.Clamp01(timeLeft / totalTime) : 0f;
 
     void Start()

@@ -52,7 +52,7 @@ MonoBehaviour:
   maxRobotCount: 14
   countInterval: 0.25
   minVolume: 0
-  maxVolume: 0.5
+  maxVolume: 0.1
   volumeCurve:
     serializedVersion: 2
     m_Curve:

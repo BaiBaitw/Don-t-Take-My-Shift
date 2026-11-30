@@ -144,7 +144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentLevelMusic: 1
   playLevelMusicOnStart: 1
-  musicVolume: 0.8
+  musicVolume: 0.35
   sfxVolume: 1
   musicMixerGroup: {fileID: 0}
   sfxMixerGroup: {fileID: 0}
@@ -191,7 +191,7 @@ MonoBehaviour:
       offset: 0
     ComposerMusic:
       clip: {fileID: 8300000, guid: d8ab0e7f7c459cc43ab16a8b42f56ccd, type: 3}
-      volume: 1
+      volume: 0.6
       offset: 0
     FactoryMusic:
       clip: {fileID: 8300000, guid: 1296be2d56e543f47944ba3605b59010, type: 3}

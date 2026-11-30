@@ -6507,6 +6507,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShakeRoot
       objectReference: {fileID: 0}
+    - target: {fileID: 4516704952298069027, guid: ff8ca1ed24d26224db8d6ed7c10f54fc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4806164602453519296, guid: ff8ca1ed24d26224db8d6ed7c10f54fc, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -27016,7 +27020,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 4426436412716741791, guid: 38d278fdbc9df81449e17651235e023a, type: 3}
+    m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: -5525136387652372000, guid: e24be517cc4dbe443b5890b6a1c35c92, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -58273,8 +58277,8 @@ MonoBehaviour:
   correctColor: {r: 0.16078432, g: 0.09411766, b: 0.19215688, a: 1}
   errorDisplaySeconds: 0.2
   keyPressVisualSeconds: 0.12
-  minDigits: 8
-  maxDigits: 10
+  minDigits: 6
+  maxDigits: 8
   useRealPhoneFormats: 1
   dashChance: 0.7
   starCodeChance: 0.25
