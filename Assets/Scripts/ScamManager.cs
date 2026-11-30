@@ -85,7 +85,7 @@ public class ScamManager : MonoBehaviour
     [SerializeField] private int digitsLimit = 0;
 
     [Header("Rules")]
-    [Tooltip("Restart the current number from the beginning after a mistake")]
+    [Tooltip("Restart the current number from the beginning after any mistake (wrong key, or Call / Enter pressed too early)")]
     [SerializeField] private bool resetProgressOnMistake = false;
     [Tooltip("Make all buttons non-interactable when the game stops (finished or game over). Buttons will show their Disabled color.")]
     [SerializeField] private bool disableButtonsOnStop = false;
@@ -513,11 +513,6 @@ public class ScamManager : MonoBehaviour
         }
         else
         {
-            if (resetProgressOnMistake)
-            {
-                progress = 0;
-                RefreshDisplay();
-            }
             RegisterMistake(false);
         }
     }
@@ -527,14 +522,16 @@ public class ScamManager : MonoBehaviour
         if (!CanAcceptInput()) return;
 
         if (fromKeyboard && callBtn != null) PlayPressVisual(callBtn);
-        if (musicSound != null) musicSound.PlayCall();
 
-        // Pressing Call before the number is complete counts as a mistake
+        // Pressing Call before the number is complete counts as a mistake (no call sound)
         if (progress < keyPositions.Count)
         {
             RegisterMistake(true);
             return;
         }
+
+        // Whole number entered correctly: play the call sound
+        if (musicSound != null) musicSound.PlayCall();
 
         gameManager.CompleteCurrentStage();
 
@@ -799,6 +796,14 @@ public class ScamManager : MonoBehaviour
     /// </summary>
     private void RegisterMistake(bool isWrongCall)
     {
+        // Applies to every mistake: wrong key, extra key after the number is complete,
+        // and pressing Call / Enter too early
+        if (resetProgressOnMistake)
+        {
+            progress = 0;
+            RefreshDisplay();
+        }
+
         ShowError();
         if (musicSound != null) musicSound.PlayError();
         PlayPlayerWrongAnimation();

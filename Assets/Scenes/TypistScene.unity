@@ -262,6 +262,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.2
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.72
@@ -409,6 +412,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -856,6 +862,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -1327,6 +1336,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.75
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.2
@@ -3649,6 +3661,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.37
   robotMiddleDownDistance: 5.36
   npcMiddleSideDistance: 1.94
@@ -4695,6 +4710,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -5036,6 +5054,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -5188,6 +5209,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 5.5
   npcMiddleSideDistance: 1.62
@@ -5694,6 +5718,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -5841,6 +5868,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.71
   robotMiddleDownDistance: 3.7
   npcMiddleSideDistance: 1.28
@@ -6554,6 +6584,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -8087,6 +8120,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.47
   robotMiddleDownDistance: 7.51
   npcMiddleSideDistance: 1.87
@@ -9178,6 +9214,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.81
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.26
@@ -9960,6 +9999,9 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
   robotMiddleSideDistance: 1.24
   robotMiddleDownDistance: 6.2
   npcMiddleSideDistance: 1.69
@@ -10030,6 +10072,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 581554790}
     m_Modifications:
+    - target: {fileID: 1939679005156620, guid: 496c47762773a5846b977ede77c06708, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6756623569771810911, guid: 1878e7c9e37d70543a32883329ab9e86, type: 3}
     - target: {fileID: 1457227798531744791, guid: 496c47762773a5846b977ede77c06708, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.82
@@ -10155,6 +10201,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8588621273794873216, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4267623328739989300, guid: 32edbddf6846f6448b9959267f0c4c8a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10261,6 +10311,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: staff_12
       objectReference: {fileID: 0}
+    - target: {fileID: 2647173285443368433, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8772770138470837849, guid: 365dfb8034292c04cb9c11fa94bcff21, type: 3}
     - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
       propertyPath: robotMiddleDownDistance
       value: 2.45
@@ -10326,6 +10380,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 581554790}
     m_Modifications:
+    - target: {fileID: 935300961305269811, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3019005685938969065, guid: edaae74b264fd8b41a90cab2909dac27, type: 3}
     - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
       propertyPath: robotMiddleDownDistance
       value: 4.2
@@ -10411,6 +10469,10 @@ PrefabInstance:
       propertyPath: robotUpMoveCurve.m_Curve.Array.data[0].outSlope
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3919973407732047735, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5908062699107311649, guid: 26e7a5bae6287de40b6db40e98cce402, type: 3}
     - target: {fileID: 8780000170726579683, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.23
@@ -10520,6 +10582,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: staff_07
       objectReference: {fileID: 0}
+    - target: {fileID: 7471017498551171534, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 309830186681287816, guid: 1a2886d945266f844950d4c13af7ff98, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10589,6 +10655,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: staff_02
       objectReference: {fileID: 0}
+    - target: {fileID: 9152053243007603406, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5505067818867812898, guid: ba31420072efddb4ea01fcb8b34a18a7, type: 3}
     - target: {fileID: 9152053243007603406, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
       propertyPath: m_SortingOrder
       value: 1
@@ -10935,6 +11005,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 581554790}
     m_Modifications:
+    - target: {fileID: 2883961373766427585, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -4285632928241228262, guid: 50a2d10a6cd830541b3166ff5f606386, type: 3}
     - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
       propertyPath: robotMiddleDownDistance
       value: 2.01
@@ -11016,6 +11090,10 @@ PrefabInstance:
       propertyPath: robotUpMoveCurve.m_Curve.Array.data[0].outSlope
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 748596153543412469, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6254991172516141248, guid: bf4a472aaa43f664897b838b241347c6, type: 3}
     - target: {fileID: 792709610254512176, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.37
@@ -11125,6 +11203,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2836785025941143981, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -374188282656349157, guid: bebb97685c432494a906bfeda93a0ecd, type: 3}
     - target: {fileID: 6491518917409871136, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
       propertyPath: m_Name
       value: staff_10
@@ -11142,6 +11224,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 581554790}
     m_Modifications:
+    - target: {fileID: 2268396359675827223, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -970017061845183575, guid: aad9b47b684aa8940ad23484a2d27238, type: 3}
     - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
       propertyPath: robotSpawnDistance
       value: 3.2
@@ -11267,6 +11353,10 @@ PrefabInstance:
       propertyPath: robotUpMoveCurve.m_Curve.Array.data[0].outSlope
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4206404676298106303, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5214864289018995830, guid: f3560a18da090c64e851b8a27d7d584e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11440,6 +11530,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: staff_09
       objectReference: {fileID: 0}
+    - target: {fileID: 6797383130021951677, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8043198709826664302, guid: 0e9b9e9f04c25c54694670e79626bdb1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11509,6 +11603,10 @@ PrefabInstance:
       propertyPath: robotUpMoveCurve.m_Curve.Array.data[0].outSlope
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6962513405538641513, guid: a583a31580c234b40bc172584a9947c4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5475481821097672726, guid: a58a1afc581c517489b5ae875b74239d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,0 +1,1898 @@
+fileFormatVersion: 2
+guid: ba31420072efddb4ea01fcb8b34a18a7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5505067818867812898
+    second: staff_02_all_0
+  - first:
+      213: -3374023420927482078
+    second: staff_02_all_1
+  - first:
+      213: 7796841219274526946
+    second: staff_02_all_2
+  - first:
+      213: -7502660157472452023
+    second: staff_02_all_3
+  - first:
+      213: 3119311467306806230
+    second: staff_02_all_4
+  - first:
+      213: -8681183737963076316
+    second: staff_02_all_5
+  - first:
+      213: 4994586778003475006
+    second: staff_02_all_6
+  - first:
+      213: -2252518154200070929
+    second: staff_02_all_7
+  - first:
+      213: -6648682219966848207
+    second: staff_02_all_8
+  - first:
+      213: 7298163534209960864
+    second: staff_02_all_9
+  - first:
+      213: -4593082080787072582
+    second: staff_02_all_10
+  - first:
+      213: 9213941867848253943
+    second: staff_02_all_11
+  - first:
+      213: -3278822514121919953
+    second: staff_02_all_12
+  - first:
+      213: 4910416729547926237
+    second: staff_02_all_13
+  - first:
+      213: 1776666953314017249
+    second: staff_02_all_14
+  - first:
+      213: 1613054221013705492
+    second: staff_02_all_15
+  - first:
+      213: 7906349986883763054
+    second: staff_02_all_16
+  - first:
+      213: -4371959009217132737
+    second: staff_02_all_17
+  - first:
+      213: -5862864768602935964
+    second: staff_02_all_18
+  - first:
+      213: 2847387772005640489
+    second: staff_02_all_19
+  - first:
+      213: 2394567051096301177
+    second: staff_02_all_20
+  - first:
+      213: 8492824752263953345
+    second: staff_02_all_21
+  - first:
+      213: 2160947142641514921
+    second: staff_02_all_22
+  - first:
+      213: -5523066040894485392
+    second: staff_02_all_23
+  - first:
+      213: 2333864384553020439
+    second: staff_02_all_24
+  - first:
+      213: -5414914132753107970
+    second: staff_02_all_25
+  - first:
+      213: -2230987290508672426
+    second: staff_02_all_26
+  - first:
+      213: -8780991491445169406
+    second: staff_02_all_27
+  - first:
+      213: -7894673637089920742
+    second: staff_02_all_28
+  - first:
+      213: -2927969139593408169
+    second: staff_02_all_29
+  - first:
+      213: -4873513876317086387
+    second: staff_02_all_30
+  - first:
+      213: -7578762916580111033
+    second: staff_02_all_31
+  - first:
+      213: 943535525117104815
+    second: staff_02_all_32
+  - first:
+      213: 7441607650636854071
+    second: staff_02_all_33
+  - first:
+      213: -7462896225244910776
+    second: staff_02_all_34
+  - first:
+      213: -1956138673793582536
+    second: staff_02_all_35
+  - first:
+      213: 1350524708678936841
+    second: staff_02_all_36
+  - first:
+      213: -3117722153781584412
+    second: staff_02_all_37
+  - first:
+      213: 1456520212335060316
+    second: staff_02_all_38
+  - first:
+      213: -5672829731943090913
+    second: staff_02_all_39
+  - first:
+      213: -3845678063460312591
+    second: staff_02_all_40
+  - first:
+      213: 5661890200147376016
+    second: staff_02_all_41
+  - first:
+      213: -4469426302014430598
+    second: staff_02_all_42
+  - first:
+      213: -2260846963918598592
+    second: staff_02_all_43
+  - first:
+      213: 3471915889542364970
+    second: staff_02_all_44
+  - first:
+      213: -5713570025388583808
+    second: staff_02_all_45
+  - first:
+      213: 6698499765048208179
+    second: staff_02_all_46
+  - first:
+      213: 8466256179004644793
+    second: staff_02_all_47
+  - first:
+      213: 169694037680803913
+    second: staff_02_all_48
+  - first:
+      213: -9077275659322370996
+    second: staff_02_all_49
+  - first:
+      213: -5451527609433049267
+    second: staff_02_all_50
+  - first:
+      213: 5480408268076374442
+    second: staff_02_all_51
+  - first:
+      213: 6064307817561987560
+    second: staff_02_all_52
+  - first:
+      213: 3296955568971069340
+    second: staff_02_all_53
+  - first:
+      213: -5233639464024133707
+    second: staff_02_all_54
+  - first:
+      213: 5843580595792657974
+    second: staff_02_all_55
+  - first:
+      213: -7722532891723833278
+    second: staff_02_all_56
+  - first:
+      213: 1248182405367172563
+    second: staff_02_all_57
+  - first:
+      213: 817959775629858928
+    second: staff_02_all_58
+  - first:
+      213: 8448538354945942129
+    second: staff_02_all_59
+  - first:
+      213: 6371580246789444238
+    second: staff_02_all_60
+  - first:
+      213: -5435032333691760129
+    second: staff_02_all_61
+  - first:
+      213: 4754851312266013952
+    second: staff_02_all_62
+  - first:
+      213: -7741921771845316691
+    second: staff_02_all_63
+  - first:
+      213: 6265995032347734175
+    second: staff_02_all_64
+  - first:
+      213: 1192409501860218320
+    second: staff_02_all_65
+  - first:
+      213: 6371222531390560361
+    second: staff_02_all_66
+  - first:
+      213: -6128039821039102231
+    second: staff_02_all_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: staff_02_all_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 284
+        width: 25
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed513ff5cf11a93b0800000000000000
+      internalID: -5505067818867812898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 284
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227e4c3339f0d21d0800000000000000
+      internalID: -3374023420927482078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_2
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 284
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e05bfc87c1f33c60800000000000000
+      internalID: 7796841219274526946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_3
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 284
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942d06b665231e790800000000000000
+      internalID: -7502660157472452023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_4
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 284
+        width: 31
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbef90b0450a4b20800000000000000
+      internalID: 3119311467306806230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_5
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 284
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42520dc926d368780800000000000000
+      internalID: -8681183737963076316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_6
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 284
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a82ce4636505540800000000000000
+      internalID: 4994586778003475006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_7
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 284
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe449c05ca27db0e0800000000000000
+      internalID: -2252518154200070929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_8
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 284
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133ab664fb22bb3a0800000000000000
+      internalID: -6648682219966848207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_9
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 284
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab4b492119484560800000000000000
+      internalID: 7298163534209960864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_10
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 284
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab97976ce281240c0800000000000000
+      internalID: -4593082080787072582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_11
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 284
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1c13eaf4f7edf70800000000000000
+      internalID: 9213941867848253943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_12
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 233
+        width: 25
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22b53c9b484f72d0800000000000000
+      internalID: -3278822514121919953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_13
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 233
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddae6dfbffd452440800000000000000
+      internalID: 4910416729547926237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_14
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 233
+        width: 25
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef157c4e2df7a810800000000000000
+      internalID: 1776666953314017249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_15
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 233
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41367f68448b26610800000000000000
+      internalID: 1613054221013705492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_16
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 233
+        width: 31
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6bfe166c6ff8bd60800000000000000
+      internalID: 7906349986883763054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_17
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 233
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f374b0bd17ea353c0800000000000000
+      internalID: -4371959009217132737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_18
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 233
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46de4454e8be2aea0800000000000000
+      internalID: -5862864768602935964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_19
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 233
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929ef20b714f38720800000000000000
+      internalID: 2847387772005640489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_20
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 233
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e1377cb063b3120800000000000000
+      internalID: 2394567051096301177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 233
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb76528d139cd570800000000000000
+      internalID: 8492824752263953345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_22
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 233
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9fa8f1af93dfd10800000000000000
+      internalID: 2160947142641514921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_23
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 233
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c0671c2b02a53b0800000000000000
+      internalID: -5523066040894485392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_24
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 182
+        width: 25
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ce73bda4d836020800000000000000
+      internalID: 2333864384553020439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_25
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 182
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef33204294c5ad4b0800000000000000
+      internalID: -5414914132753107970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_26
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 182
+        width: 25
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652c1da21e0f901e0800000000000000
+      internalID: -2230987290508672426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_27
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 196
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203eea023c6a32680800000000000000
+      internalID: -8780991491445169406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_28
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 182
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a193d93a72c707290800000000000000
+      internalID: -7894673637089920742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_29
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 182
+        width: 30
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7519a31a493cd57d0800000000000000
+      internalID: -2927969139593408169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_30
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 182
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4dde2253fccd5cb0800000000000000
+      internalID: -4873513876317086387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_31
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 182
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74dc6580843d2d690800000000000000
+      internalID: -7578762916580111033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_32
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 182
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2119f9f8c181d00800000000000000
+      internalID: 943535525117104815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_33
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 182
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733f90e1bb6e54760800000000000000
+      internalID: 7441607650636854071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_34
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 182
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b6caa5c677e6890800000000000000
+      internalID: -7462896225244910776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_35
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 182
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a31218d366ad4e0800000000000000
+      internalID: -1956138673793582536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_36
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 182
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909223131170eb210800000000000000
+      internalID: 1350524708678936841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_37
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 128
+        width: 25
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed9b733830abb4d0800000000000000
+      internalID: -3117722153781584412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_38
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 128
+        width: 25
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5568688a69963410800000000000000
+      internalID: 1456520212335060316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_39
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 128
+        width: 25
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15f14c2a6f0641b0800000000000000
+      internalID: -5672829731943090913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_40
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 128
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f99fe23d2861aac0800000000000000
+      internalID: -3845678063460312591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_41
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 128
+        width: 31
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097bc099323139e40800000000000000
+      internalID: 5661890200147376016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_42
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 128
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7264a6557869f1c0800000000000000
+      internalID: -4469426302014430598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_43
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 128
+        width: 28
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e8c103aabdf90e0800000000000000
+      internalID: -2260846963918598592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_44
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 128
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ff4364b19be2030800000000000000
+      internalID: 3471915889542364970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_45
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 128
+        width: 28
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084d46d655255b0b0800000000000000
+      internalID: -5713570025388583808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_46
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 128
+        width: 28
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b6cbfcb0ad5fc50800000000000000
+      internalID: 6698499765048208179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_47
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 128
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd170f732f2e7570800000000000000
+      internalID: 8466256179004644793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_48
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 128
+        width: 28
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940577404dfda5200800000000000000
+      internalID: 169694037680803913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_49
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 77
+        width: 25
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c445acd91e9070280800000000000000
+      internalID: -9077275659322370996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_50
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 77
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d47328cc5884854b0800000000000000
+      internalID: -5451527609433049267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_51
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 77
+        width: 25
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa95eca88425e0c40800000000000000
+      internalID: 5480408268076374442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_52
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 77
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e9186a74dfb82450800000000000000
+      internalID: 6064307817561987560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_53
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 77
+        width: 31
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9734c83f9321cd20800000000000000
+      internalID: 3296955568971069340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_54
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 77
+        width: 31
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf2060f2a06e57b0800000000000000
+      internalID: -5233639464024133707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_55
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 77
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e369c5791981150800000000000000
+      internalID: 5843580595792657974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_56
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 77
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240e78e204d04d490800000000000000
+      internalID: -7722532891723833278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_57
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 77
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd8dc6d84f625110800000000000000
+      internalID: 1248182405367172563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_58
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 77
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078d9fa051af95b00800000000000000
+      internalID: 817959775629858928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_59
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 77
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172e0dd1fdc3f3570800000000000000
+      internalID: 8448538354945942129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_60
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 77
+        width: 28
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82d7c3f9766c6850800000000000000
+      internalID: 6371580246789444238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_61
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 2
+        width: 25
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff15a8773e2e294b0800000000000000
+      internalID: -5435032333691760129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_62
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 2
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d6a638310acf140800000000000000
+      internalID: 4754851312266013952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_63
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 2
+        width: 25
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf0c4eba2b2f8490800000000000000
+      internalID: -7741921771845316691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_64
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90f273884945f650800000000000000
+      internalID: 6265995032347734175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_65
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 2
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5cd21df1a4c8010800000000000000
+      internalID: 1192409501860218320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_66
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 3
+        width: 44
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968df78d2212b6850800000000000000
+      internalID: 6371222531390560361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staff_02_all_67
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 4
+        width: 44
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e614812044d4faa0800000000000000
+      internalID: -6128039821039102231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      staff_02_all_0: -5505067818867812898
+      staff_02_all_1: -3374023420927482078
+      staff_02_all_10: -4593082080787072582
+      staff_02_all_11: 9213941867848253943
+      staff_02_all_12: -3278822514121919953
+      staff_02_all_13: 4910416729547926237
+      staff_02_all_14: 1776666953314017249
+      staff_02_all_15: 1613054221013705492
+      staff_02_all_16: 7906349986883763054
+      staff_02_all_17: -4371959009217132737
+      staff_02_all_18: -5862864768602935964
+      staff_02_all_19: 2847387772005640489
+      staff_02_all_2: 7796841219274526946
+      staff_02_all_20: 2394567051096301177
+      staff_02_all_21: 8492824752263953345
+      staff_02_all_22: 2160947142641514921
+      staff_02_all_23: -5523066040894485392
+      staff_02_all_24: 2333864384553020439
+      staff_02_all_25: -5414914132753107970
+      staff_02_all_26: -2230987290508672426
+      staff_02_all_27: -8780991491445169406
+      staff_02_all_28: -7894673637089920742
+      staff_02_all_29: -2927969139593408169
+      staff_02_all_3: -7502660157472452023
+      staff_02_all_30: -4873513876317086387
+      staff_02_all_31: -7578762916580111033
+      staff_02_all_32: 943535525117104815
+      staff_02_all_33: 7441607650636854071
+      staff_02_all_34: -7462896225244910776
+      staff_02_all_35: -1956138673793582536
+      staff_02_all_36: 1350524708678936841
+      staff_02_all_37: -3117722153781584412
+      staff_02_all_38: 1456520212335060316
+      staff_02_all_39: -5672829731943090913
+      staff_02_all_4: 3119311467306806230
+      staff_02_all_40: -3845678063460312591
+      staff_02_all_41: 5661890200147376016
+      staff_02_all_42: -4469426302014430598
+      staff_02_all_43: -2260846963918598592
+      staff_02_all_44: 3471915889542364970
+      staff_02_all_45: -5713570025388583808
+      staff_02_all_46: 6698499765048208179
+      staff_02_all_47: 8466256179004644793
+      staff_02_all_48: 169694037680803913
+      staff_02_all_49: -9077275659322370996
+      staff_02_all_5: -8681183737963076316
+      staff_02_all_50: -5451527609433049267
+      staff_02_all_51: 5480408268076374442
+      staff_02_all_52: 6064307817561987560
+      staff_02_all_53: 3296955568971069340
+      staff_02_all_54: -5233639464024133707
+      staff_02_all_55: 5843580595792657974
+      staff_02_all_56: -7722532891723833278
+      staff_02_all_57: 1248182405367172563
+      staff_02_all_58: 817959775629858928
+      staff_02_all_59: 8448538354945942129
+      staff_02_all_6: 4994586778003475006
+      staff_02_all_60: 6371580246789444238
+      staff_02_all_61: -5435032333691760129
+      staff_02_all_62: 4754851312266013952
+      staff_02_all_63: -7741921771845316691
+      staff_02_all_64: 6265995032347734175
+      staff_02_all_65: 1192409501860218320
+      staff_02_all_66: 6371222531390560361
+      staff_02_all_67: -6128039821039102231
+      staff_02_all_7: -2252518154200070929
+      staff_02_all_8: -6648682219966848207
+      staff_02_all_9: 7298163534209960864
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

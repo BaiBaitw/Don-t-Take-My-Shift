@@ -89,6 +89,17 @@ public class NpcScript : MonoBehaviour
     [Tooltip("Left / Right: how far the NPC moves horizontally when exiting.")]
     public float npcExitDistance = 8f;
 
+    [Tooltip("Check this if the NPC's walk animation faces RIGHT by default.\n" +
+             "The NPC is flipped horizontally so it faces the direction it walks when exiting.\n" +
+             "If the NPC looks backwards, toggle this.")]
+    public bool npcFacesRightByDefault = true;
+
+    [Tooltip("NPC Animator bool parameter set to true while the NPC moves left / right.")]
+    public string npcWalkParameter = "Walk";
+
+    [Tooltip("NPC Animator bool parameter set to true while the NPC moves down.")]
+    public string npcFrontWalkParameter = "FrontWalk";
+
     [Header("Middle Entry/Exit Settings")]
     [Tooltip("Middle-Left / Middle-Right: horizontal distance of the robot's path.")]
     public float robotMiddleSideDistance = 4f;
@@ -336,10 +347,28 @@ public class NpcScript : MonoBehaviour
         }
         transform.localPosition = posA;
 
+        // Flip the NPC so it faces the direction it walks (it moves toward 'side')
+        float npcDefaultFacing = npcFacesRightByDefault ? 1f : -1f;
+        if (side != npcDefaultFacing)
+        {
+            Vector3 scale = transform.localScale;
+            scale.x = -scale.x;
+            transform.localScale = scale;
+        }
+
+        // The NPC's Animator can be on this object or a child
+        Animator npcAnimator = GetComponentInChildren<Animator>(true);
+
         List<Vector3> exitPath = BuildNpcExitPath(transform.position, side, isMiddle);
 
         foreach (Vector3 waypoint in exitPath)
         {
+            // Left / right -> Walk, down -> FrontWalk
+            Vector3 segment = waypoint - transform.position;
+            bool movingDown = segment.y < 0f && Mathf.Abs(segment.y) > Mathf.Abs(segment.x);
+            SetAnimatorBool(npcAnimator, npcWalkParameter, !movingDown);
+            SetAnimatorBool(npcAnimator, npcFrontWalkParameter, movingDown);
+
             while ((transform.position - waypoint).sqrMagnitude > 0.0001f)
             {
                 transform.position = Vector3.MoveTowards(
@@ -348,23 +377,32 @@ public class NpcScript : MonoBehaviour
             }
             transform.position = waypoint;
         }
+
+        // Finished moving: turn off both animations
+        SetAnimatorBool(npcAnimator, npcWalkParameter, false);
+        SetAnimatorBool(npcAnimator, npcFrontWalkParameter, false);
     }
 
     // ---------- Animation helpers ----------
 
     private void SetBackWalk(Animator animator, bool value)
     {
-        if (animator == null || string.IsNullOrEmpty(backWalkParameter))
+        SetAnimatorBool(animator, backWalkParameter, value);
+    }
+
+    // Sets a bool parameter only if it exists on the Animator, to avoid Animator warnings
+    private static void SetAnimatorBool(Animator animator, string parameter, bool value)
+    {
+        if (animator == null || string.IsNullOrEmpty(parameter))
         {
             return;
         }
 
-        // Only set the parameter if it exists, to avoid Animator warnings
         foreach (AnimatorControllerParameter p in animator.parameters)
         {
-            if (p.name == backWalkParameter && p.type == AnimatorControllerParameterType.Bool)
+            if (p.name == parameter && p.type == AnimatorControllerParameterType.Bool)
             {
-                animator.SetBool(backWalkParameter, value);
+                animator.SetBool(parameter, value);
                 return;
             }
         }

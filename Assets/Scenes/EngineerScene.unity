@@ -10732,10 +10732,22 @@ PrefabInstance:
       propertyPath: targetCanvas
       value: 
       objectReference: {fileID: 462255676}
+    - target: {fileID: 1549529745263558273, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
+      propertyPath: bossBubbleChatPrefab
+      value: 
+      objectReference: {fileID: 5194055715634574214, guid: e953b1eb28f1b644fa778118260c53c5, type: 3}
     - target: {fileID: 2293143754656099798, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 3363741319620841441, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7097084118853888880, guid: 3b61d515b793b5d4495c42e98ca1e719, type: 3}
+    - target: {fileID: 7428421279267803585, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 28edde839946e8f4b8e5af65928a5632, type: 2}
     - target: {fileID: 8695843990729425747, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 509.89
