@@ -100,6 +100,31 @@ public class NpcScript : MonoBehaviour
     [Tooltip("NPC Animator bool parameter set to true while the NPC moves down.")]
     public string npcFrontWalkParameter = "FrontWalk";
 
+    [Header("Scam Scene Settings")]
+    [Tooltip("When checked, a Guard comes in first (same side and path as the robot), walks to the NPC " +
+             "and is removed when it touches the NPC. Then the NPC exits, and the robot enters " +
+             "at the moment the NPC starts moving.")]
+    public bool scamScene = false;
+
+    [Tooltip("Guard prefab.")]
+    public GameObject guard;
+
+    [Tooltip("Guard movement speed (units per second).")]
+    public float guardMoveSpeed = 3f;
+
+    [Tooltip("The Guard 'touches' the NPC when it gets within this distance. Then the Guard is removed.")]
+    public float guardTouchDistance = 0.5f;
+
+    [Tooltip("Check this if the Guard prefab's walk animation faces RIGHT by default.\n" +
+             "If the Guard looks backwards, toggle this.")]
+    public bool guardFacesRightByDefault = true;
+
+    [Tooltip("Guard Animator bool parameter set to true while the Guard moves left / right.")]
+    public string guardWalkParameter = "Walk";
+
+    [Tooltip("Guard Animator bool parameter set to true while the Guard moves upward.")]
+    public string guardBackWalkParameter = "BackWalk";
+
     [Header("Middle Entry/Exit Settings")]
     [Tooltip("Middle-Left / Middle-Right: horizontal distance of the robot's path.")]
     public float robotMiddleSideDistance = 4f;
@@ -192,34 +217,32 @@ public class NpcScript : MonoBehaviour
             yield return new WaitForSeconds(delay);
         }
 
-        Vector3 target = GetNpcBaseWorldPosition() + robotTargetOffset;
+        Vector3 npcBase = GetNpcBaseWorldPosition();
+        Vector3 target = npcBase + robotTargetOffset;
+        bool npcExitAlreadyStarted = false;
+
+        // Scam Scene: the Guard comes in first, touches the NPC, then the NPC exits
+        if (scamScene)
+        {
+            if (guard == null)
+            {
+                Debug.LogWarning($"[{name}] NpcScript: Scam Scene is on but the Guard prefab is not assigned. " +
+                                 "Skipping the Guard.", this);
+            }
+            else
+            {
+                yield return GuardRoutine(npcBase, side, isMiddle);
+
+                // The NPC starts exiting now, and the robot enters at the same moment
+                StartCoroutine(NpcExitRoutine(side, isMiddle));
+                npcExitAlreadyStarted = true;
+            }
+        }
+
         List<Vector3> robotPath = BuildRobotPath(target, side, isMiddle);
 
-        // Spawn at the same Hierarchy path as this NPC (same parent), keeping the world position
-        Transform spawnParent = spawnUnderNpcParent ? transform.parent : null;
-        GameObject newRobot = Instantiate(robot, robotPath[0], robot.transform.rotation, spawnParent);
-
-        // Place the robot right after this NPC among its siblings
-        if (spawnParent != null)
-        {
-            newRobot.transform.SetSiblingIndex(transform.GetSiblingIndex() + 1);
-        }
-
-        // Flip the robot so its walk animation faces the walking direction.
         // Entering from the left = walking right (+1), entering from the right = walking left (-1).
-        float walkDirection = -side;
-        float defaultFacing = robotFacesRightByDefault ? 1f : -1f;
-        if (walkDirection != defaultFacing)
-        {
-            Vector3 scale = newRobot.transform.localScale;
-            scale.x = -scale.x;
-            newRobot.transform.localScale = scale;
-        }
-
-        if (matchNpcSorting)
-        {
-            ApplyNpcSorting(newRobot);
-        }
+        GameObject newRobot = SpawnCharacter(robot, robotPath[0], -side, robotFacesRightByDefault);
 
         // RobotScript and Animator live on a child object of the prefab
         RobotScript robotScript = newRobot.GetComponentInChildren<RobotScript>(true);
@@ -231,13 +254,97 @@ public class NpcScript : MonoBehaviour
         Animator robotAnimator = newRobot.GetComponentInChildren<Animator>(true);
 
         yield return MoveRobotRoutine(newRobot.transform, robotScript, robotAnimator,
-                                      robotPath, target, side, isMiddle);
+                                      robotPath, target, side, isMiddle, npcExitAlreadyStarted);
+    }
+
+    // Spawns a prefab at the NPC's Hierarchy path / sorting, flipped to face the walking direction.
+    private GameObject SpawnCharacter(GameObject prefab, Vector3 position, float walkDirection, bool facesRightByDefault)
+    {
+        // Spawn at the same Hierarchy path as this NPC (same parent), keeping the world position
+        Transform spawnParent = spawnUnderNpcParent ? transform.parent : null;
+        GameObject obj = Instantiate(prefab, position, prefab.transform.rotation, spawnParent);
+
+        // Place it right after this NPC among its siblings
+        if (spawnParent != null)
+        {
+            obj.transform.SetSiblingIndex(transform.GetSiblingIndex() + 1);
+        }
+
+        // Flip so the walk animation faces the walking direction
+        float defaultFacing = facesRightByDefault ? 1f : -1f;
+        if (walkDirection != defaultFacing)
+        {
+            Vector3 scale = obj.transform.localScale;
+            scale.x = -scale.x;
+            obj.transform.localScale = scale;
+        }
+
+        if (matchNpcSorting)
+        {
+            ApplyNpcSorting(obj);
+        }
+
+        return obj;
+    }
+
+    // Scam Scene: the Guard walks the same path as the robot toward the NPC.
+    // Left / Right: walks horizontally to the NPC.
+    // Middle-Left / Middle-Right: walks up to the NPC's height, then sideways toward the NPC.
+    // When it touches the NPC, the Guard is removed.
+    private IEnumerator GuardRoutine(Vector3 npcBase, float side, bool isMiddle)
+    {
+        List<Vector3> path = BuildRobotPath(npcBase, side, isMiddle);
+        GameObject newGuard = SpawnCharacter(guard, path[0], -side, guardFacesRightByDefault);
+        Transform guardTransform = newGuard.transform;
+        Animator guardAnimator = newGuard.GetComponentInChildren<Animator>(true);
+
+        bool touched = false;
+
+        for (int i = 1; i < path.Count && !touched; i++)
+        {
+            Vector3 waypoint = path[i];
+
+            // Up -> BackWalk, left / right -> Walk
+            Vector3 segment = waypoint - path[i - 1];
+            bool movingUp = segment.y > 0f && Mathf.Abs(segment.y) > Mathf.Abs(segment.x);
+            SetAnimatorBool(guardAnimator, guardBackWalkParameter, movingUp);
+            SetAnimatorBool(guardAnimator, guardWalkParameter, !movingUp);
+
+            while (guardTransform != null &&
+                   (guardTransform.position - waypoint).sqrMagnitude > 0.0001f)
+            {
+                guardTransform.position = Vector3.MoveTowards(
+                    guardTransform.position, waypoint, guardMoveSpeed * Time.deltaTime);
+
+                // Touched the NPC
+                if (Vector3.Distance(guardTransform.position, npcBase) <= guardTouchDistance)
+                {
+                    touched = true;
+                    break;
+                }
+
+                yield return null;
+            }
+
+            if (guardTransform == null)
+            {
+                yield break;
+            }
+        }
+
+        // Remove the Guard (also if it reached the NPC without hitting the touch distance)
+        if (newGuard != null)
+        {
+            Destroy(newGuard);
+        }
     }
 
     private IEnumerator MoveRobotRoutine(Transform robotTransform, RobotScript robotScript, Animator robotAnimator,
-                                         List<Vector3> path, Vector3 target, float side, bool isMiddle)
+                                         List<Vector3> path, Vector3 target, float side, bool isMiddle,
+                                         bool npcExitAlreadyStarted)
     {
-        bool npcExitStarted = false;
+        // In Scam Scene the NPC is already exiting, so the trigger distance is not used
+        bool npcExitStarted = npcExitAlreadyStarted;
         bool isWalking = false;
 
         // path[0] is the spawn position, so start moving toward path[1]

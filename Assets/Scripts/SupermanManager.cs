@@ -20,7 +20,7 @@ using UnityEditor;
 /// Flow:
 ///  -1. On scene load: fisheye zoom-out intro (URP Lens Distortion on a Volume; affects the scene
 ///      and any Canvas set to Screen Space - Camera).
-///   0. Debug Mode OFF (default): a 3-2-1-GO countdown plays on countdownNumber, then the game starts.
+///   0. Debug Mode OFF (default): a 3-2-1-GO countdown plays (Countdown Images + GO Image), then the game starts.
 ///      Debug Mode ON: StartGameButton / NextGameButton are shown instead (for testing).
 ///   1. Press StartGameButton -> a random level slides in and its StartGame() is called.
 ///   2. When the level calls CompleteCurrentStage(), score is added (with Fever multiplier),
@@ -76,25 +76,15 @@ public class SupermanGameManager : GameManager
     public enum SlideFrom { Right, Left, Random }
     public enum IntroFocus { Player, Target, ScreenCenter }
 
-    /// <summary>Settings for a pop-up (e.g. "+200", "+2s") that jumps up, stays, fades out and is destroyed.</summary>
+    /// <summary>Animation for a pop-up image (+200, +400, +600, +time): pop in + jump up -> show -> fade out -> hidden.</summary>
     [Serializable]
-    public class PopupSettings
+    public class PopupAnimation
     {
-        [Tooltip("Prefab to spawn (a UI object for the Canvas). A scene object can also be used as a template; it is hidden at start")]
-        public GameObject prefab;
-        [Tooltip("Where it appears, e.g. ScoreUI or the countdown bar. Empty = the prefab's own position under Spawn Parent")]
-        public RectTransform spawnAt;
-        [Tooltip("Parent it is created under. Empty = Spawn At's parent, or the root Canvas")]
-        public RectTransform spawnParent;
-        [Tooltip("Offset from the spawn position (UI units)")]
-        public Vector2 spawnOffset = Vector2.zero;
-        [Tooltip("Random extra offset (+/- this much), so several pop-ups don't sit exactly on top of each other")]
+        [Tooltip("Random extra offset (+/- this much) from the object's own position (UI units)")]
         public Vector2 randomOffset = new Vector2(15f, 0f);
-        [Tooltip("Text format, {0} = the value. e.g. \"+{0}\", \"+{0}s\". Empty = keep the prefab's text")]
-        public string textFormat = "+{0}";
 
         [Header("Pop In (scale)")]
-        [Tooltip("Scale when it appears (1 = the prefab's normal size)")]
+        [Tooltip("Scale when it appears (1 = the object's normal size)")]
         public float startScale = 0.3f;
         [Tooltip("Seconds to grow to normal size")]
         public float scaleInDuration = 0.25f;
@@ -116,7 +106,7 @@ public class SupermanGameManager : GameManager
         [Header("Show / Fade Out")]
         [Tooltip("Seconds it stays fully visible after the jump")]
         public float showTime = 0.4f;
-        [Tooltip("Seconds to fade out (then it is destroyed)")]
+        [Tooltip("Seconds to fade out (then it is hidden again)")]
         public float fadeDuration = 0.4f;
         [Tooltip("Extra distance it drifts up while fading (UI units)")]
         public float fadeDrift = 20f;
@@ -252,10 +242,10 @@ public class SupermanGameManager : GameManager
     [SerializeField] private AnimationCurve homeFisheyeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     [Header("Start Countdown (when Debug Mode is OFF)")]
-    [Tooltip("TextMeshPro - Text (UI) under the Canvas. Shows 3, 2, 1, GO, then is hidden")]
-    [SerializeField] private TMP_Text countdownNumber;
-    [Tooltip("Counts down from this number (3 = 3, 2, 1, GO)")]
-    [SerializeField] private int countdownFrom = 3;
+    [Tooltip("Image objects in the Canvas, shown one at a time in this order (e.g. 3, 2, 1). Hidden until their turn")]
+    [SerializeField] private GameObject[] countdownImages = new GameObject[3];
+    [Tooltip("Image object in the Canvas shown after the numbers (GO)")]
+    [SerializeField] private GameObject goImage;
     [Tooltip("Seconds to wait after the scene loads before the first number")]
     [SerializeField] private float countdownStartDelay = 0.3f;
     [Tooltip("Seconds each number (3, 2, 1) stays on screen. This sets the countdown speed")]
@@ -266,8 +256,6 @@ public class SupermanGameManager : GameManager
     [SerializeField] private float numberEndScale = 0.6f;
     [Tooltip("How the number shrinks over its time (0 = start scale, 1 = end scale)")]
     [SerializeField] private AnimationCurve numberScaleCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
-    [Tooltip("Text shown after the last number")]
-    [SerializeField] private string goText = "GO";
     [Tooltip("Seconds GO stays on screen before the game starts")]
     [SerializeField] private float goDuration = 0.8f;
     [Tooltip("GO scale when it appears")]
@@ -302,23 +290,28 @@ public class SupermanGameManager : GameManager
     [Tooltip("Text format, {0} = high score. e.g. \"BEST {0}\"")]
     [SerializeField] private string highScoreFormat = "BEST {0}";
 
-    [Header("Pop-up: Add Score (+200 / Fever +400)")]
-    [SerializeField] private PopupSettings scorePopup = new PopupSettings();
-    [Tooltip("Change the text colour of the score pop-up during Fever")]
-    [SerializeField] private bool scorePopupFeverColor = true;
-    [SerializeField] private Color scorePopupFeverTextColor = new Color(1f, 0.75f, 0.1f, 1f);
-    [Tooltip("Extra size of the score pop-up during Fever (1 = same size)")]
-    [SerializeField] private float scorePopupFeverScale = 1.25f;
+    [Header("Pop-up Images: Score (shown at their own position in the Canvas)")]
+    [Tooltip("Shown for a normal clear (+200)")]
+    [SerializeField] private GameObject scorePopupNormal;
+    [Tooltip("Shown for a Fever clear (+400)")]
+    [SerializeField] private GameObject scorePopupFever;
+    [Tooltip("Shown for a Combo clear (+600), see Combo Tier Streak in Fever")]
+    [SerializeField] private GameObject scorePopupCombo;
+    [SerializeField] private PopupAnimation scorePopupAnim = new PopupAnimation();
 
-    [Header("Pop-up: Add Time (when CountdownBar.AddBonusTime() adds time)")]
-    [Tooltip("The prefab's text is never changed (Text Format is ignored here)")]
-    [SerializeField] private PopupSettings timePopup = new PopupSettings { textFormat = "" };
+    [Header("Pop-up Image: Add Time (when CountdownBar.AddBonusTime() adds time)")]
+    [SerializeField] private GameObject timePopupObject;
+    [SerializeField] private PopupAnimation timePopupAnim = new PopupAnimation();
 
     [Header("Fever")]
     [Tooltip("Clears in a row with no mistake needed to start Fever")]
     [SerializeField] private int feverStreakRequired = 3;
-    [Tooltip("Score multiplier during Fever")]
+    [Tooltip("Score multiplier during Fever (200 x 2 = +400)")]
     [SerializeField] private float feverMultiplier = 2f;
+    [Tooltip("When the COMBO (clears in a row with no mistake) has reached this number, clears give the Combo score (+600). 0 = off")]
+    [SerializeField] private int comboTierStreak = 6;
+    [Tooltip("Score multiplier for the Combo tier (200 x 3 = +600)")]
+    [SerializeField] private float comboTierMultiplier = 3f;
     [Tooltip("Optional: shown while Fever is on")]
     [SerializeField] private GameObject feverEffect;
     [Tooltip("Seconds added to the countdown bar for each clear while Fever is on (0 = none)")]
@@ -381,6 +374,8 @@ public class SupermanGameManager : GameManager
     public int Score { get; private set; }
     public int Streak => streak;
     public bool IsFever { get; private set; }
+    /// <summary>Score tier the next clear will get: 0 = normal (+200), 1 = Fever (+400), 2 = Combo (+600)</summary>
+    public int CurrentScoreTier => !IsFever ? 0 : (comboTierStreak > 0 && streak >= comboTierStreak ? 2 : 1);
     /// <summary>Questions completed this run</summary>
     public int TotalClears { get; private set; }
     /// <summary>Longest COMBO this run (most clears in a row without a mistake)</summary>
@@ -563,7 +558,10 @@ public class SupermanGameManager : GameManager
             nextGameButton.gameObject.SetActive(false);
         }
 
-        if (countdownNumber != null) countdownNumber.gameObject.SetActive(false);
+        // Countdown images are hidden until their turn
+        if (countdownImages != null)
+            foreach (GameObject img in countdownImages) if (img != null) img.SetActive(false);
+        if (goImage != null) goImage.SetActive(false);
 
         // ScoreUI: hidden by the leaderboard at Game Over, so make sure it is visible again on every load
         if (scoreUIObject == null) scoreUIObject = FindInSceneIgnoreCase("ScoreUI");
@@ -593,9 +591,11 @@ public class SupermanGameManager : GameManager
 
         if (feverEffect != null) feverEffect.SetActive(false);
 
-        // Pop-up templates that are scene objects are only used for cloning
-        HideIfSceneTemplate(scorePopup.prefab);
-        HideIfSceneTemplate(timePopup.prefab);
+        // Pop-up images: remember their own position / size, then hide them until needed
+        RegisterPopup(scorePopupNormal);
+        RegisterPopup(scorePopupFever);
+        RegisterPopup(scorePopupCombo);
+        RegisterPopup(timePopupObject);
 
         SetupPlayerAnimator();
         UpdateScoreUI();
@@ -944,9 +944,10 @@ public class SupermanGameManager : GameManager
         phase = Phase.Transition;
         TotalClears++;
 
-        // Score (multiplier applies if Fever was already on)
-        float mult = IsFever ? feverMultiplier : 1f;
-        AddScore(Mathf.RoundToInt(scorePerClear * mult));
+        // Score (tier comes from the Fever / COMBO state before this clear)
+        int tier = CurrentScoreTier;
+        float mult = tier == 2 ? comboTierMultiplier : tier == 1 ? feverMultiplier : 1f;
+        AddScore(Mathf.RoundToInt(scorePerClear * mult), tier);
 
         // Fever time bonus (also only if Fever was already on)
         if (IsFever && feverTimeBonus > 0f && countdown != null)
@@ -1148,42 +1149,48 @@ public class SupermanGameManager : GameManager
 
         if (countdownStartDelay > 0f) yield return Wait(countdownStartDelay);
 
-        if (countdownNumber == null)
+        // 3, 2, 1 (each image shrinks, then is hidden)
+        int step = countdownImages != null ? countdownImages.Length : 0;
+        if (countdownImages != null)
         {
-            Debug.LogWarning("[SupermanGameManager] Countdown Number is not assigned; starting the game without a countdown.", this);
-            IsCountingDown = false;
-            StartSuperman();
-            yield break;
-        }
-
-        RectTransform rt = countdownNumber.rectTransform;
-        Vector3 baseScale = rt.localScale;
-        Vector2 basePos = rt.anchoredPosition;
-        countdownNumber.gameObject.SetActive(true);
-
-        // 3, 2, 1 (shrink)
-        for (int n = Mathf.Max(0, countdownFrom); n >= 1; n--)
-        {
-            countdownNumber.text = n.ToString();
-            onCountdownStep.Invoke(n);
-            PlaySound(m => m.PlayCountdown());
-
-            float t = 0f;
-            float d = Mathf.Max(0.01f, numberDuration);
-            while (t < d)
+            foreach (GameObject img in countdownImages)
             {
-                float k = numberScaleCurve.Evaluate(Mathf.Clamp01(t / d));
-                rt.localScale = baseScale * Mathf.LerpUnclamped(numberStartScale, numberEndScale, k);
-                yield return null;
-                t += DeltaTime();
+                if (img == null) { step--; continue; }
+
+                onCountdownStep.Invoke(step);
+                PlaySound(m => m.PlayCountdown());
+
+                Transform tr = img.transform;
+                Vector3 baseScale = tr.localScale;
+                img.SetActive(true);
+
+                float t = 0f;
+                float d = Mathf.Max(0.01f, numberDuration);
+                while (t < d)
+                {
+                    float k = numberScaleCurve.Evaluate(Mathf.Clamp01(t / d));
+                    tr.localScale = baseScale * Mathf.LerpUnclamped(numberStartScale, numberEndScale, k);
+                    yield return null;
+                    t += DeltaTime();
+                }
+
+                tr.localScale = baseScale;
+                img.SetActive(false);
+                step--;
             }
         }
 
-        // GO (grow + shake)
-        countdownNumber.text = goText;
+        // GO (grows + shakes, then is hidden)
         onCountdownStep.Invoke(0);
         PlaySound(m => m.PlayGo());
+        if (goImage != null)
         {
+            Transform tr = goImage.transform;
+            RectTransform rt = tr as RectTransform;
+            Vector3 baseScale = tr.localScale;
+            Vector3 basePos = rt != null ? (Vector3)rt.anchoredPosition : tr.localPosition;
+            goImage.SetActive(true);
+
             float t = 0f;
             float d = Mathf.Max(0.01f, goDuration);
             float nextShake = 0f;
@@ -1191,7 +1198,7 @@ public class SupermanGameManager : GameManager
             while (t < d)
             {
                 float p = Mathf.Clamp01(t / d);
-                rt.localScale = baseScale * Mathf.LerpUnclamped(goStartScale, goEndScale, goScaleCurve.Evaluate(p));
+                tr.localScale = baseScale * Mathf.LerpUnclamped(goStartScale, goEndScale, goScaleCurve.Evaluate(p));
 
                 if (goShakeStrength > 0f && t >= nextShake)
                 {
@@ -1199,17 +1206,22 @@ public class SupermanGameManager : GameManager
                     offset = UnityEngine.Random.insideUnitCircle * strength;
                     nextShake = t + 1f / Mathf.Max(1f, goShakeFrequency);
                 }
-                rt.anchoredPosition = basePos + offset;
+                if (rt != null) rt.anchoredPosition = (Vector2)basePos + offset;
+                else tr.localPosition = basePos + (Vector3)offset;
 
                 yield return null;
                 t += DeltaTime();
             }
-        }
 
-        // Restore and hide, then start
-        rt.localScale = baseScale;
-        rt.anchoredPosition = basePos;
-        countdownNumber.gameObject.SetActive(false);
+            tr.localScale = baseScale;
+            if (rt != null) rt.anchoredPosition = basePos;
+            else tr.localPosition = basePos;
+            goImage.SetActive(false);
+        }
+        else
+        {
+            yield return Wait(goDuration);
+        }
 
         IsCountingDown = false;
         StartSuperman();
@@ -1496,118 +1508,120 @@ public class SupermanGameManager : GameManager
     // ============================================================
     //  Score / Fever / Mistakes
     // ============================================================
-    private void AddScore(int amount)
+    private void AddScore(int amount, int tier)
     {
         Score += amount;
         UpdateScoreUI();
         onScoreChanged.Invoke(Score);
 
-        // Fever clear = score + bonus time, so it gets its own sound
-        if (IsFever) PlaySound(m => m.PlayFeverGetPointAddTime());
+        // Fever / Combo clear = score + bonus time, so it gets its own sound
+        if (tier > 0) PlaySound(m => m.PlayFeverGetPointAddTime());
         else PlaySound(m => m.PlayGetPoint());
 
-        // "+200" (or "+400" during Fever)
-        GameObject pop = SpawnPopup(scorePopup, amount.ToString(), IsFever ? scorePopupFeverScale : 1f);
-        if (pop != null && IsFever && scorePopupFeverColor)
-        {
-            TMP_Text txt = pop.GetComponentInChildren<TMP_Text>(true);
-            if (txt != null) txt.color = scorePopupFeverTextColor;
-        }
+        // +200 / +400 / +600 image
+        GameObject img = tier == 2 ? scorePopupCombo : tier == 1 ? scorePopupFever : scorePopupNormal;
+        ShowPopup(img, scorePopupAnim);
     }
 
     private void OnCountdownBonusTime()
     {
-        SpawnPopup(timePopup, null, 1f);   // null = keep the prefab's own text
+        ShowPopup(timePopupObject, timePopupAnim);
     }
 
     // ============================================================
-    //  Pop-ups (AddScore / AddTime)
+    //  Pop-up images (+200 / +400 / +600 / +time)
+    //  The objects already in the Canvas are shown, animated, then hidden again (never destroyed).
     // ============================================================
-    private static void HideIfSceneTemplate(GameObject obj)
+    private class PopupState
     {
-        if (obj != null && obj.scene.IsValid()) obj.SetActive(false);
+        public RectTransform rt;
+        public CanvasGroup group;
+        public Vector2 basePos;
+        public Vector3 baseScale;
+        public Coroutine routine;
     }
 
-    /// <summary>Creates a pop-up, sets its text (value null = text untouched) and plays: pop in + jump up -> show -> fade out -> destroy.</summary>
-    private GameObject SpawnPopup(PopupSettings p, string value, float sizeMultiplier)
+    private readonly Dictionary<GameObject, PopupState> popups = new Dictionary<GameObject, PopupState>();
+
+    private void RegisterPopup(GameObject obj)
     {
-        if (p == null || p.prefab == null) return null;
+        if (obj == null || popups.ContainsKey(obj)) return;
 
-        Transform parent = p.spawnParent != null ? p.spawnParent
-                         : p.spawnAt != null ? p.spawnAt.parent
-                         : canvasRect;
-        if (parent == null) return null;
-
-        GameObject go = Instantiate(p.prefab, parent, false);
-        go.SetActive(true);
-        go.transform.SetAsLastSibling();   // drawn on top
-
-        RectTransform rt = go.transform as RectTransform;
+        RectTransform rt = obj.transform as RectTransform;
         if (rt == null)
         {
-            Debug.LogWarning("[SupermanGameManager] Pop-up prefab must be a UI object (RectTransform).", p.prefab);
-            Destroy(go);
-            return null;
+            Debug.LogWarning($"[SupermanGameManager] Pop-up \"{obj.name}\" must be a UI object (RectTransform) in the Canvas.", obj);
+            return;
         }
 
-        if (p.spawnAt != null) rt.position = p.spawnAt.position;
-        rt.anchoredPosition += p.spawnOffset + new Vector2(
-            UnityEngine.Random.Range(-p.randomOffset.x, p.randomOffset.x),
-            UnityEngine.Random.Range(-p.randomOffset.y, p.randomOffset.y));
-
-        if (value != null && !string.IsNullOrEmpty(p.textFormat))
-        {
-            TMP_Text txt = go.GetComponentInChildren<TMP_Text>(true);
-            if (txt != null)
-            {
-                try { txt.text = string.Format(p.textFormat, value); }
-                catch (FormatException) { txt.text = p.textFormat; }
-            }
-        }
-
-        foreach (Graphic g in go.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
-        CanvasGroup group = go.GetComponent<CanvasGroup>();
-        if (group == null) group = go.AddComponent<CanvasGroup>();
+        foreach (Graphic g in obj.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+        CanvasGroup group = obj.GetComponent<CanvasGroup>();
+        if (group == null) group = obj.AddComponent<CanvasGroup>();
         group.blocksRaycasts = false;
+        group.interactable = false;
 
-        StartCoroutine(PopupRoutine(p, rt, group, rt.localScale * Mathf.Max(0.01f, sizeMultiplier)));
-        return go;
+        popups[obj] = new PopupState { rt = rt, group = group, basePos = rt.anchoredPosition, baseScale = rt.localScale };
+        obj.SetActive(false);
     }
 
-    private IEnumerator PopupRoutine(PopupSettings p, RectTransform rt, CanvasGroup group, Vector3 baseScale)
+    /// <summary>Shows the image and plays the animation. If it is already showing, it restarts.</summary>
+    private void ShowPopup(GameObject obj, PopupAnimation anim)
     {
-        Vector2 start = rt.anchoredPosition;
-        float scaleIn = Mathf.Max(0f, p.scaleInDuration);
-        float jump = Mathf.Max(0f, p.jumpDuration);
+        if (obj == null || anim == null) return;
+        if (!popups.TryGetValue(obj, out PopupState st)) { RegisterPopup(obj); if (!popups.TryGetValue(obj, out st)) return; }
+
+        if (st.routine != null) StopCoroutine(st.routine);
+
+        obj.SetActive(true);
+        obj.transform.SetAsLastSibling();   // drawn on top of its siblings
+        Vector2 start = st.basePos + new Vector2(
+            UnityEngine.Random.Range(-anim.randomOffset.x, anim.randomOffset.x),
+            UnityEngine.Random.Range(-anim.randomOffset.y, anim.randomOffset.y));
+
+        st.routine = StartCoroutine(PopupRoutine(obj, st, anim, start));
+    }
+
+    private IEnumerator PopupRoutine(GameObject obj, PopupState st, PopupAnimation a, Vector2 start)
+    {
+        float scaleIn = Mathf.Max(0f, a.scaleInDuration);
+        float jump = Mathf.Max(0f, a.jumpDuration);
         float appear = Mathf.Max(scaleIn, jump);
-        float show = Mathf.Max(0f, p.showTime);
-        float fade = Mathf.Max(0f, p.fadeDuration);
+        float show = Mathf.Max(0f, a.showTime);
+        float fade = Mathf.Max(0f, a.fadeDuration);
         float total = appear + show + fade;
 
         float t = 0f;
-        while (rt != null)
+        while (obj != null)
         {
             // Pop in
-            float s = scaleIn > 0f ? MenuManager.Ease(p.scaleInEase, Mathf.Clamp01(t / scaleIn), p.scaleInCurve) : 1f;
-            rt.localScale = baseScale * Mathf.LerpUnclamped(p.startScale, 1f, s);
+            float s = scaleIn > 0f ? MenuManager.Ease(a.scaleInEase, Mathf.Clamp01(t / scaleIn), a.scaleInCurve) : 1f;
+            st.rt.localScale = st.baseScale * Mathf.LerpUnclamped(a.startScale, 1f, s);
 
             // Jump up
-            float j = jump > 0f ? MenuManager.Ease(p.jumpEase, Mathf.Clamp01(t / jump), p.jumpCurve) : 1f;
-            float y = p.jumpHeight * j;
+            float j = jump > 0f ? MenuManager.Ease(a.jumpEase, Mathf.Clamp01(t / jump), a.jumpCurve) : 1f;
+            float y = a.jumpHeight * j;
 
             // Fade out (drifting up a bit more)
             float f = fade > 0f ? Mathf.Clamp01((t - appear - show) / fade) : (t >= appear + show ? 1f : 0f);
-            y += p.fadeDrift * f;
-            group.alpha = 1f - f;
+            y += a.fadeDrift * f;
+            st.group.alpha = 1f - f;
 
-            rt.anchoredPosition = start + Vector2.up * y;
+            st.rt.anchoredPosition = start + Vector2.up * y;
 
             if (t >= total) break;
             yield return null;
             t += DeltaTime();
         }
 
-        if (rt != null) Destroy(rt.gameObject);
+        // Back to its original state, hidden, ready for next time
+        if (obj != null)
+        {
+            st.rt.anchoredPosition = st.basePos;
+            st.rt.localScale = st.baseScale;
+            st.group.alpha = 1f;
+            obj.SetActive(false);
+        }
+        st.routine = null;
     }
 
     /// <summary>Saves this run's stats, and the high score if it was beaten.</summary>
@@ -1876,7 +1890,7 @@ public class SupermanGameManagerEditor : Editor
         }
 
         EditorGUILayout.LabelField(
-            $"Level: {gm.CurrentLevelIndex}   Diff: {gm.DifficultyLevel}   Score: {gm.Score}   Streak: {gm.Streak}   Fever: {gm.IsFever}   Sliding: {gm.IsSliding}   Intro: {gm.IsPlayingIntro}   Countdown: {gm.IsCountingDown}   Debug: {gm.DebugMode}   GoingHome: {gm.IsGoingHome}   Restarting: {gm.IsRestarting}");
+            $"Level: {gm.CurrentLevelIndex}   Diff: {gm.DifficultyLevel}   Score: {gm.Score}   Streak: {gm.Streak}   Fever: {gm.IsFever}   Tier: {gm.CurrentScoreTier}   Sliding: {gm.IsSliding}   Intro: {gm.IsPlayingIntro}   Countdown: {gm.IsCountingDown}   Debug: {gm.DebugMode}   GoingHome: {gm.IsGoingHome}   Restarting: {gm.IsRestarting}");
 
         EditorGUILayout.BeginHorizontal();
         if (GUILayout.Button("Start")) gm.StartSuperman();

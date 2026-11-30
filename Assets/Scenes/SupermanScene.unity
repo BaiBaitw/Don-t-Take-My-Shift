@@ -549,6 +549,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -818,6 +828,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -1439,6 +1459,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -2215,6 +2245,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -2362,6 +2402,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.35
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
@@ -3479,6 +3529,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
@@ -3766,6 +3826,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -4076,6 +4146,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.33
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
@@ -4152,7 +4232,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &157040840
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4476,6 +4556,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -5856,6 +5946,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
@@ -7045,6 +7145,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
@@ -7476,6 +7586,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
@@ -8368,6 +8488,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.65
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
@@ -8515,6 +8645,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: -1.11
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
@@ -8662,6 +8802,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -8809,6 +8959,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -9918,6 +10078,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.24
   robotMiddleDownDistance: 6.2
   npcMiddleSideDistance: 1.69
@@ -11318,6 +11488,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
@@ -11614,6 +11794,14 @@ RectTransform:
   - {fileID: 111998057}
   - {fileID: 709867883}
   - {fileID: 1115281915}
+  - {fileID: 1299022357}
+  - {fileID: 1210960774}
+  - {fileID: 1827783084}
+  - {fileID: 2019211918}
+  - {fileID: 1840057618}
+  - {fileID: 818054992}
+  - {fileID: 862251895}
+  - {fileID: 534855778}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -11779,6 +11967,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.71
   robotMiddleDownDistance: 3.7
   npcMiddleSideDistance: 1.28
@@ -12323,6 +12521,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.33
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
@@ -12691,6 +12899,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: -19.34
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.99
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
@@ -12913,6 +13131,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.75
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.2
@@ -13060,6 +13288,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
@@ -13673,6 +13911,81 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &534855777
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 534855778}
+  - component: {fileID: 534855780}
+  - component: {fileID: 534855779}
+  m_Layer: 5
+  m_Name: Plus600Time
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &534855778
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534855777}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.6120217, y: 0.89924216, z: 0.6423158}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 358}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &534855779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534855777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -2672442917907191339, guid: 850d3fefa55a6374bb59d1dbe1baad77, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &534855780
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534855777}
+  m_CullTransparentMesh: 1
 --- !u!1 &537558271
 GameObject:
   m_ObjectHideFlags: 0
@@ -13907,6 +14220,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
@@ -14246,6 +14569,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -14734,6 +15067,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.35
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
@@ -14827,7 +15170,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 507, y: -369}
+  m_AnchoredPosition: {x: 490.20435, y: -369}
   m_SizeDelta: {x: 0.22, y: 0.32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &558258126
@@ -14850,7 +15193,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2813398510942481320, guid: d067a4c83d897da4ea286a7c6f332e44, type: 3}
+  m_Sprite: {fileID: 5785398874203806658, guid: 1610459318848cd41bdea792ca8908f9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -16192,6 +16535,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
@@ -16339,6 +16692,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -16791,6 +17154,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 5.5
   npcMiddleSideDistance: 1.62
@@ -17548,6 +17921,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: -19.34
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.99
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
@@ -17798,6 +18181,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -18020,6 +18413,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -18507,6 +18910,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.33
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
@@ -18654,6 +19067,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -18891,6 +19314,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.65
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
@@ -20837,6 +21270,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: -1.11
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
@@ -20984,6 +21427,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.47
   robotMiddleDownDistance: 7.51
   npcMiddleSideDistance: 1.87
@@ -21232,7 +21685,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3176853718873288702, guid: a10a09455399865478c905c859293290, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5c95c6bc817120642916f95f5545f0e2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -21841,6 +22294,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 2
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -21988,6 +22451,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
@@ -22047,6 +22520,81 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &818054991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 818054992}
+  - component: {fileID: 818054994}
+  - component: {fileID: 818054993}
+  m_Layer: 5
+  m_Name: Plus400
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &818054992
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818054991}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.5983721, y: 0.9708937, z: 0.69349545}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 246}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &818054993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818054991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 8e5935374462ecf4ab24f3a11613d8f2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &818054994
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818054991}
+  m_CullTransparentMesh: 1
 --- !u!1 &818078543
 GameObject:
   m_ObjectHideFlags: 0
@@ -23658,6 +24206,81 @@ RectTransform:
   m_AnchoredPosition: {x: -165, y: -411}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &862251894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 862251895}
+  - component: {fileID: 862251897}
+  - component: {fileID: 862251896}
+  m_Layer: 5
+  m_Name: Plus600
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &862251895
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862251894}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.8243818, y: 1.108178, z: 0.7915557}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 246}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &862251896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862251894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 598687f91f6421e40bb5fb96bc7d0d98, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &862251897
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862251894}
+  m_CullTransparentMesh: 1
 --- !u!1001 &863208945
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24356,6 +24979,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -26243,6 +26876,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: -19.34
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.99
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
@@ -26756,6 +27399,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.33
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
@@ -27569,6 +28222,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.37
   robotMiddleDownDistance: 5.36
   npcMiddleSideDistance: 1.94
@@ -28115,6 +28778,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -28367,6 +29040,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
@@ -30041,6 +30724,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -30347,6 +31040,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -30963,6 +31666,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -31321,7 +32034,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1105968599
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31557,6 +32270,7 @@ RectTransform:
   - {fileID: 214956950}
   - {fileID: 1850864741}
   - {fileID: 793908060}
+  - {fileID: 1159793049}
   m_Father: {fileID: 462255677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -32548,6 +33262,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -32897,6 +33621,81 @@ RectTransform:
   m_AnchoredPosition: {x: 145, y: -403}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1159793048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1159793049}
+  - component: {fileID: 1159793051}
+  - component: {fileID: 1159793050}
+  m_Layer: 5
+  m_Name: GameOverTitle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1159793049
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1159793048}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 6.9519835, y: 1.2706505, z: 1.2706505}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1115281915}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -4, y: 427}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1159793050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1159793048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 9e3a54416748e464a87682adf9e85ca6, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1159793051
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1159793048}
+  m_CullTransparentMesh: 1
 --- !u!1 &1165458841
 GameObject:
   m_ObjectHideFlags: 0
@@ -33259,6 +34058,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -33600,6 +34409,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.2
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.72
@@ -33782,6 +34601,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.35
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
@@ -34221,6 +35050,81 @@ RectTransform:
   m_AnchoredPosition: {x: 62, y: -439}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1210960773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1210960774}
+  - component: {fileID: 1210960776}
+  - component: {fileID: 1210960775}
+  m_Layer: 5
+  m_Name: Count2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1210960774
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210960773}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.8917, y: 2.64838, z: 1.8917}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 40}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1210960775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210960773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: e43f88809fa61664594a1e5b26a08552, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1210960776
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210960773}
+  m_CullTransparentMesh: 1
 --- !u!1 &1215181407
 GameObject:
   m_ObjectHideFlags: 0
@@ -36789,6 +37693,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.65
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
@@ -37554,6 +38468,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: -1.11
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
@@ -37613,6 +38537,81 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1299022356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1299022357}
+  - component: {fileID: 1299022359}
+  - component: {fileID: 1299022358}
+  m_Layer: 5
+  m_Name: Count1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1299022357
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299022356}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.8917, y: 2.64838, z: 1.8917}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 40}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1299022358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299022356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: bdcc6a2dfdc505240972ac1d82074993, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1299022359
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299022356}
+  m_CullTransparentMesh: 1
 --- !u!1 &1300136942
 GameObject:
   m_ObjectHideFlags: 0
@@ -38093,6 +39092,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.65
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
@@ -38397,7 +39406,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -9051666691888318236, guid: d7f3a068421b0a84e88a061a3ad694b5, type: 3}
+  m_Sprite: {fileID: 6117468010388298309, guid: 1610459318848cd41bdea792ca8908f9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -38695,6 +39704,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -39133,6 +40152,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -40426,6 +41455,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -40771,6 +41810,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -41215,6 +42264,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -42432,6 +43491,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: -19.34
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.99
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
@@ -43046,6 +44115,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -46283,6 +47362,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -47067,6 +48156,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: -1.11
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
@@ -47777,6 +48876,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.35
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
@@ -48488,6 +49597,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
@@ -48929,6 +50048,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -49702,6 +50831,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -50185,6 +51324,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.35
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
@@ -50760,6 +51909,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -51063,6 +52222,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: -19.34
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.99
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
@@ -51297,6 +52466,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -51747,6 +52926,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: -1.11
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
@@ -52345,6 +53534,81 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1827783083
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1827783084}
+  - component: {fileID: 1827783086}
+  - component: {fileID: 1827783085}
+  m_Layer: 5
+  m_Name: Count3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1827783084
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827783083}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.8917, y: 2.64838, z: 1.8917}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 40}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1827783085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827783083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a7ab9420903c85640b7d446055461011, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1827783086
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827783083}
+  m_CullTransparentMesh: 1
 --- !u!1 &1829600261
 GameObject:
   m_ObjectHideFlags: 0
@@ -52503,6 +53767,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.65
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
@@ -52807,6 +54081,81 @@ RectTransform:
   m_AnchoredPosition: {x: 253, y: -334}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1840057617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1840057618}
+  - component: {fileID: 1840057620}
+  - component: {fileID: 1840057619}
+  m_Layer: 5
+  m_Name: Plus200
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1840057618
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840057617}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.4502968, y: 0.8809488, z: 0.6292491}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 246}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1840057619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840057617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 8ec6ba1adbb7743488a1b42f8fa0b582, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1840057620
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840057617}
+  m_CullTransparentMesh: 1
 --- !u!1 &1841361435
 GameObject:
   m_ObjectHideFlags: 0
@@ -53020,7 +54369,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7718218246264322278, guid: aebad8efee9c49648adae7f6b610d74a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9ceed44946a6d384cbc1642ad629a6b1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -53285,6 +54634,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
@@ -53432,6 +54791,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.29
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
@@ -53666,6 +55035,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -54868,6 +56247,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -55505,6 +56894,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.81
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.26
@@ -56926,6 +58325,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
@@ -57400,6 +58809,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+--- !u!1 &2019211917
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2019211918}
+  - component: {fileID: 2019211920}
+  - component: {fileID: 2019211919}
+  m_Layer: 5
+  m_Name: CountGO
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2019211918
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019211917}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 4.36, y: 2.64838, z: 1.8917}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462255677}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 40}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2019211919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019211917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a146342124739e04aa844a80935f6b74, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2019211920
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019211917}
+  m_CullTransparentMesh: 1
 --- !u!1 &2021260792
 GameObject:
   m_ObjectHideFlags: 0
@@ -57523,6 +59007,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.33
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
@@ -57868,7 +59362,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 606.79565, y: -512.1514}
+  m_AnchoredPosition: {x: 590, y: -512.1514}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2032110158
@@ -57893,8 +59387,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: HOLD TO DRAW
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6d33391eb2414904fa8cc88c23cbf3cf, type: 2}
-  m_sharedMaterial: {fileID: -7159483647761681360, guid: 6d33391eb2414904fa8cc88c23cbf3cf, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5df2b391a5eca1d49a35f602af2ade0f, type: 2}
+  m_sharedMaterial: {fileID: -7159483647761681360, guid: 5df2b391a5eca1d49a35f602af2ade0f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -58509,6 +60003,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 1.18
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
@@ -58856,6 +60360,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
@@ -59930,8 +61444,11 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  countdownNumber: {fileID: 1105968600}
-  countdownFrom: 3
+  countdownImages:
+  - {fileID: 1827783083}
+  - {fileID: 1210960773}
+  - {fileID: 1299022356}
+  goImage: {fileID: 2019211917}
   countdownStartDelay: 0.3
   numberDuration: 1
   numberStartScale: 1.5
@@ -59960,7 +61477,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  goText: GO
   goDuration: 1
   goStartScale: 0.6
   goEndScale: 1
@@ -60006,13 +61522,11 @@ MonoBehaviour:
   scorePerClear: 200
   highScoreUI: {fileID: 0}
   highScoreFormat: BEST {0}
-  scorePopup:
-    prefab: {fileID: 8319668497578084607, guid: d81a4d3837c0a22429c6895e93fba7f7, type: 3}
-    spawnAt: {fileID: 709867883}
-    spawnParent: {fileID: 462255677}
-    spawnOffset: {x: 0, y: 0}
+  scorePopupNormal: {fileID: 1840057617}
+  scorePopupFever: {fileID: 818054991}
+  scorePopupCombo: {fileID: 862251894}
+  scorePopupAnim:
     randomOffset: {x: 15, y: 0}
-    textFormat: +{0}
     startScale: 0.3
     scaleInDuration: 0.25
     scaleInEase: 6
@@ -60070,16 +61584,9 @@ MonoBehaviour:
     showTime: 0.4
     fadeDuration: 0.4
     fadeDrift: 20
-  scorePopupFeverColor: 1
-  scorePopupFeverTextColor: {r: 1, g: 0.75, b: 0.1, a: 1}
-  scorePopupFeverScale: 1.25
-  timePopup:
-    prefab: {fileID: 7101885186787857600, guid: 0ced52badefd81648bf92c08df1f6b27, type: 3}
-    spawnAt: {fileID: 111998057}
-    spawnParent: {fileID: 462255677}
-    spawnOffset: {x: 0, y: 0}
+  timePopupObject: {fileID: 534855777}
+  timePopupAnim:
     randomOffset: {x: 15, y: 0}
-    textFormat: +{0}s
     startScale: 0.3
     scaleInDuration: 0.25
     scaleInEase: 6
@@ -60139,6 +61646,8 @@ MonoBehaviour:
     fadeDrift: 20
   feverStreakRequired: 3
   feverMultiplier: 2
+  comboTierStreak: 6
+  comboTierMultiplier: 3
   feverEffect: {fileID: 0}
   feverTimeBonus: 2
   feverAnimParam: Fever
@@ -60653,6 +62162,16 @@ MonoBehaviour:
   npcExitTriggerDistance: 3
   npcExitSpeed: 3
   npcExitDistance: 10
+  npcFacesRightByDefault: 1
+  npcWalkParameter: Walk
+  npcFrontWalkParameter: FrontWalk
+  scamScene: 0
+  guard: {fileID: 0}
+  guardMoveSpeed: 3
+  guardTouchDistance: 0.5
+  guardFacesRightByDefault: 1
+  guardWalkParameter: Walk
+  guardBackWalkParameter: BackWalk
   robotMiddleSideDistance: 4
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4

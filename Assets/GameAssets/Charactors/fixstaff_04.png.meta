@@ -1,0 +1,1872 @@
+fileFormatVersion: 2
+guid: 8c8e51fba4762b04e86fe1e05d06611e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8675026079434543439
+    second: fixstaff_04_0
+  - first:
+      213: -2143972808725099857
+    second: fixstaff_04_1
+  - first:
+      213: -8421040133621480649
+    second: fixstaff_04_2
+  - first:
+      213: -5879692709686972366
+    second: fixstaff_04_3
+  - first:
+      213: 63890307062815286
+    second: fixstaff_04_4
+  - first:
+      213: 3628393740978817086
+    second: fixstaff_04_5
+  - first:
+      213: -6686231854328850479
+    second: fixstaff_04_6
+  - first:
+      213: 6787680523287914475
+    second: fixstaff_04_7
+  - first:
+      213: -4065927488620562544
+    second: fixstaff_04_8
+  - first:
+      213: -3056588652704286908
+    second: fixstaff_04_9
+  - first:
+      213: 5625184620872404741
+    second: fixstaff_04_10
+  - first:
+      213: 4302326047309055309
+    second: fixstaff_04_11
+  - first:
+      213: -6843117275912339804
+    second: fixstaff_04_12
+  - first:
+      213: -6221496307790976307
+    second: fixstaff_04_13
+  - first:
+      213: -7548142398985148068
+    second: fixstaff_04_14
+  - first:
+      213: 1899470128294145075
+    second: fixstaff_04_15
+  - first:
+      213: -4408859341492751782
+    second: fixstaff_04_16
+  - first:
+      213: 2279382517410862770
+    second: fixstaff_04_17
+  - first:
+      213: 7365709485180363431
+    second: fixstaff_04_18
+  - first:
+      213: 455538588322496599
+    second: fixstaff_04_19
+  - first:
+      213: 7591607175337147285
+    second: fixstaff_04_20
+  - first:
+      213: 4071767798146532588
+    second: fixstaff_04_21
+  - first:
+      213: -640478619992146065
+    second: fixstaff_04_22
+  - first:
+      213: 5287003365204871641
+    second: fixstaff_04_23
+  - first:
+      213: 5525208019621419405
+    second: fixstaff_04_24
+  - first:
+      213: 8182970245020425597
+    second: fixstaff_04_25
+  - first:
+      213: -167559113169603424
+    second: fixstaff_04_26
+  - first:
+      213: -7872294721264021239
+    second: fixstaff_04_27
+  - first:
+      213: 5897653888135408299
+    second: fixstaff_04_28
+  - first:
+      213: 7554119375667835884
+    second: fixstaff_04_29
+  - first:
+      213: 143686304641600867
+    second: fixstaff_04_30
+  - first:
+      213: -906216513785054024
+    second: fixstaff_04_31
+  - first:
+      213: 8378415930227675915
+    second: fixstaff_04_32
+  - first:
+      213: -9118411661615003050
+    second: fixstaff_04_33
+  - first:
+      213: 2010998652537191992
+    second: fixstaff_04_34
+  - first:
+      213: 3985943789471972134
+    second: fixstaff_04_35
+  - first:
+      213: 3336235578062391136
+    second: fixstaff_04_36
+  - first:
+      213: -7458696820766830563
+    second: fixstaff_04_37
+  - first:
+      213: 4596757898101002221
+    second: fixstaff_04_38
+  - first:
+      213: -2426781447142682404
+    second: fixstaff_04_39
+  - first:
+      213: -2546065944255880299
+    second: fixstaff_04_40
+  - first:
+      213: -5553545943033260489
+    second: fixstaff_04_41
+  - first:
+      213: -1845858545043168229
+    second: fixstaff_04_42
+  - first:
+      213: -8046699186309516698
+    second: fixstaff_04_43
+  - first:
+      213: -2456483821892821957
+    second: fixstaff_04_44
+  - first:
+      213: 7862576542317635890
+    second: fixstaff_04_45
+  - first:
+      213: 8381855880834913657
+    second: fixstaff_04_46
+  - first:
+      213: 6865124631198074903
+    second: fixstaff_04_47
+  - first:
+      213: 7653806828104613471
+    second: fixstaff_04_48
+  - first:
+      213: -2959260678696322901
+    second: fixstaff_04_49
+  - first:
+      213: 3615654397105164610
+    second: fixstaff_04_50
+  - first:
+      213: -4032459773751466882
+    second: fixstaff_04_51
+  - first:
+      213: 7332570278277416299
+    second: fixstaff_04_52
+  - first:
+      213: 6281673844944178887
+    second: fixstaff_04_53
+  - first:
+      213: -4303940926056308949
+    second: fixstaff_04_54
+  - first:
+      213: -9014467904397912117
+    second: fixstaff_04_55
+  - first:
+      213: -7662259179537697634
+    second: fixstaff_04_56
+  - first:
+      213: 1747168649819400333
+    second: fixstaff_04_57
+  - first:
+      213: -4819367782952577813
+    second: fixstaff_04_58
+  - first:
+      213: 6016095508992916362
+    second: fixstaff_04_59
+  - first:
+      213: -5763755992793548162
+    second: fixstaff_04_60
+  - first:
+      213: -8534213370335144219
+    second: fixstaff_04_61
+  - first:
+      213: 2262391701966925250
+    second: fixstaff_04_62
+  - first:
+      213: 6973702678586461544
+    second: fixstaff_04_63
+  - first:
+      213: 601700469390287848
+    second: fixstaff_04_64
+  - first:
+      213: 7481024532157858449
+    second: fixstaff_04_65
+  - first:
+      213: 1840327742659921649
+    second: fixstaff_04_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fixstaff_04_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 278
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4112f9c142e36870800000000000000
+      internalID: 8675026079434543439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_1
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 278
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa08d7f6141f32e0800000000000000
+      internalID: -2143972808725099857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 278
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7330f247d94722b80800000000000000
+      internalID: -8421040133621480649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_3
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 278
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23077aae1a2276ea0800000000000000
+      internalID: -5879692709686972366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_4
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 229
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ad11155ebf2e000800000000000000
+      internalID: 63890307062815286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_5
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 278
+        width: 36
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e380b4422e4aa5230800000000000000
+      internalID: 3628393740978817086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_6
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 278
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7d3dcbd8bb533a0800000000000000
+      internalID: -6686231854328850479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_7
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 229
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be7e967297fa23e50800000000000000
+      internalID: 6787680523287914475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_8
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 278
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0977646cd7ce297c0800000000000000
+      internalID: -4065927488620562544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_9
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 278
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447321b90d0d495d0800000000000000
+      internalID: -3056588652704286908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_10
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 278
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f0713fb9ba01e40800000000000000
+      internalID: 5625184620872404741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_11
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 278
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4544cdcebee4bb30800000000000000
+      internalID: 4302326047309055309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_12
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 278
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aef7ec081d5801a0800000000000000
+      internalID: -6843117275912339804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_13
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 278
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcae6ba221ec8a9a0800000000000000
+      internalID: -6221496307790976307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_14
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 229
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59ec6ada7c9f3790800000000000000
+      internalID: -7548142398985148068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_15
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 229
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c207294064c5a10800000000000000
+      internalID: 1899470128294145075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_16
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 229
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5279adb9c590d2c0800000000000000
+      internalID: -4408859341492751782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_17
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 180
+        width: 36
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b69289a25ef1af10800000000000000
+      internalID: 2279382517410862770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_18
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 229
+        width: 36
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2a6e660c1483660800000000000000
+      internalID: 7365709485180363431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_19
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 180
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750027abee5625600800000000000000
+      internalID: 455538588322496599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_20
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 180
+        width: 36
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bf640018eca5960800000000000000
+      internalID: 7591607175337147285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_21
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 229
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce406604d33d18830800000000000000
+      internalID: 4071767798146532588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_22
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 229
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fb229a6109c17f0800000000000000
+      internalID: -640478619992146065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_23
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 229
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9c4558c853f5940800000000000000
+      internalID: 5287003365204871641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_24
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 229
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d899ca78b6b7dac40800000000000000
+      internalID: 5525208019621419405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_25
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 229
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d98062510cf8170800000000000000
+      internalID: 8182970245020425597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_26
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 229
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a475a4dfd5bcadf0800000000000000
+      internalID: -167559113169603424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_27
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 180
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90110e309adffb290800000000000000
+      internalID: -7872294721264021239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_28
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 180
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa2382d6fca8d150800000000000000
+      internalID: 5897653888135408299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_29
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 180
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3b3997c8f95d860800000000000000
+      internalID: 7554119375667835884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_30
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 180
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d404bcee97ef100800000000000000
+      internalID: 143686304641600867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_31
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 180
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bcbf3ec1e87c63f0800000000000000
+      internalID: -906216513785054024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_32
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 180
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03d1b5d5ec164470800000000000000
+      internalID: 8378415930227675915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_33
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 180
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a88a9b7e4e47180800000000000000
+      internalID: -9118411661615003050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_34
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 180
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83eb448ae9088eb10800000000000000
+      internalID: 2010998652537191992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_35
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 180
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bb62212cae05730800000000000000
+      internalID: 3985943789471972134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_36
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 126
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 067cd650590bc4e20800000000000000
+      internalID: 3336235578062391136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_37
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 126
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d109bd662c26d7890800000000000000
+      internalID: -7458696820766830563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_38
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 126
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def08c224f6facf30800000000000000
+      internalID: 4596757898101002221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_39
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 126
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd05d87a127525ed0800000000000000
+      internalID: -2426781447142682404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_40
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 77
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593a8e9638e8aacd0800000000000000
+      internalID: -2546065944255880299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_41
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 126
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736d0b58367dde2b0800000000000000
+      internalID: -5553545943033260489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_42
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 126
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14251dde613266e0800000000000000
+      internalID: -1845858545043168229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_43
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 77
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662b89929b1645090800000000000000
+      internalID: -8046699186309516698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_44
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 126
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c959f9af0d8edd0800000000000000
+      internalID: -2456483821892821957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_45
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 126
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239692025bb7d1d60800000000000000
+      internalID: 7862576542317635890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_46
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 126
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9751fafb385525470800000000000000
+      internalID: 8381855880834913657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_47
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 126
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7188855aa72d54f50800000000000000
+      internalID: 6865124631198074903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_48
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 126
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e72a032c8c73a60800000000000000
+      internalID: 7653806828104613471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_49
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 126
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8368077189ee6d0800000000000000
+      internalID: -2959260678696322901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_50
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 77
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241580284826d2230800000000000000
+      internalID: 3615654397105164610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_51
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 77
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74ed7e5333d908c0800000000000000
+      internalID: -4032459773751466882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_52
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 77
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65005781d582c560800000000000000
+      internalID: 7332570278277416299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_53
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 77
+        width: 36
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce82ca841dfc2750800000000000000
+      internalID: 6281673844944178887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_54
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 77
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2fd520f7845544c0800000000000000
+      internalID: -4303940926056308949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_55
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 77
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7d33f933d26e280800000000000000
+      internalID: -9014467904397912117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_56
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 77
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e94fda26fdf2aa590800000000000000
+      internalID: -7662259179537697634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_57
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 77
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d882f2f41a03f3810800000000000000
+      internalID: 1747168649819400333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_58
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 77
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be45627198a2e1db0800000000000000
+      internalID: -4819367782952577813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_59
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 77
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b7854adf67d7350800000000000000
+      internalID: 6016095508992916362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_60
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 2
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7af28556760300b0800000000000000
+      internalID: -5763755992793548162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_61
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 2
+        width: 29
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6d8c7e722609980800000000000000
+      internalID: -8534213370335144219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_62
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 2
+        width: 29
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cda78a2441a56f10800000000000000
+      internalID: 2262391701966925250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_63
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 2
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d065e43a197c060800000000000000
+      internalID: 6973702678586461544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_64
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 4
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3a133936ba95800800000000000000
+      internalID: 601700469390287848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_65
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 5
+        width: 44
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19280430d20f1d760800000000000000
+      internalID: 7481024532157858449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fixstaff_04_66
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 6
+        width: 44
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f68a8bd4582a8910800000000000000
+      internalID: 1840327742659921649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fixstaff_04_0: 8675026079434543439
+      fixstaff_04_1: -2143972808725099857
+      fixstaff_04_10: 5625184620872404741
+      fixstaff_04_11: 4302326047309055309
+      fixstaff_04_12: -6843117275912339804
+      fixstaff_04_13: -6221496307790976307
+      fixstaff_04_14: -7548142398985148068
+      fixstaff_04_15: 1899470128294145075
+      fixstaff_04_16: -4408859341492751782
+      fixstaff_04_17: 2279382517410862770
+      fixstaff_04_18: 7365709485180363431
+      fixstaff_04_19: 455538588322496599
+      fixstaff_04_2: -8421040133621480649
+      fixstaff_04_20: 7591607175337147285
+      fixstaff_04_21: 4071767798146532588
+      fixstaff_04_22: -640478619992146065
+      fixstaff_04_23: 5287003365204871641
+      fixstaff_04_24: 5525208019621419405
+      fixstaff_04_25: 8182970245020425597
+      fixstaff_04_26: -167559113169603424
+      fixstaff_04_27: -7872294721264021239
+      fixstaff_04_28: 5897653888135408299
+      fixstaff_04_29: 7554119375667835884
+      fixstaff_04_3: -5879692709686972366
+      fixstaff_04_30: 143686304641600867
+      fixstaff_04_31: -906216513785054024
+      fixstaff_04_32: 8378415930227675915
+      fixstaff_04_33: -9118411661615003050
+      fixstaff_04_34: 2010998652537191992
+      fixstaff_04_35: 3985943789471972134
+      fixstaff_04_36: 3336235578062391136
+      fixstaff_04_37: -7458696820766830563
+      fixstaff_04_38: 4596757898101002221
+      fixstaff_04_39: -2426781447142682404
+      fixstaff_04_4: 63890307062815286
+      fixstaff_04_40: -2546065944255880299
+      fixstaff_04_41: -5553545943033260489
+      fixstaff_04_42: -1845858545043168229
+      fixstaff_04_43: -8046699186309516698
+      fixstaff_04_44: -2456483821892821957
+      fixstaff_04_45: 7862576542317635890
+      fixstaff_04_46: 8381855880834913657
+      fixstaff_04_47: 6865124631198074903
+      fixstaff_04_48: 7653806828104613471
+      fixstaff_04_49: -2959260678696322901
+      fixstaff_04_5: 3628393740978817086
+      fixstaff_04_50: 3615654397105164610
+      fixstaff_04_51: -4032459773751466882
+      fixstaff_04_52: 7332570278277416299
+      fixstaff_04_53: 6281673844944178887
+      fixstaff_04_54: -4303940926056308949
+      fixstaff_04_55: -9014467904397912117
+      fixstaff_04_56: -7662259179537697634
+      fixstaff_04_57: 1747168649819400333
+      fixstaff_04_58: -4819367782952577813
+      fixstaff_04_59: 6016095508992916362
+      fixstaff_04_6: -6686231854328850479
+      fixstaff_04_60: -5763755992793548162
+      fixstaff_04_61: -8534213370335144219
+      fixstaff_04_62: 2262391701966925250
+      fixstaff_04_63: 6973702678586461544
+      fixstaff_04_64: 601700469390287848
+      fixstaff_04_65: 7481024532157858449
+      fixstaff_04_66: 1840327742659921649
+      fixstaff_04_7: 6787680523287914475
+      fixstaff_04_8: -4065927488620562544
+      fixstaff_04_9: -3056588652704286908
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

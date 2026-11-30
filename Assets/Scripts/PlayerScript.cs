@@ -26,7 +26,7 @@ public class PlayerScript : MonoBehaviour
     [Header("Scene Mode")]
     [Tooltip("When true, game over also spawns the guard.\n" +
              "The robot waits for the player to start walking left before it moves sideways.\n" +
-             "The Lose animation is never used.")]
+             "The Lose animation plays after the player finishes walking down.")]
     public bool scamScene = false;
 
     // ======================================================================
@@ -338,12 +338,6 @@ public class PlayerScript : MonoBehaviour
         playerStartedWalkingLeft = true;
         SetAnimatorBool(myAnimator, "Walk", true);
 
-        // Scam scene: play the hard cry once as soon as the walk starts
-        if (musicSoundManager != null)
-        {
-            musicSoundManager.PlayPlayerCryHard();
-        }
-
         yield return MoveTransformTo(transform, ScamPlayerLeftPos, scamPlayerLeftSpeed);
         SetAnimatorBool(myAnimator, "Walk", false);
 
@@ -359,6 +353,15 @@ public class PlayerScript : MonoBehaviour
         SetAnimatorBool(myAnimator, "FrontWalk", true);
         yield return MoveTransformTo(transform, ScamPlayerDownPos, scamPlayerDownSpeed);
         SetAnimatorBool(myAnimator, "FrontWalk", false);
+
+        // Step 6: play the Lose animation and stay in place
+        SetAnimatorBool(myAnimator, "Lose", true);
+
+        // Lose animation starts: scam scene plays the hard cry sound
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.PlayPlayerCryHard();
+        }
     }
 
     // ======================================================================
@@ -827,7 +830,7 @@ public class PlayerScript : MonoBehaviour
         Handles.Label(GuardCornerPos + Vector3.up * 0.3f, "Guard Turn");
         Handles.Label(origin + Vector3.right * guardTouchDistance, "Touch Range");
         Handles.Label(ScamPlayerLeftPos + Vector3.up * 0.4f, "Player Walk (Walk)");
-        Handles.Label(ScamPlayerDownPos, "Player End (FrontWalk)");
+        Handles.Label(ScamPlayerDownPos, "Player Lose (after FrontWalk)");
 #endif
     }
 
