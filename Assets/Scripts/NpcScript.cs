@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -97,7 +100,7 @@ public class NpcScript : MonoBehaviour
     [Tooltip("NPC Animator bool parameter set to true while the NPC moves left / right.")]
     public string npcWalkParameter = "Walk";
 
-    [Tooltip("NPC Animator bool parameter set to true while the NPC moves down.")]
+    [Tooltip("NPC Animator bool parameter set to true while the NPC moves up or down.")]
     public string npcFrontWalkParameter = "FrontWalk";
 
     [Header("Scam Scene Settings")]
@@ -138,11 +141,105 @@ public class NpcScript : MonoBehaviour
     [Tooltip("Middle-Left / Middle-Right: how far the NPC moves down after moving sideways.")]
     public float npcMiddleDownDistance = 4f;
 
+    [Header("Drag Settings")]
+    [Tooltip("Allow the player to grab this NPC with the left mouse button (only while the countdown is running).\n" +
+             "The NPC needs a Collider2D on itself or a child object.")]
+    public bool enableDrag = true;
+
+    [Tooltip("CountdownBar used to check IsRunning. If empty, it is found on the TimerManager object at start.")]
+    public CountdownBar countdownBar;
+
+    [Tooltip("Name of the scene object that has the CountdownBar script.")]
+    public string timerManagerName = "TimerManager";
+
+    [Tooltip("MusicSoundManager used to play the drop sound. If empty, it is found on the MusicSoundManager object at start.")]
+    public MusicSoundManager musicSoundManager;
+
+    [Tooltip("Name of the scene object that has the MusicSoundManager script.")]
+    public string musicSoundManagerName = "MusicSoundManager";
+
+    [Tooltip("Play the drop sound this many seconds BEFORE the NPC lands (fixed part of the offset).\n" +
+             "0 = exactly at landing.")]
+    public float dropSoundOffset = 0.1f;
+
+    [Tooltip("Extra seconds of offset per unit of release height (above the original height).\n" +
+             "Total offset = Drop Sound Offset + this x release height.")]
+    public float dropSoundOffsetPerHeight = 0.02f;
+
+    [Tooltip("Gravity when the NPC is dropped above its original position (units per second squared).")]
+    public float fallGravity = 30f;
+
+    [Tooltip("Squash & stretch shape played on landing.\n" +
+             "X = time (0 = landing, 1 = end). Y = squash amount:\n" +
+             "positive = squashed (wider + shorter), negative = stretched (thinner + taller), 0 = normal.\n" +
+             "End the curve at 0 so the NPC returns to its normal size.")]
+    public AnimationCurve bounceCurve = new AnimationCurve(
+        new Keyframe(0f, 0f),
+        new Keyframe(0.15f, 1f),
+        new Keyframe(0.4f, -0.6f),
+        new Keyframe(0.65f, 0.3f),
+        new Keyframe(0.85f, -0.1f),
+        new Keyframe(1f, 0f));
+
+    [Tooltip("How strong the squash & stretch is. 0.3 = up to 30% wider / shorter at the curve's peak.")]
+    public float bounceStrength = 0.3f;
+
+    [Tooltip("Duration (seconds) of the squash & stretch bounce.")]
+    public float bounceDuration = 0.5f;
+
+    [Tooltip("Walking speed when the NPC walks back to its original position (units per second).")]
+    public float returnWalkSpeed = 2f;
+
+    [Tooltip("Order in Layer used while the NPC is grabbed (same Sorting Layer). " +
+             "Restored when the NPC lands (or right after release if it doesn't fall).")]
+    public int dragSortingOrder = 10;
+
+    [Tooltip("How far (units) the mouse may go below the original height while holding the NPC " +
+             "before it is released. Inside this range the NPC just stays on the ground line.")]
+    public float dragDownTolerance = 0.5f;
+
+    [Header("Drag Swing Settings")]
+    [Tooltip("How much the NPC swings when moved left / right while held " +
+             "(degrees per unit/second of mouse speed). Use a negative value to swing the other way.")]
+    public float swingStrength = 4f;
+
+    [Tooltip("Maximum swing angle (degrees).")]
+    public float maxSwingAngle = 35f;
+
+    [Tooltip("How fast the swing springs toward its target angle. Higher = snappier.")]
+    public float swingStiffness = 60f;
+
+    [Tooltip("How quickly the swing calms down. Higher = less wobble.")]
+    public float swingDamping = 6f;
+
     private Vector3 posA;
     private Vector3 posB;
 
     private Coroutine bobbingRoutine;
     private bool hasSwitched;
+
+    // Drag state
+    private static NpcScript currentlyDragged;   // only one NPC can be held at a time
+    private bool isDragging;
+    private bool isExiting;
+    private Coroutine returnRoutine;
+    private Vector3 dragOffset;
+    private Vector3 originalScale;
+    private Quaternion originalRotation;
+    private Animator npcAnimator;
+
+    // Swing state
+    private float swingAngle;
+    private float swingVelocity;
+    private float lastMouseX;
+    private float smoothedMouseVelX;
+
+    // Original sorting, saved so it can be restored after dragging
+    private SortingGroup npcSortingGroup;
+    private int originalGroupOrder;
+    private Renderer[] npcRenderers;
+    private int[] originalRendererOrders;
+    private bool sortingRaised;
 
     /// <summary>True once RobotSwitch() has been executed. It can only run once.</summary>
     public bool HasSwitched => hasSwitched;
@@ -153,7 +250,538 @@ public class NpcScript : MonoBehaviour
         posA = transform.localPosition;
         posB = posA + new Vector3(0, moveOffset, 0);
 
+        originalScale = transform.localScale;
+        originalRotation = transform.rotation;
+        npcAnimator = GetComponentInChildren<Animator>(true);
+        SaveOriginalSorting();
+
+        // Find the CountdownBar on the TimerManager object
+        if (enableDrag && countdownBar == null)
+        {
+            GameObject timerManager = GameObject.Find(timerManagerName);
+            if (timerManager != null)
+            {
+                countdownBar = timerManager.GetComponent<CountdownBar>();
+            }
+
+            if (countdownBar == null)
+            {
+                Debug.LogWarning($"[{name}] NpcScript: no CountdownBar found on '{timerManagerName}'. Dragging is disabled.", this);
+            }
+        }
+
+        // Find the MusicSoundManager for the drop sound
+        if (enableDrag && musicSoundManager == null)
+        {
+            GameObject soundManagerObject = GameObject.Find(musicSoundManagerName);
+            if (soundManagerObject != null)
+            {
+                musicSoundManager = soundManagerObject.GetComponent<MusicSoundManager>();
+            }
+
+            if (musicSoundManager == null)
+            {
+                Debug.LogWarning($"[{name}] NpcScript: no MusicSoundManager found on '{musicSoundManagerName}'. Drop sound is disabled.", this);
+            }
+        }
+
         bobbingRoutine = StartCoroutine(SteppyBobbingRoutine());
+    }
+
+    private void OnDisable()
+    {
+        if (currentlyDragged == this)
+        {
+            currentlyDragged = null;
+        }
+        isDragging = false;
+    }
+
+    // ---------- Drag ----------
+
+    private void Update()
+    {
+        if (!enableDrag)
+        {
+            return;
+        }
+
+        bool canDrag = CanDrag();
+
+        if (isDragging)
+        {
+            // Let go when the mouse is released, or when the countdown stops
+            if (!canDrag || !IsMouseHeld())
+            {
+                ReleaseDrag();
+                return;
+            }
+
+            Vector3 mouseWorld = GetMouseWorldPosition();
+            Vector3 targetPos = mouseWorld + dragOffset;
+
+            // The NPC can only be lifted up. A small downward range (dragDownTolerance) is allowed
+            // so clicks feel smooth; inside it the NPC stays on the ground line.
+            // Going further down releases it at ground level, so it always walks back on the same line.
+            float groundY = GetNpcBaseWorldPosition().y;
+            if (targetPos.y < groundY - dragDownTolerance)
+            {
+                targetPos.y = groundY;
+                ResetSwing();
+                transform.position = targetPos;
+                ReleaseDrag();
+                return;
+            }
+
+            // Swing based on how fast the mouse moves left / right
+            UpdateSwingWhileDragging(mouseWorld.x);
+
+            // Dangle from the grab point: rotate the offset around the mouse
+            Quaternion swing = Quaternion.Euler(0f, 0f, swingAngle);
+            Vector3 finalPos = mouseWorld + swing * dragOffset;
+
+            // Never go below the ground line
+            if (finalPos.y < groundY)
+            {
+                finalPos.y = groundY;
+            }
+
+            transform.rotation = originalRotation * swing;
+            transform.position = finalPos;
+            return;
+        }
+
+        // After release (while falling), let the swing settle back to upright
+        if (swingAngle != 0f || swingVelocity != 0f)
+        {
+            StepSwingSpring(0f);
+            transform.rotation = originalRotation * Quaternion.Euler(0f, 0f, swingAngle);
+
+            if (Mathf.Abs(swingAngle) < 0.05f && Mathf.Abs(swingVelocity) < 0.05f)
+            {
+                ResetSwing();
+            }
+        }
+
+        if (canDrag && IsMousePressedThisFrame() && currentlyDragged == null && IsMouseOverNpc())
+        {
+            BeginDrag();
+        }
+    }
+
+    private bool CanDrag()
+    {
+        return countdownBar != null && countdownBar.IsRunning && !isExiting;
+    }
+
+    private void BeginDrag()
+    {
+        isDragging = true;
+        currentlyDragged = this;
+
+        StopBobbing();
+        if (returnRoutine != null)
+        {
+            StopCoroutine(returnRoutine);
+            returnRoutine = null;
+        }
+
+        SetNpcMoveAnimation(false, false);
+        transform.localScale = originalScale;
+        ResetSwing();
+        RaiseSorting();
+
+        Vector3 mouseWorld = GetMouseWorldPosition();
+        dragOffset = transform.position - mouseWorld;
+        lastMouseX = mouseWorld.x;
+        smoothedMouseVelX = 0f;
+    }
+
+    // ---------- Drag swing ----------
+
+    private void UpdateSwingWhileDragging(float mouseX)
+    {
+        float dt = Time.deltaTime;
+        if (dt <= 0f)
+        {
+            return;
+        }
+
+        // Smoothed horizontal mouse speed (world units per second)
+        float rawVelX = (mouseX - lastMouseX) / dt;
+        lastMouseX = mouseX;
+        smoothedMouseVelX = Mathf.Lerp(smoothedMouseVelX, rawVelX, 1f - Mathf.Exp(-15f * dt));
+
+        // Moving right makes the body lag behind (swing left), and vice versa
+        float targetAngle = Mathf.Clamp(-smoothedMouseVelX * swingStrength, -maxSwingAngle, maxSwingAngle);
+        StepSwingSpring(targetAngle);
+    }
+
+    // Damped spring toward the target angle, so the swing overshoots a little and wobbles
+    private void StepSwingSpring(float targetAngle)
+    {
+        float dt = Time.deltaTime;
+        if (dt <= 0f)
+        {
+            return;
+        }
+
+        swingVelocity += (targetAngle - swingAngle) * swingStiffness * dt;
+        swingVelocity *= Mathf.Exp(-swingDamping * dt);
+        swingAngle = Mathf.Clamp(swingAngle + swingVelocity * dt, -maxSwingAngle, maxSwingAngle);
+    }
+
+    private void ResetSwing()
+    {
+        swingAngle = 0f;
+        swingVelocity = 0f;
+        smoothedMouseVelX = 0f;
+        transform.rotation = originalRotation;
+    }
+
+    private void ReleaseDrag()
+    {
+        isDragging = false;
+        if (currentlyDragged == this)
+        {
+            currentlyDragged = null;
+        }
+
+        returnRoutine = StartCoroutine(ReturnHomeRoutine());
+    }
+
+    // Stops dragging / falling / walking back (used when the NPC starts exiting)
+    private void CancelDragAndReturn()
+    {
+        if (returnRoutine != null)
+        {
+            StopCoroutine(returnRoutine);
+            returnRoutine = null;
+        }
+
+        isDragging = false;
+        if (currentlyDragged == this)
+        {
+            currentlyDragged = null;
+        }
+
+        SetNpcMoveAnimation(false, false);
+        transform.localScale = originalScale;
+        ResetSwing();
+        RestoreSorting();
+    }
+
+    // Above the original position: fall to the ground, squash & stretch bounce, then walk back.
+    // At ground level (the NPC can't go below it): walk back sideways directly.
+    private IEnumerator ReturnHomeRoutine()
+    {
+        Vector3 home = GetNpcBaseWorldPosition();
+
+        if (transform.position.y > home.y + 0.001f)
+        {
+            // Fall to the ground (the original height)
+            float velocityY = 0f;
+
+            // Drop sound timing: play it early by an offset based on the release height
+            float releaseHeight = transform.position.y - home.y;
+            float fallTime = Mathf.Sqrt(2f * releaseHeight / Mathf.Max(fallGravity, 0.0001f));
+            float soundLead = dropSoundOffset + dropSoundOffsetPerHeight * releaseHeight;
+            float soundTime = Mathf.Max(0f, fallTime - soundLead);
+            float fallElapsed = 0f;
+            bool soundPlayed = false;
+
+            while (true)
+            {
+                fallElapsed += Time.deltaTime;
+                if (!soundPlayed && fallElapsed >= soundTime)
+                {
+                    PlayDropSound();
+                    soundPlayed = true;
+                }
+
+                velocityY -= fallGravity * Time.deltaTime;
+
+                Vector3 p = transform.position;
+                p.y += velocityY * Time.deltaTime;
+
+                if (p.y <= home.y)
+                {
+                    p.y = home.y;
+                    transform.position = p;
+                    break;
+                }
+
+                transform.position = p;
+                yield return null;
+            }
+
+            // Landed: make sure the drop sound has played, stand upright,
+            // back to the original Order in Layer, then play the squash & stretch bounce
+            if (!soundPlayed)
+            {
+                PlayDropSound();
+            }
+            ResetSwing();
+            RestoreSorting();
+            yield return ScaleBounceRoutine();
+        }
+        else
+        {
+            // No fall (released at ground level): stand upright and restore the Order in Layer right away
+            ResetSwing();
+            RestoreSorting();
+
+            // Make sure it's exactly on the ground line
+            Vector3 p = transform.position;
+            p.y = home.y;
+            transform.position = p;
+        }
+
+        // Walk sideways back to the original position
+        yield return WalkToRoutine(new Vector3(home.x, home.y, transform.position.z));
+
+        // Back home: reset and start bobbing again
+        SetNpcMoveAnimation(false, false);
+        transform.localScale = originalScale;
+        ResetSwing();
+        RestoreSorting();
+        transform.localPosition = posA;
+        returnRoutine = null;
+        bobbingRoutine = StartCoroutine(SteppyBobbingRoutine());
+    }
+
+    private void PlayDropSound()
+    {
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.PlayPlayerDrop();
+        }
+    }
+
+    // Squash & stretch using the NPC's scale (keeps the current facing direction)
+    private IEnumerator ScaleBounceRoutine()
+    {
+        Vector3 baseScale = transform.localScale;
+
+        if (bounceCurve == null || bounceCurve.length == 0 || bounceDuration <= 0f)
+        {
+            yield break;
+        }
+
+        float elapsed = 0f;
+        while (elapsed < bounceDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / bounceDuration);
+            float squash = bounceCurve.Evaluate(t) * bounceStrength;
+
+            // Squash = wider + shorter, stretch = thinner + taller
+            transform.localScale = new Vector3(
+                baseScale.x * (1f + squash),
+                baseScale.y * (1f - squash),
+                baseScale.z);
+
+            yield return null;
+        }
+
+        transform.localScale = baseScale;
+    }
+
+    // Walks in a straight line back toward home (no walk animations are played)
+    private IEnumerator WalkToRoutine(Vector3 target)
+    {
+        Vector3 segment = target - transform.position;
+        if (segment.sqrMagnitude < 0.0001f)
+        {
+            yield break;
+        }
+
+        // Face the walking direction when moving sideways
+        bool vertical = Mathf.Abs(segment.y) > Mathf.Abs(segment.x);
+        if (!vertical)
+        {
+            SetNpcFacing(Mathf.Sign(segment.x));
+        }
+
+        while ((transform.position - target).sqrMagnitude > 0.0001f)
+        {
+            transform.position = Vector3.MoveTowards(
+                transform.position, target, returnWalkSpeed * Time.deltaTime);
+            yield return null;
+        }
+        transform.position = target;
+    }
+
+    private bool IsMouseOverNpc()
+    {
+        Vector2 point = GetMouseWorldPosition();
+        foreach (Collider2D col in Physics2D.OverlapPointAll(point))
+        {
+            if (col.transform == transform || col.transform.IsChildOf(transform))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private Vector3 GetMouseWorldPosition()
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+        {
+            return transform.position;
+        }
+
+        Vector3 screenPos = GetMouseScreenPosition();
+        screenPos.z = Vector3.Dot(transform.position - cam.transform.position, cam.transform.forward);
+
+        Vector3 world = cam.ScreenToWorldPoint(screenPos);
+        world.z = transform.position.z;
+        return world;
+    }
+
+    // Supports both the new Input System and the old Input Manager
+    private static Vector3 GetMouseScreenPosition()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Mouse.current != null ? (Vector3)Mouse.current.position.ReadValue() : Vector3.zero;
+#else
+        return Input.mousePosition;
+#endif
+    }
+
+    private static bool IsMousePressedThisFrame()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+#else
+        return Input.GetMouseButtonDown(0);
+#endif
+    }
+
+    private static bool IsMouseHeld()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Mouse.current != null && Mouse.current.leftButton.isPressed;
+#else
+        return Input.GetMouseButton(0);
+#endif
+    }
+
+    private void StopBobbing()
+    {
+        if (bobbingRoutine != null)
+        {
+            StopCoroutine(bobbingRoutine);
+            bobbingRoutine = null;
+        }
+    }
+
+    // direction: +1 = face right, -1 = face left
+    private void SetNpcFacing(float direction)
+    {
+        float defaultFacing = npcFacesRightByDefault ? 1f : -1f;
+        Vector3 scale = originalScale;
+        scale.x = Mathf.Abs(originalScale.x) * (direction == defaultFacing ? 1f : -1f);
+        transform.localScale = scale;
+    }
+
+    private void SetNpcMoveAnimation(bool walk, bool frontWalk)
+    {
+        SetAnimatorBool(npcAnimator, npcWalkParameter, walk);
+        SetAnimatorBool(npcAnimator, npcFrontWalkParameter, frontWalk);
+    }
+
+    // ---------- Drag sorting ----------
+
+    private void SaveOriginalSorting()
+    {
+        npcSortingGroup = GetComponent<SortingGroup>();
+        if (npcSortingGroup != null)
+        {
+            originalGroupOrder = npcSortingGroup.sortingOrder;
+        }
+
+        npcRenderers = GetComponentsInChildren<Renderer>(true);
+        originalRendererOrders = new int[npcRenderers.Length];
+        for (int i = 0; i < npcRenderers.Length; i++)
+        {
+            originalRendererOrders[i] = npcRenderers[i].sortingOrder;
+        }
+    }
+
+    // Sets Order in Layer to dragSortingOrder (Sorting Layer unchanged).
+    // With several renderers, their order relative to each other is kept.
+    private void RaiseSorting()
+    {
+        if (sortingRaised)
+        {
+            return;
+        }
+        sortingRaised = true;
+
+        if (npcSortingGroup != null)
+        {
+            npcSortingGroup.sortingOrder = dragSortingOrder;
+            return;
+        }
+
+        if (npcRenderers.Length == 0)
+        {
+            return;
+        }
+
+        int baseOrder = int.MaxValue;
+        foreach (int order in originalRendererOrders)
+        {
+            baseOrder = Mathf.Min(baseOrder, order);
+        }
+
+        for (int i = 0; i < npcRenderers.Length; i++)
+        {
+            if (npcRenderers[i] != null)
+            {
+                npcRenderers[i].sortingOrder = dragSortingOrder + (originalRendererOrders[i] - baseOrder);
+            }
+        }
+    }
+
+    private void RestoreSorting()
+    {
+        if (!sortingRaised)
+        {
+            return;
+        }
+        sortingRaised = false;
+
+        if (npcSortingGroup != null)
+        {
+            npcSortingGroup.sortingOrder = originalGroupOrder;
+            return;
+        }
+
+        for (int i = 0; i < npcRenderers.Length; i++)
+        {
+            if (npcRenderers[i] != null)
+            {
+                npcRenderers[i].sortingOrder = originalRendererOrders[i];
+            }
+        }
+    }
+
+    // Original Order in Layer of a renderer (ignores the temporary drag order)
+    private int GetOriginalOrder(Renderer r)
+    {
+        if (sortingRaised && npcRenderers != null)
+        {
+            int index = System.Array.IndexOf(npcRenderers, r);
+            if (index >= 0)
+            {
+                return originalRendererOrders[index];
+            }
+        }
+        return r.sortingOrder;
     }
 
     private IEnumerator SteppyBobbingRoutine()
@@ -446,25 +1074,16 @@ public class NpcScript : MonoBehaviour
 
     private IEnumerator NpcExitRoutine(float side, bool isMiddle)
     {
+        // No more dragging once the NPC starts exiting; drop it if it's being held or walking back
+        isExiting = true;
+        CancelDragAndReturn();
+
         // Stop bobbing and snap back to the bottom position before moving out
-        if (bobbingRoutine != null)
-        {
-            StopCoroutine(bobbingRoutine);
-            bobbingRoutine = null;
-        }
+        StopBobbing();
         transform.localPosition = posA;
 
         // Flip the NPC so it faces the direction it walks (it moves toward 'side')
-        float npcDefaultFacing = npcFacesRightByDefault ? 1f : -1f;
-        if (side != npcDefaultFacing)
-        {
-            Vector3 scale = transform.localScale;
-            scale.x = -scale.x;
-            transform.localScale = scale;
-        }
-
-        // The NPC's Animator can be on this object or a child
-        Animator npcAnimator = GetComponentInChildren<Animator>(true);
+        SetNpcFacing(side);
 
         List<Vector3> exitPath = BuildNpcExitPath(transform.position, side, isMiddle);
 
@@ -473,8 +1092,7 @@ public class NpcScript : MonoBehaviour
             // Left / right -> Walk, down -> FrontWalk
             Vector3 segment = waypoint - transform.position;
             bool movingDown = segment.y < 0f && Mathf.Abs(segment.y) > Mathf.Abs(segment.x);
-            SetAnimatorBool(npcAnimator, npcWalkParameter, !movingDown);
-            SetAnimatorBool(npcAnimator, npcFrontWalkParameter, movingDown);
+            SetNpcMoveAnimation(!movingDown, movingDown);
 
             while ((transform.position - waypoint).sqrMagnitude > 0.0001f)
             {
@@ -485,9 +1103,8 @@ public class NpcScript : MonoBehaviour
             transform.position = waypoint;
         }
 
-        // Finished moving: turn off both animations
-        SetAnimatorBool(npcAnimator, npcWalkParameter, false);
-        SetAnimatorBool(npcAnimator, npcFrontWalkParameter, false);
+        // Finished moving: turn off all walk animations
+        SetNpcMoveAnimation(false, false);
     }
 
     // ---------- Animation helpers ----------
@@ -520,11 +1137,12 @@ public class NpcScript : MonoBehaviour
     // Reads the NPC's sorting (SortingGroup first, then its own Renderer, then a child Renderer).
     private bool TryGetNpcSorting(out int sortingLayerID, out int sortingOrder)
     {
+        // Uses the original order, even if the NPC is currently raised for dragging
         SortingGroup group = GetComponent<SortingGroup>();
         if (group != null)
         {
             sortingLayerID = group.sortingLayerID;
-            sortingOrder = group.sortingOrder;
+            sortingOrder = sortingRaised ? originalGroupOrder : group.sortingOrder;
             return true;
         }
 
@@ -537,7 +1155,7 @@ public class NpcScript : MonoBehaviour
         if (npcRenderer != null)
         {
             sortingLayerID = npcRenderer.sortingLayerID;
-            sortingOrder = npcRenderer.sortingOrder;
+            sortingOrder = GetOriginalOrder(npcRenderer);
             return true;
         }
 

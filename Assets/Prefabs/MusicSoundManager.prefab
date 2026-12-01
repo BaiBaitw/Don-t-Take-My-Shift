@@ -172,6 +172,10 @@ MonoBehaviour:
       clip: {fileID: 8300000, guid: ae866e20b514b9648903aec82c7170c6, type: 3}
       volume: 0.5
       offset: 0.6
+    metalDrop:
+      clip: {fileID: 8300000, guid: 1d938103176070a4e9a6b37d018b0b9e, type: 3}
+      volume: 1
+      offset: 0
     robotSlideWalkSound:
       clip: {fileID: 8300000, guid: e7cafb7255146764f8f7b55af233cbea, type: 3}
       volume: 0.5

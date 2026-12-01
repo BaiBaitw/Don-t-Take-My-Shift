@@ -82,6 +82,7 @@ public class MusicSoundManager : MonoBehaviour
         public Sound playerCry = new Sound();
         public Sound playerCryHard = new Sound();
         public Sound playerDrop = new Sound();
+        public Sound metalDrop = new Sound();
         public Sound robotSlideWalkSound = new Sound();
         public Sound irisTransition = new Sound();
     }
@@ -467,6 +468,7 @@ public class MusicSoundManager : MonoBehaviour
     public void PlayPlayerCry() => PlaySound(common.playerCry);
     public void PlayPlayerCryHard() => PlaySound(common.playerCryHard);
     public void PlayPlayerDrop() => PlaySound(common.playerDrop);
+    public void PlayMetalDrop() => PlaySound(common.metalDrop);
     public void PlayRobotSlideWalk() => PlaySound(common.robotSlideWalkSound);
     public void PlayIrisTransition() => PlaySound(common.irisTransition);
 

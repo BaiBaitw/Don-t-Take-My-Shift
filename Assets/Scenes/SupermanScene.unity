@@ -563,6 +563,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &14422836
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -842,6 +919,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &21037629
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1473,6 +1627,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &50484619
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2260,6 +2491,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &87494149
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2417,6 +2725,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
   npcMiddleDownDistance: 6.93
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &87833656
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3544,6 +3929,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &124176733
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3841,6 +4303,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &141758226
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -4161,6 +4700,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
   npcMiddleDownDistance: 4.54
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &150696673
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -4571,6 +5187,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &167920630
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -5961,6 +6654,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
   npcMiddleDownDistance: 7.13
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &206373479
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7160,6 +7930,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
   npcMiddleDownDistance: 7.13
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &273131065
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7601,6 +8448,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &284772296
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8503,6 +9427,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &324470987
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8660,6 +9661,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &326663968
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8817,6 +9895,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &327913833
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8974,6 +10129,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &342144006
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -10093,6 +11325,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.2
   npcMiddleSideDistance: 1.69
   npcMiddleDownDistance: 6.23
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &404266818
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -11503,6 +12812,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
   npcMiddleDownDistance: 4.73
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &455460978
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -11982,6 +13368,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 3.7
   npcMiddleSideDistance: 1.28
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &467073081
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -12536,6 +13999,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
   npcMiddleDownDistance: 4.54
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &481946296
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -12914,6 +14454,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
   npcMiddleDownDistance: 6.43
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &493952514
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -13146,6 +14763,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.2
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &503437536
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -13303,6 +14997,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
   npcMiddleDownDistance: 7.13
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &504024929
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -14235,6 +16006,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
   npcMiddleDownDistance: 4.73
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &539496920
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -14584,6 +16432,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &545571556
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -15082,6 +17007,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
   npcMiddleDownDistance: 6.93
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &557262415
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -16550,6 +18552,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
   npcMiddleDownDistance: 4.73
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &605804658
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -16707,6 +18786,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &606236964
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -17169,6 +19325,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.5
   npcMiddleSideDistance: 1.62
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &634063344
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -17936,6 +20169,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
   npcMiddleDownDistance: 6.43
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &661000190
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -18196,6 +20506,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &665651677
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -18428,6 +20815,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &672766459
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -18925,6 +21389,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
   npcMiddleDownDistance: 4.54
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &691066167
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -19082,6 +21623,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &695905240
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -19329,6 +21947,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &721222764
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -21285,6 +23980,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &787227855
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -21442,6 +24214,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 7.51
   npcMiddleSideDistance: 1.87
   npcMiddleDownDistance: 7.47
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &788809866
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -22309,6 +25158,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &813735606
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -22466,6 +25392,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
   npcMiddleDownDistance: 7.13
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &816657698
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -24994,6 +27997,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &876710777
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -26161,6 +29241,8 @@ GameObject:
   - component: {fileID: 915582422}
   - component: {fileID: 915582423}
   - component: {fileID: 915582424}
+  - component: {fileID: 915582426}
+  - component: {fileID: 915582425}
   m_Layer: 0
   m_Name: Player_0
   m_TagString: Untagged
@@ -26275,6 +29357,98 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myAnimator: {fileID: 915582423}
+--- !u!114 &915582425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915582420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7591abaf1160c1f47a5128cc6be1849c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  targetCamera: {fileID: 0}
+  grabbedSortingOrder: 10
+  keepGrabOffset: 1
+  releaseBelowTolerance: 0.5
+  swingAmount: 3
+  maxSwingAngle: 35
+  swingStiffness: 120
+  swingDamping: 8
+  swingSpeedSmoothing: 0.6
+  invertSwing: 0
+  gravity: 30
+  fallStretchAmount: 0.15
+  fallStretchFullSpeed: 12
+  bounceSquashAmount: 0.45
+  minBounceSquashAmount: 0.15
+  fullSquashHeight: 3
+  bounceFrequency: 4
+  bounceDamping: 4
+  bounceDuration: 1
+  pauseBeforeWalk: 0.1
+  playDropSound: 1
+  dropSoundBaseOffset: 0.4
+  dropSoundOffsetPerUnit: 0
+  minDropHeightForSound: 0.1
+  walkSpeed: 2
+  stepsPerSecond: 4
+  stepSquashAmount: 0.08
+  faceWalkDirection: 1
+  facesRightByDefault: 1
+  showGizmos: 1
+--- !u!61 &915582426
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915582420}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.10301085}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.26, y: 0.53}
+    newSize: {x: 0.2, y: 0.25}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.26, y: 0.32397828}
+  m_EdgeRadius: 0
 --- !u!1 &916323295
 GameObject:
   m_ObjectHideFlags: 0
@@ -26891,6 +30065,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
   npcMiddleDownDistance: 6.43
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &934500618
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -27414,6 +30665,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
   npcMiddleDownDistance: 4.54
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &950915307
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -28237,6 +31565,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.36
   npcMiddleSideDistance: 1.94
   npcMiddleDownDistance: 6.37
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &986667403
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -28793,6 +32198,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1005096720
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -29055,6 +32537,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1011476454
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -30739,6 +34298,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1062959392
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -31055,6 +34691,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1071438899
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -31681,6 +35394,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1098171683
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -33277,6 +37067,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1140958474
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -34073,6 +37940,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1168753081
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -34424,6 +38368,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.72
   npcMiddleDownDistance: 4.58
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1172547195
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -34616,6 +38637,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
   npcMiddleDownDistance: 6.93
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1174319879
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -37708,6 +41806,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1269753324
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -38483,6 +42658,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1291209390
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -39107,6 +43359,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1311559339
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -39719,6 +44048,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1324708117
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -40167,6 +44573,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1340372424
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -41470,6 +45953,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1379291097
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -41825,6 +46385,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1383970631
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -42279,6 +46916,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1399494251
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -43506,6 +48220,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
   npcMiddleDownDistance: 6.43
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1447360676
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -44130,6 +48921,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1464803001
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -47377,6 +52245,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1592858618
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -48171,6 +53116,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1617044112
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -48891,6 +53913,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
   npcMiddleDownDistance: 6.93
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1654444675
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -49612,6 +54711,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
   npcMiddleDownDistance: 4.73
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1683846236
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -50063,6 +55239,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1702510585
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -50846,6 +56099,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1732924134
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -51339,6 +56669,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 7.03
   npcMiddleSideDistance: 1.94
   npcMiddleDownDistance: 6.93
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1748635122
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -51924,6 +57331,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1767437360
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -52237,6 +57721,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.99
   npcMiddleSideDistance: 1.41
   npcMiddleDownDistance: 6.43
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1776607974
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -52481,6 +58042,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1794517825
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -52941,6 +58579,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 5.31
   npcMiddleSideDistance: -1.74
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1811192694
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -53782,6 +59497,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.78
   npcMiddleSideDistance: 1.25
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1832437428
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -54649,6 +60441,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.07
   npcMiddleSideDistance: 1.82
   npcMiddleDownDistance: 7.13
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1855653996
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -54806,6 +60675,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 6.37
   npcMiddleSideDistance: 1.84
   npcMiddleDownDistance: 4.73
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1856123753
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -55050,6 +60996,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1863265655
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -56262,6 +62285,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1897951543
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -56909,6 +63009,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 1.26
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1942690605
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -58340,6 +64517,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &1985113769
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -59022,6 +65276,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4.85
   npcMiddleSideDistance: 1.89
   npcMiddleDownDistance: 4.54
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &2026947976
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -60018,6 +66349,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 3.86
   npcMiddleSideDistance: 1.77
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &2077461517
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -60375,6 +66783,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &2085170595
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -62177,6 +68662,83 @@ MonoBehaviour:
   robotMiddleDownDistance: 4
   npcMiddleSideDistance: 4
   npcMiddleDownDistance: 4
+  enableDrag: 1
+  countdownBar: {fileID: 0}
+  timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0.1
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 60
+  swingDamping: 6
 --- !u!212 &2144972741
 SpriteRenderer:
   m_ObjectHideFlags: 0

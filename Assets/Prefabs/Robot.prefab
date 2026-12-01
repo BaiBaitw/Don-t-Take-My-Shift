@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9075113154696730671}
   - component: {fileID: 6156700426766660986}
   - component: {fileID: 4804861749211297604}
+  - component: {fileID: 401556693148366927}
   m_Layer: 0
   m_Name: RobotAnim
   m_TagString: Untagged
@@ -31,7 +32,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.4535, y: 2.4535, z: 2.4535}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2264167729145364481}
   m_Father: {fileID: 5386381061421148892}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9075113154696730671
@@ -124,7 +126,138 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myAnimator: {fileID: 6156700426766660986}
+  supermanManagerName: SupermanManager
+  enableDrag: 1
+  startArrived: 0
+  countdownBar: {fileID: 0}
   timerManagerName: TimerManager
+  musicSoundManager: {fileID: 0}
+  musicSoundManagerName: MusicSoundManager
+  dropSoundOffset: 0
+  dropSoundOffsetPerHeight: 0.02
+  fallGravity: 30
+  bounceCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: -0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.85
+      value: -0.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bounceStrength: 0.3
+  bounceDuration: 0.5
+  returnWalkSpeed: 2
+  dragSortingOrder: 10
+  dragDownTolerance: 0.5
+  allowBelowGround: 0
+  swingStrength: 4
+  maxSwingAngle: 35
+  swingStiffness: 200
+  swingDamping: 6
+  walkParameter: Walk
+  backWalkParameter: BackWalk
+  robotFacesRightByDefault: 1
+  flipTarget: {fileID: 0}
+  logFacing: 0
+  walkUpFirst: 1
+--- !u!61 &401556693148366927
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2940617411925817028}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.63701296}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.07, y: 2.42}
+    newSize: {x: 0.2, y: 0.26}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.07, y: 1.1459742}
+  m_EdgeRadius: 0
 --- !u!1 &3593105386753469816
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,12 +283,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3593105386753469816}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.8, z: 0}
-  m_LocalScale: {x: 1, y: 0.75556, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.73364574, z: 0}
+  m_LocalScale: {x: 0.40758103, y: 0.3079519, z: 0.40758103}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5386381061421148892}
+  m_Father: {fileID: 8431488635556670948}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7793487418019866387
 MonoBehaviour:
@@ -239,6 +372,5 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8431488635556670948}
-  - {fileID: 2264167729145364481}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
