@@ -155,6 +155,8 @@ public class MenuManager : MonoBehaviour
     public AnimationCurve slideCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [Tooltip("Allow pressing the front level while the ring is still rotating")]
     public bool allowClickWhileSliding = false;
+    [Tooltip("While the ring is rotating, the new front level can already be pressed once the rotation is this far along (0 = immediately, 1 = only after it fully stops). Ignored when allowClickWhileSliding is on")]
+    [Range(0f, 1f)] public float pressableAtSlideProgress = 0.3f;
     [Tooltip("Also allow A / D keys to switch")]
     public bool useADKeys = true;
     [Tooltip("Drag distance in pixels for one switch (based on 1080p height, scaled with resolution)")]
@@ -1440,6 +1442,14 @@ public class MenuManager : MonoBehaviour
         }
     }
 
+    // True when the front level may be pressed: not rotating, or the rotation is far enough along
+    bool CanPressWhileSliding()
+    {
+        if (!sliding || allowClickWhileSliding) return true;
+        float p = slideDuration > 0f ? Mathf.Clamp01(slideTimer / slideDuration) : 1f;
+        return p >= pressableAtSlideProgress;
+    }
+
     bool IsNavigable(int i)
     {
         if (states[i] == SlotState.Unlocked && options[i] != null) return true;
@@ -1554,7 +1564,7 @@ public class MenuManager : MonoBehaviour
             int f = FrontIndex;
             pointerPressIndex = -1;
             if (f >= 0 && states[f] == SlotState.Unlocked && options[f] != null && options[f].go.activeInHierarchy &&
-                (!sliding || allowClickWhileSliding) &&
+                CanPressWhileSliding() &&
                 RectTransformUtility.RectangleContainsScreenPoint(options[f].rect, PointerPos(), UICamera()))
             {
                 pointerPressIndex = f;
@@ -1597,7 +1607,7 @@ public class MenuManager : MonoBehaviour
     {
         if (index < 0 || index >= slotCount || index != FrontIndex) return;
         if (isLoading || inputLocked || introPlaying) return;
-        if (sliding && !allowClickWhileSliding) return;
+        if (!CanPressWhileSliding()) return;
         if (fromPointer && swipedThisPress) return;
         if (states[index] != SlotState.Unlocked || options[index] == null) return;
 
@@ -1620,7 +1630,7 @@ public class MenuManager : MonoBehaviour
     {
         if (index < 0 || index >= slotCount || index != FrontIndex) return;
         if (isLoading || inputLocked || introPlaying) return;
-        if (sliding && !allowClickWhileSliding) return;
+        if (!CanPressWhileSliding()) return;
         if (states[index] != SlotState.Unlocked || options[index] == null) return;
 
         if (keyPressIndex >= 0) EndKeyboardPress();

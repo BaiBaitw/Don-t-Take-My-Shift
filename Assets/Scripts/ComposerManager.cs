@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -87,6 +88,10 @@ public class ComposerManager : MonoBehaviour
     private MusicSoundManager musicSound;
     private ComposerMelodyBank.Melody currentMelody;
     private int lastMelodyIndex = -1;
+    private int melodyPosition = 0;      // next note to play in the current melody
+    private int questionsInStage = 0;    // sequences completed in the current stage
+    private int stageQuestionTotal = 0;  // TotalCounts read at the start of the stage (0 = not available)
+    private bool warnedNoTotalCounts = false;
     private Coroutine errorCoroutine;
 
     // Index 1-5 used; index 0 unused
@@ -145,6 +150,11 @@ public class ComposerManager : MonoBehaviour
         ClearNumbers();
         HideErrorImmediately();
         ResetKeyboardVisuals();
+
+        // Restart melody progress: the first sequence starts a new stage
+        currentMelody = null;
+        melodyPosition = 0;
+        questionsInStage = 0;
 
         isPlaying = true;
         SpawnNumbers();
@@ -264,7 +274,7 @@ public class ComposerManager : MonoBehaviour
         if (pressed == answers[currentIndex])
         {
             // Correct: play the next note of the melody (independent of the key pressed)
-            PlayMelodyNote(currentIndex);
+            PlayNextMelodyNote();
 
             NumberDisplay display = spawnedNumbers[currentIndex];
             if (display != null)
@@ -295,7 +305,24 @@ public class ComposerManager : MonoBehaviour
 
     // ---------- Melody ----------
 
-    private void PickMelody()
+    // Called before spawning each sequence.
+    // Picks a new melody only at the start of a stage; otherwise the melody continues.
+    private void PrepareMelodyForSequence()
+    {
+        if (currentMelody != null && questionsInStage > 0)
+            return; // same stage: keep playing the same melody from where it left off
+
+        // New stage: read TotalCounts once and keep it for the whole stage
+        stageQuestionTotal = ReadTotalCounts();
+
+        // Notes needed for the whole stage (or just this sequence if TotalCounts is unavailable)
+        int required = numberCount * Mathf.Max(1, stageQuestionTotal);
+
+        PickMelody(required);
+        melodyPosition = 0;
+    }
+
+    private void PickMelody(int requiredLength)
     {
         List<ComposerMelodyBank.Melody> bank = ComposerMelodyBank.Melodies;
         if (bank == null || bank.Count == 0)
@@ -304,19 +331,28 @@ public class ComposerManager : MonoBehaviour
             return;
         }
 
-        // Prefer melodies long enough for the current sequence, so they don't loop
+        // Prefer melodies long enough for the whole stage, so they don't loop
         List<int> candidates = new List<int>();
         for (int i = 0; i < bank.Count; i++)
         {
-            if (bank[i].notes.Length >= numberCount)
+            if (bank[i].notes.Length >= requiredLength)
                 candidates.Add(i);
         }
 
-        // None long enough: fall back to the whole bank (melody will loop)
+        // None long enough: use the longest melodies available (they will loop)
         if (candidates.Count == 0)
         {
+            int longest = 0;
+            foreach (ComposerMelodyBank.Melody m in bank)
+                longest = Mathf.Max(longest, m.notes.Length);
+
+            // Allow melodies within 80% of the longest so there is still some variety
+            int threshold = Mathf.CeilToInt(longest * 0.8f);
             for (int i = 0; i < bank.Count; i++)
-                candidates.Add(i);
+            {
+                if (bank[i].notes.Length >= threshold)
+                    candidates.Add(i);
+            }
         }
 
         // Avoid playing the same melody twice in a row
@@ -327,16 +363,79 @@ public class ComposerManager : MonoBehaviour
         currentMelody = bank[lastMelodyIndex];
 
         if (logMelodyName)
-            Debug.Log("[ComposerManager] Melody: " + currentMelody.name);
+        {
+            string totalInfo = stageQuestionTotal > 0 ? stageQuestionTotal.ToString() : "n/a";
+            Debug.Log("[ComposerManager] Melody: " + currentMelody.name +
+                      " (notes: " + currentMelody.notes.Length +
+                      ", needed: " + requiredLength +
+                      ", TotalCounts: " + totalInfo + ")");
+        }
     }
 
-    private void PlayMelodyNote(int index)
+    // Plays the next note of the melody and advances the position.
+    // The position carries over between sequences in the same stage.
+    private void PlayNextMelodyNote()
     {
-        if (musicSound == null || currentMelody == null || currentMelody.notes.Length == 0)
+        if (currentMelody == null || currentMelody.notes.Length == 0)
             return;
 
-        int note = currentMelody.notes[index % currentMelody.notes.Length];
-        musicSound.PlayNote(note);
+        int note = currentMelody.notes[melodyPosition % currentMelody.notes.Length];
+        melodyPosition++;
+
+        if (musicSound != null)
+            musicSound.PlayNote(note);
+    }
+
+    // Called after each completed sequence; ends the stage after TotalCounts sequences.
+    private void AdvanceStageProgress()
+    {
+        questionsInStage++;
+
+        // No TotalCounts: every sequence is its own stage (original behaviour)
+        if (stageQuestionTotal <= 0 || questionsInStage >= stageQuestionTotal)
+            questionsInStage = 0;
+    }
+
+    // Reads GameManager.TotalCounts (field or property) via reflection.
+    // Returns 0 if it doesn't exist, so the script still compiles and runs without it.
+    private int ReadTotalCounts()
+    {
+        if (gm == null) return 0;
+
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        System.Type type = gm.GetType();
+        object value = null;
+
+        PropertyInfo prop = type.GetProperty("TotalCounts", flags);
+        if (prop != null && prop.CanRead)
+        {
+            value = prop.GetValue(gm, null);
+        }
+        else
+        {
+            FieldInfo field = type.GetField("TotalCounts", flags);
+            if (field != null)
+                value = field.GetValue(gm);
+        }
+
+        if (value == null)
+        {
+            if (!warnedNoTotalCounts)
+            {
+                Debug.Log("[ComposerManager] GameManager.TotalCounts not found. A new melody will be picked for every sequence.");
+                warnedNoTotalCounts = true;
+            }
+            return 0;
+        }
+
+        try
+        {
+            return System.Convert.ToInt32(value);
+        }
+        catch
+        {
+            return 0;
+        }
     }
 
     private void PlayPlayerWrongAnimation()
@@ -351,6 +450,8 @@ public class ComposerManager : MonoBehaviour
     {
         if (gm != null)
             gm.CompleteCurrentStage();
+
+        AdvanceStageProgress();
 
         if (gm != null && gm.IsFinished)
         {
@@ -399,7 +500,7 @@ public class ComposerManager : MonoBehaviour
         spawnedNumbers.Clear();
         currentIndex = 0;
 
-        PickMelody();
+        PrepareMelodyForSequence();
 
         Transform parent = noteContainer.transform;
 

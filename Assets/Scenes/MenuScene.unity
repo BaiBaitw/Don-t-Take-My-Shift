@@ -352,6 +352,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   allowClickWhileSliding: 0
+  pressableAtSlideProgress: 0.3
   useADKeys: 1
   swipeThreshold: 200
   continuousSwipe: 1
@@ -610,6 +611,14 @@ MonoBehaviour:
       clip: {fileID: 8300000, guid: edf02a443d4c0114b83597194852e48b, type: 3}
       volume: 0.6
       offset: 0
+    cheatUnlock:
+      clip: {fileID: 0}
+      volume: 1
+      offset: 0
+    cheatReset:
+      clip: {fileID: 0}
+      volume: 1
+      offset: 0
   musicMasterVolume: 0.8
   backgroundMusic:
     clip: {fileID: 8300000, guid: 0b5153493cf1f484ba60319a834067c6, type: 3}
@@ -628,13 +637,18 @@ MonoBehaviour:
   questionMarkHideSfx: {fileID: 0}
   revealSfx: {fileID: 0}
   confirmSfx: {fileID: 0}
+  enableCheatCode: 1
+  cheatCode: IMHUMAN
+  resetCheatCode: IMROBOT
+  cheatPlaysUnlockSequence: 0
+  cheatOnlyInDevBuilds: 0
   supermanButtonName: supermanOption
   keepSupermanFlag: 0
   irisBackTransitionPrefab: {fileID: 4117823848113485597, guid: 907789d7c5c18334485990989fc6e47e, type: 3}
   irisBackTransitionCanvas: {fileID: 485106591}
   irisBackTransitionHoldTime: 0.5
   irisBackTransitionDestroyDelay: 3
-  irisBackTransitionOnGameStart: 1
+  irisBackTransitionOnGameStart: 0
   musicSoundManager: {fileID: 495624430}
   irisTransitionSoundMethod: PlayIrisTransition
   enableTitleScreen: 1
