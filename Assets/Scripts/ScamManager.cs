@@ -555,16 +555,15 @@ public class ScamManager : MonoBehaviour
 
     /// <summary>
     /// Plays the key sound through MusicSoundManager:
-    /// 1-9 -> PlayDial(number), * -> PlayDialX(), # -> PlayDialXX().
+    /// 1-9 -> PlayDial(number), 0 and * -> PlayDialX(), # -> PlayDialXX().
     /// </summary>
     private void PlayKeySound(char key)
     {
         if (musicSound == null) return;
 
         if (key >= '1' && key <= '9') musicSound.PlayDial(key - '0');
-        else if (key == '*') musicSound.PlayDialX();
+        else if (key == '0' || key == '*') musicSound.PlayDialX(); // 0 shares the * sound
         else if (key == '#') musicSound.PlayDialXX();
-        // '0' has no sound assigned yet
     }
 
     private static bool IsKeyChar(char c) => (c >= '0' && c <= '9') || c == '*' || c == '#';
