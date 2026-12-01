@@ -191,7 +191,7 @@ MonoBehaviour:
       offset: 0
     ComposerMusic:
       clip: {fileID: 8300000, guid: d8ab0e7f7c459cc43ab16a8b42f56ccd, type: 3}
-      volume: 0.6
+      volume: 0.9
       offset: 0
     FactoryMusic:
       clip: {fileID: 8300000, guid: 1296be2d56e543f47944ba3605b59010, type: 3}

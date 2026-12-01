@@ -88,6 +88,10 @@ public class MenuManager : MonoBehaviour
         public Sfx tvSwitchTurnOff = new Sfx();
         [Tooltip("Played by PlayTVSwitchTurnOnSound()")]
         public Sfx tvSwitchTurnOn = new Sfx();
+        [Tooltip("Unlock cheat code entered (all levels unlocked)")]
+        public Sfx cheatUnlock = new Sfx();
+        [Tooltip("Reset cheat code entered (all progress reset)")]
+        public Sfx cheatReset = new Sfx();
     }
 
     enum SlotState { Locked, Hiding, Gap, Revealing, Unlocked }
@@ -331,6 +335,18 @@ public class MenuManager : MonoBehaviour
     [HideInInspector] public AudioClip revealSfx;
     [HideInInspector] public AudioClip confirmSfx;
 
+    [Header("Cheat Code (testing)")]
+    [Tooltip("Typing a cheat code on the keyboard unlocks / resets every level. It must be typed exactly, with no wrong key in between")]
+    public bool enableCheatCode = true;
+    [Tooltip("Unlocks every level (not case-sensitive)")]
+    public string cheatCode = "IMHUMAN";
+    [Tooltip("Resets every level, like a first launch (not case-sensitive)")]
+    public string resetCheatCode = "IMROBOT";
+    [Tooltip("Off = changes show immediately. On = play the unlock sequence (unlock code: every newly unlocked level; reset code: level 1)")]
+    public bool cheatPlaysUnlockSequence = false;
+    [Tooltip("Only allow the cheat in the Editor and Development Builds (turn on before releasing the game)")]
+    public bool cheatOnlyInDevBuilds = false;
+
     [Header("Superman Flag")]
     [Tooltip("Name of the button GameObject that sets SupermanSelected (case-insensitive)")]
     public string supermanButtonName = "supermanOption";
@@ -534,6 +550,8 @@ public class MenuManager : MonoBehaviour
     GameObject currentIrisTransition;
     readonly List<AudioSource> sfxPool = new List<AudioSource>();
     readonly List<double> sfxBusyUntil = new List<double>();
+    int cheatUnlockProgress, cheatResetProgress; // how many letters of each code are typed correctly so far
+    int lastCheatCharFrame = -1;
 
     /// <summary>The MenuManager in the loaded menu scene (null when no menu scene is loaded).</summary>
     public static MenuManager Instance { get; private set; }
@@ -1056,8 +1074,131 @@ public class MenuManager : MonoBehaviour
         if (marks != null) foreach (var v in marks) if (v != null) v.appliedDim = -1f;
     }
 
+#if ENABLE_INPUT_SYSTEM
+    Keyboard cheatKeyboard;
+    void OnEnable() { HookCheatKeyboard(); }
+    void OnDisable() { if (cheatKeyboard != null) cheatKeyboard.onTextInput -= OnCheatChar; cheatKeyboard = null; }
+
+    // Typed characters come from the keyboard's text input (works with any layout, Shift, Caps Lock)
+    void HookCheatKeyboard()
+    {
+        if (cheatKeyboard == Keyboard.current) return;
+        if (cheatKeyboard != null) cheatKeyboard.onTextInput -= OnCheatChar;
+        cheatKeyboard = Keyboard.current;
+        if (cheatKeyboard != null) cheatKeyboard.onTextInput += OnCheatChar;
+    }
+#endif
+
+    void OnCheatChar(char c)
+    {
+        if (!CheatAllowed()) return;
+        if (char.IsControl(c)) return;
+        lastCheatCharFrame = Time.frameCount;
+        char u = char.ToUpperInvariant(c);
+
+        if (Advance(ref cheatUnlockProgress, cheatCode, u)) { ResetCheatProgress(); UnlockAllLevelsCheat(); return; }
+        if (Advance(ref cheatResetProgress, resetCheatCode, u)) { ResetCheatProgress(); ResetAllLevelsCheat(); }
+    }
+
+    bool CheatAllowed()
+    {
+        if (!enableCheatCode) return false;
+        if (cheatOnlyInDevBuilds && !Debug.isDebugBuild) return false;
+        return true;
+    }
+
+    // Strict matching: the next letter must be exactly the next letter of the code, otherwise start over.
+    // Returns true when the whole code has been typed.
+    static bool Advance(ref int progress, string code, char u)
+    {
+        if (string.IsNullOrEmpty(code)) { progress = 0; return false; }
+        string c = code.Trim().ToUpperInvariant();
+        if (c.Length == 0) { progress = 0; return false; }
+
+        if (progress < c.Length && c[progress] == u) progress++;
+        else progress = (c[0] == u) ? 1 : 0; // wrong letter: start over (it may be the first letter again)
+
+        return progress >= c.Length;
+    }
+
+    void ResetCheatProgress()
+    {
+        cheatUnlockProgress = 0;
+        cheatResetProgress = 0;
+    }
+
+    // A key that types no character (arrows, Enter, Backspace, Space-less keys...) also breaks the code.
+    // Shift / Ctrl / Alt / Caps Lock are ignored so capitals can be typed.
+    void CheckCheatNonTextKeys()
+    {
+        if (!CheatAllowed() || (cheatUnlockProgress == 0 && cheatResetProgress == 0)) return;
+#if ENABLE_INPUT_SYSTEM
+        var kb = Keyboard.current;
+        if (kb == null || !kb.anyKey.wasPressedThisFrame) return;
+        if (lastCheatCharFrame == Time.frameCount) return; // that key typed a character: already handled
+        foreach (var key in kb.allKeys)
+        {
+            if (key == null || !key.wasPressedThisFrame) continue;
+            switch (key.keyCode)
+            {
+                case Key.LeftShift:
+                case Key.RightShift:
+                case Key.LeftCtrl:
+                case Key.RightCtrl:
+                case Key.LeftAlt:
+                case Key.RightAlt:
+                case Key.LeftMeta:
+                case Key.RightMeta:
+                case Key.CapsLock:
+                    continue;
+            }
+            ResetCheatProgress();
+            return;
+        }
+#else
+        if (!Input.anyKeyDown || Input.inputString.Length > 0) return;
+        if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2)) return;
+        if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) ||
+            Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl) ||
+            Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt) ||
+            Input.GetKeyDown(KeyCode.CapsLock)) return;
+        ResetCheatProgress();
+#endif
+    }
+
+    /// <summary>Resets every level like a first launch (also used by the reset cheat code).</summary>
+    public void ResetAllLevelsCheat()
+    {
+        if (slotCount == 0 || isLoading) return;
+        PlayerPrefs.SetInt(KeyUnlocked, 1);
+        PlayerPrefs.SetInt(KeyRevealed, cheatPlaysUnlockSequence ? 0 : 1);
+        PlayerPrefs.SetInt(KeyLastLaunched, 0);
+        PlayerPrefs.Save();
+        Debug.Log("[MenuManager] Reset cheat code entered: all levels reset.", this);
+        PlaySfx(sounds.cheatReset);
+        Rebuild(false); // focus goes back to level 1
+    }
+
+    /// <summary>Unlocks every level (also used by the cheat code).</summary>
+    public void UnlockAllLevelsCheat()
+    {
+        if (slotCount == 0 || isLoading) return;
+        PlayerPrefs.SetInt(KeyUnlocked, slotCount);
+        if (!cheatPlaysUnlockSequence) PlayerPrefs.SetInt(KeyRevealed, slotCount);
+        PlayerPrefs.Save();
+        Debug.Log("[MenuManager] Unlock cheat code entered: all levels unlocked.", this);
+        PlaySfx(sounds.cheatUnlock);
+        Rebuild(true);
+    }
+
     void Update()
     {
+#if ENABLE_INPUT_SYSTEM
+        HookCheatKeyboard(); // in case the keyboard was (re)connected
+#else
+        foreach (char c in Input.inputString) OnCheatChar(c);
+#endif
+        CheckCheatNonTextKeys();
         if (slotCount == 0) return;
         float dt = Dt;
         UpdateSlide(dt);
@@ -1974,7 +2115,7 @@ public class MenuManager : MonoBehaviour
             Preload(sounds.confirm); Preload(sounds.confirmReleaseButton);
             Preload(sounds.fisheyeZoomIn); Preload(sounds.fisheyeZoomOut);
             Preload(sounds.pressAny); Preload(sounds.introAppear);
-            Preload(sounds.tvSwitchTurnOff); Preload(sounds.tvSwitchTurnOn);
+            Preload(sounds.tvSwitchTurnOff); Preload(sounds.tvSwitchTurnOn); Preload(sounds.cheatUnlock); Preload(sounds.cheatReset);
         }
         if (backgroundMusic != null && backgroundMusic.clip != null) backgroundMusic.clip.LoadAudioData();
         if (matrixBackgroundMusic != null && matrixBackgroundMusic.clip != null) matrixBackgroundMusic.clip.LoadAudioData();
@@ -2467,6 +2608,8 @@ public class MenuManagerEditor : Editor
 
         if (GUILayout.Button("Unlock All (with sequence)"))
             Set(m, n, Mathf.Min(revealed, n), last);
+        if (m.enableCheatCode)
+            EditorGUILayout.HelpBox($"Cheats (Play Mode, type exactly): \"{m.cheatCode}\" = unlock every level, \"{m.resetCheatCode}\" = reset every level.", MessageType.None);
 
         EditorGUILayout.Space(4);
         if (Application.isPlaying)

@@ -1841,8 +1841,32 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: npcExitDistance
+      value: 2.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
       propertyPath: robotSpawnDistance
       value: 3.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
+      propertyPath: robotSpawnMaxDelay
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2197211169056622217, guid: fc3c20e6c727572468b671fb65831c0f, type: 3}
       propertyPath: robotUpMoveCurve.m_Curve.Array.data[0].inSlope
@@ -2157,6 +2181,26 @@ PrefabInstance:
     - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
       propertyPath: scamScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 3.94
       objectReference: {fileID: 0}
     - target: {fileID: 4887233684504516404, guid: fbf0ac8296985584bb084583c45f8e86, type: 3}
       propertyPath: robotMiddleDownDistance
@@ -3239,6 +3283,26 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 894311701253558280, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 894311701253558280, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 894311701253558280, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 894311701253558280, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 894311701253558280, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
+      propertyPath: npcExitDistance
+      value: 3.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 894311701253558280, guid: 666c1f72633c0d84a80c8a0a093ec80e, type: 3}
       propertyPath: robotSpawnDistance
       value: 3.17
       objectReference: {fileID: 0}
@@ -3688,6 +3752,26 @@ PrefabInstance:
     - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
       propertyPath: scamScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 2.57
       objectReference: {fileID: 0}
     - target: {fileID: 1583921299135789375, guid: 4cdae36773fd1c745bcf5a780e702b00, type: 3}
       propertyPath: npcMiddleSideDistance
@@ -4955,8 +5039,28 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 5.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
       propertyPath: npcMiddleSideDistance
-      value: 1.6
+      value: 1.57
       objectReference: {fileID: 0}
     - target: {fileID: 58844049119964142, guid: ba452e95406047141a0ffb507f8eb6b0, type: 3}
       propertyPath: robotMiddleDownDistance
@@ -5111,6 +5215,26 @@ PrefabInstance:
     - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
       propertyPath: scamScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
+      propertyPath: npcExitDistance
+      value: 2.93
       objectReference: {fileID: 0}
     - target: {fileID: 4656065040870566376, guid: a583a31580c234b40bc172584a9947c4, type: 3}
       propertyPath: robotSpawnDistance
@@ -7662,6 +7786,26 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7807262566349472690, guid: 496c47762773a5846b977ede77c06708, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7807262566349472690, guid: 496c47762773a5846b977ede77c06708, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7807262566349472690, guid: 496c47762773a5846b977ede77c06708, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7807262566349472690, guid: 496c47762773a5846b977ede77c06708, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7807262566349472690, guid: 496c47762773a5846b977ede77c06708, type: 3}
+      propertyPath: npcExitDistance
+      value: 2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7807262566349472690, guid: 496c47762773a5846b977ede77c06708, type: 3}
       propertyPath: robotSpawnDistance
       value: 2.84
       objectReference: {fileID: 0}
@@ -8672,6 +8816,26 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 216780084740235425, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 216780084740235425, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 216780084740235425, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 216780084740235425, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 216780084740235425, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 3.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 216780084740235425, guid: 20ccbcf11736dd949a7be205a6831338, type: 3}
       propertyPath: npcMiddleSideDistance
       value: 1.35
       objectReference: {fileID: 0}
@@ -9080,6 +9244,26 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 2.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601783748119040536, guid: 0be163d50213afc4ebdc1a006691aad8, type: 3}
       propertyPath: robotMiddleDownDistance
       value: 2.46
       objectReference: {fileID: 0}
@@ -9418,6 +9602,10 @@ PrefabInstance:
       propertyPath: targetCanvas
       value: 
       objectReference: {fileID: 462255676}
+    - target: {fileID: 1549529745263558273, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
+      propertyPath: bubbleShowTime
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1549529745263558273, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
       propertyPath: bossBubbleChatPrefab
       value: 
@@ -16356,8 +16544,28 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
+      propertyPath: npcExitDistance
+      value: 3.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
       propertyPath: robotSpawnDistance
-      value: 3.12
+      value: 3.07
       objectReference: {fileID: 0}
     - target: {fileID: 4837704606541163478, guid: f366eb292f0e57943b40ef8c8331dea6, type: 3}
       propertyPath: robotUpMoveCurve.m_Curve.Array.data[0].inSlope
@@ -16662,6 +16870,26 @@ PrefabInstance:
     - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
       propertyPath: scamScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 5.03
       objectReference: {fileID: 0}
     - target: {fileID: 2542778010173362969, guid: 78919b221a75d2a42a1ad7c5632f8c4d, type: 3}
       propertyPath: npcMiddleSideDistance
@@ -16976,6 +17204,26 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 6.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2557657880291554584, guid: df93baccfc742314695f747f7aa25bb8, type: 3}
       propertyPath: npcMiddleSideDistance
       value: 1.93
       objectReference: {fileID: 0}
@@ -17108,6 +17356,30 @@ PrefabInstance:
     - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
       propertyPath: scamScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: robotSpawnMaxDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
+      propertyPath: npcMiddleDownDistance
+      value: 5.09
       objectReference: {fileID: 0}
     - target: {fileID: 3805465686348351066, guid: 5115ff8c0cad48a4fbdefa75817c0e9d, type: 3}
       propertyPath: robotMiddleDownDistance
@@ -17491,6 +17763,26 @@ PrefabInstance:
     - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
       propertyPath: scamScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
+      propertyPath: maxInterval
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
+      propertyPath: minInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
+      propertyPath: guardMoveSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
+      propertyPath: robotMoveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
+      propertyPath: npcExitDistance
+      value: 3.22
       objectReference: {fileID: 0}
     - target: {fileID: 3023681545598421917, guid: 296f0a9197bed224abc86dec1e382413, type: 3}
       propertyPath: robotSpawnDistance
@@ -17956,7 +18248,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4464440422401292969, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
       propertyPath: zoomYOffset
-      value: -0.78
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: 4464440422401292969, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
       propertyPath: targetCamera

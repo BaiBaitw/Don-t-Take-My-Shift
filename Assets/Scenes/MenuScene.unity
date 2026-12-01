@@ -1197,6 +1197,7 @@ GameObject:
   - component: {fileID: 438431736}
   - component: {fileID: 438431735}
   - component: {fileID: 438431734}
+  - component: {fileID: 438431739}
   m_Layer: 0
   m_Name: MenuBackgroundA
   m_TagString: Untagged
@@ -1222,7 +1223,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 3
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 2
   m_AudioOutputMode: 2
@@ -1328,6 +1329,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &438431739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438431733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c309614a6e261ef498e1d9f9552149e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fileName: MenuBackground.mp4
 --- !u!1 &438564028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1341,6 +1355,7 @@ GameObject:
   - component: {fileID: 438564031}
   - component: {fileID: 438564030}
   - component: {fileID: 438564029}
+  - component: {fileID: 438564034}
   m_Layer: 0
   m_Name: MenuBackgroundB
   m_TagString: Untagged
@@ -1366,7 +1381,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 3
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 2
   m_AudioOutputMode: 2
@@ -1472,6 +1487,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &438564034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438564028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c309614a6e261ef498e1d9f9552149e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fileName: MenuSupermanBackground.mp4
 --- !u!1 &485106588
 GameObject:
   m_ObjectHideFlags: 0
@@ -1520,10 +1548,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3

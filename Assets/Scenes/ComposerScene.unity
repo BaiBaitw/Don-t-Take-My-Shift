@@ -943,6 +943,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 2293143754656099798, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3363741319620841441, guid: a143d59855f90174f93c9d5c1c9649ae, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1896,6 +1900,7 @@ MonoBehaviour:
   numberCount: 8
   spacing: 0.65
   difficultyIncreaseAmount: 3
+  logMelodyName: 1
   errorShowTime: 0.5
   screenShake: {fileID: 701331365}
   countdownBar: {fileID: 1533609219}

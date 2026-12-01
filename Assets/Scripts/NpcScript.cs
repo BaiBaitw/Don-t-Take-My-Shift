@@ -103,7 +103,7 @@ public class NpcScript : MonoBehaviour
     [Header("Scam Scene Settings")]
     [Tooltip("When checked, a Guard comes in first (same side and path as the robot), walks to the NPC " +
              "and is removed when it touches the NPC. Then the NPC exits, and the robot enters " +
-             "at the moment the NPC starts moving.")]
+             "only after the NPC has fully left.")]
     public bool scamScene = false;
 
     [Tooltip("Guard prefab.")]
@@ -233,9 +233,9 @@ public class NpcScript : MonoBehaviour
             {
                 yield return GuardRoutine(npcBase, side, isMiddle);
 
-                // The NPC starts exiting now, and the robot enters at the same moment
-                StartCoroutine(NpcExitRoutine(side, isMiddle));
+                // The NPC exits, and the robot only starts after the NPC has fully left
                 npcExitAlreadyStarted = true;
+                yield return NpcExitRoutine(side, isMiddle);
             }
         }
 

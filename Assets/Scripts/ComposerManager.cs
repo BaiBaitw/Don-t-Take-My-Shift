@@ -59,6 +59,9 @@ public class ComposerManager : MonoBehaviour
     [Tooltip("How many numbers IncreaseDifficulty() adds each time it is called")]
     public int difficultyIncreaseAmount = 1;
 
+    [Tooltip("Print the chosen melody name to the Console (for testing)")]
+    public bool logMelodyName = true;
+
     [Header("Error Feedback")]
     [Tooltip("How long the red box stays visible (seconds)")]
     public float errorShowTime = 0.5f;
@@ -82,6 +85,8 @@ public class ComposerManager : MonoBehaviour
     private PlayerScript playerScript;
     private SupermanPlayerScript supermanPlayerScript;
     private MusicSoundManager musicSound;
+    private ComposerMelodyBank.Melody currentMelody;
+    private int lastMelodyIndex = -1;
     private Coroutine errorCoroutine;
 
     // Index 1-5 used; index 0 unused
@@ -186,9 +191,6 @@ public class ComposerManager : MonoBehaviour
         holdCounts[n]++;
         SetKeyboardVisual(n, true);
 
-        if (musicSound != null)
-            musicSound.PlayNote();
-
         CheckInput(n);
     }
 
@@ -261,7 +263,9 @@ public class ComposerManager : MonoBehaviour
 
         if (pressed == answers[currentIndex])
         {
-            // Correct
+            // Correct: play the next note of the melody (independent of the key pressed)
+            PlayMelodyNote(currentIndex);
+
             NumberDisplay display = spawnedNumbers[currentIndex];
             if (display != null)
                 display.PressCurrent();
@@ -287,6 +291,52 @@ public class ComposerManager : MonoBehaviour
 
             PlayPlayerWrongAnimation();
         }
+    }
+
+    // ---------- Melody ----------
+
+    private void PickMelody()
+    {
+        List<ComposerMelodyBank.Melody> bank = ComposerMelodyBank.Melodies;
+        if (bank == null || bank.Count == 0)
+        {
+            currentMelody = null;
+            return;
+        }
+
+        // Prefer melodies long enough for the current sequence, so they don't loop
+        List<int> candidates = new List<int>();
+        for (int i = 0; i < bank.Count; i++)
+        {
+            if (bank[i].notes.Length >= numberCount)
+                candidates.Add(i);
+        }
+
+        // None long enough: fall back to the whole bank (melody will loop)
+        if (candidates.Count == 0)
+        {
+            for (int i = 0; i < bank.Count; i++)
+                candidates.Add(i);
+        }
+
+        // Avoid playing the same melody twice in a row
+        if (candidates.Count > 1)
+            candidates.Remove(lastMelodyIndex);
+
+        lastMelodyIndex = candidates[Random.Range(0, candidates.Count)];
+        currentMelody = bank[lastMelodyIndex];
+
+        if (logMelodyName)
+            Debug.Log("[ComposerManager] Melody: " + currentMelody.name);
+    }
+
+    private void PlayMelodyNote(int index)
+    {
+        if (musicSound == null || currentMelody == null || currentMelody.notes.Length == 0)
+            return;
+
+        int note = currentMelody.notes[index % currentMelody.notes.Length];
+        musicSound.PlayNote(note);
     }
 
     private void PlayPlayerWrongAnimation()
@@ -348,6 +398,8 @@ public class ComposerManager : MonoBehaviour
         answers.Clear();
         spawnedNumbers.Clear();
         currentIndex = 0;
+
+        PickMelody();
 
         Transform parent = noteContainer.transform;
 

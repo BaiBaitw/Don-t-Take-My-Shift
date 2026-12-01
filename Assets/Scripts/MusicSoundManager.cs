@@ -124,7 +124,7 @@ public class MusicSoundManager : MonoBehaviour
     [Serializable]
     public class ComposerSFX
     {
-        [Tooltip("note1 ~ note10. One is picked at random on each call")]
+        [Tooltip("note1 ~ note10. PlayNote(1) plays note1 ... PlayNote(10) plays note10")]
         public Sound[] note = NewArray(10);
         [Tooltip("errorComposer1, errorComposer2. One is picked at random on each call")]
         public Sound[] errorComposer = NewArray(2);
@@ -475,7 +475,16 @@ public class MusicSoundManager : MonoBehaviour
     public void PlayEnter() => PlaySound(typist.enter);
 
     // Composer
-    public void PlayNote() => PlayRandom(composer.note);
+    /// <summary>Plays note1 ~ note10: PlayNote(1) = note1 ... PlayNote(10) = note10.</summary>
+    public void PlayNote(int number)
+    {
+        if (composer.note == null || number < 1 || number > composer.note.Length)
+        {
+            Debug.LogWarning($"[MusicSoundManager] PlayNote({number}): only 1 ~ 10 is accepted.", this);
+            return;
+        }
+        PlaySound(composer.note[number - 1]);
+    }
     public void PlayErrorComposer() => PlayRandom(composer.errorComposer);
 
     // Factory
