@@ -176,6 +176,19 @@ MonoBehaviour:
       clip: {fileID: 8300000, guid: 1d938103176070a4e9a6b37d018b0b9e, type: 3}
       volume: 1
       offset: 0
+    zoomIn:
+      clip: {fileID: 8300000, guid: 616002d8b3e61e04897fe6a422f8bfdf, type: 3}
+      volume: 1
+      offset: 1
+    zoomOut:
+      clip: {fileID: 8300000, guid: 4188bbcdd19982a45ad11bf7ae39a320, type: 3}
+      volume: 0.2
+      offset: 0
+    crowdFootsteps:
+      clip: {fileID: 8300000, guid: e8288c42646b3df48951e4ff00e70a91, type: 3}
+      volume: 1
+      offset: 0
+    crowdFootstepsCooldown: 20
     robotSlideWalkSound:
       clip: {fileID: 8300000, guid: e7cafb7255146764f8f7b55af233cbea, type: 3}
       volume: 0.5
@@ -226,6 +239,11 @@ MonoBehaviour:
       offset: 0
     enter:
       clip: {fileID: 8300000, guid: b7504cba43b537c42a5e01f282c8a5b9, type: 3}
+      volume: 1
+      offset: 0
+  illustrator:
+    paperFlip:
+      clip: {fileID: 8300000, guid: 9822b236110c3b84db6a93f43701c94c, type: 3}
       volume: 1
       offset: 0
   composer:

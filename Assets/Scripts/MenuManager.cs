@@ -383,6 +383,8 @@ public class MenuManager : MonoBehaviour
     public GameObject musicSoundManager;
     [Tooltip("Method called on musicSoundManager when the IrisBackTransition is spawned")]
     public string irisTransitionSoundMethod = "PlayIrisTransition";
+    [Tooltip("Method called on musicSoundManager when a level is chosen (going into the level). Empty = don't call anything")]
+    public string enterLevelZoomInMethod = "PlayZoomIn";
 
     [Header("Title Screen (first game start only, scene changes don't count)")]
     [Tooltip("Show the logo + press-any-key screen the first time the game starts")]
@@ -1700,6 +1702,7 @@ public class MenuManager : MonoBehaviour
         isLoading = true;
         PlayerPrefs.SetInt(KeyLastLaunched, index);
         PlayerPrefs.Save();
+        CallMusicSoundManager(enterLevelZoomInMethod); // MusicSoundManager.PlayZoomIn()
         if (enableSelectZoom || UseFisheye(index)) StartCoroutine(SelectZoomRoutine(index));
         if (UseFisheye(index))
             PlaySfx(sounds.fisheyeZoomIn, Mathf.Max(0f, loadDelay - selectZoomDuration)); // timed to the zoom start

@@ -44,15 +44,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36fe90fc5d76ece47afe1c84e564e479, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  robotMachineWorking: {fileID: 8300000, guid: 0a619bac3afc8df408398ded8d13571c, type: 3}
+  robotMachineWorking: {fileID: 8300000, guid: e307b99553cbf474891fc2d2f44b1d7f, type: 3}
   audioSource: {fileID: 0}
+  machineMoving: {fileID: 8300000, guid: 39b6850034a69f64ab6422d3b0b0625d, type: 3}
+  machineMovingVolume: 0.469
+  machineMovingCooldown: 20
+  machineMovingSource: {fileID: 0}
   countdownTimer: {fileID: 0}
   robotName: Robot
   matchNameStartsWith: 1
   maxRobotCount: 14
   countInterval: 0.25
   minVolume: 0
-  maxVolume: 0.1
+  maxVolume: 0.5
   volumeCurve:
     serializedVersion: 2
     m_Curve:

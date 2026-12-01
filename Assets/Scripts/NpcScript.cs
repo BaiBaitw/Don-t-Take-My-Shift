@@ -822,6 +822,12 @@ public class NpcScript : MonoBehaviour
 
         hasSwitched = true;
 
+        // Crowd footsteps sound when the switch starts
+        if (MusicSoundManager.Instance != null)
+        {
+            MusicSoundManager.Instance.PlayCrowdFootsteps();
+        }
+
         RobotEntrySide entry = robotEntrySide;
         if (entry == RobotEntrySide.Random)
         {

@@ -43,6 +43,13 @@ public class PlayerDragHandler : MonoBehaviour
     [Tooltip("Camera used to convert the mouse position. Leave empty to use Camera.main.")]
     public Camera targetCamera;
 
+    [Header("Home Position")]
+    [Tooltip("Seconds to wait after the scene starts before saving the player's home position,\n" +
+             "scale and rotation. Use this when another script plays an intro animation\n" +
+             "(e.g. the player dropping in). The player can't be grabbed until then.\n" +
+             "Another script can also call SetHomeToCurrentPosition() to save it right away.")]
+    public float homeCaptureDelay = 2f;
+
     [Header("Grab")]
     [Tooltip("Order in Layer used while the player is grabbed (the Sorting Layer stays the same).")]
     public int grabbedSortingOrder = 10;
@@ -182,6 +189,7 @@ public class PlayerDragHandler : MonoBehaviour
     private Collider2D[] colliders;
     private bool warnedNoCountdown = false;
     private bool gameOverLocked = false;
+    private bool homeCaptured = false;
 
     /// <summary>True while the player is grabbed, falling or walking home.</summary>
     public bool IsBusy => state != DragState.Idle;
@@ -213,9 +221,7 @@ public class PlayerDragHandler : MonoBehaviour
 
     private void Start()
     {
-        homePos = transform.position;
-        baseScale = transform.localScale;
-        baseRotation = transform.localRotation;
+        StartCoroutine(CaptureHomeAfterDelay());
 
         if (countdownBar == null)
         {
@@ -253,6 +259,9 @@ public class PlayerDragHandler : MonoBehaviour
         // Game over takes control of the player
         if (gameOverLocked) return;
 
+        // Wait until the home position has been saved (intro animation finished)
+        if (!homeCaptured) return;
+
         if (state == DragState.Dragging)
         {
             // Release when the mouse is let go, or when the countdown stops
@@ -284,16 +293,41 @@ public class PlayerDragHandler : MonoBehaviour
     public void GameOver()
     {
         gameOverLocked = true;
-        if (state != DragState.Idle || rotationDirty)
+        if (homeCaptured && (state != DragState.Idle || rotationDirty))
         {
             CancelAndSnapHome();
         }
     }
 
-    /// <summary>Use the current position as the new home position.</summary>
+    /// <summary>
+    /// Save the current position, scale and rotation as the home state, and allow grabbing.
+    /// Call this from the intro script when its animation ends, or let Home Capture Delay do it.
+    /// </summary>
     public void SetHomeToCurrentPosition()
     {
+        if (state != DragState.Idle) return;
+
         homePos = transform.position;
+        baseScale = transform.localScale;
+        baseRotation = transform.localRotation;
+        homeCaptured = true;
+    }
+
+    /// <summary>True once the home position has been saved.</summary>
+    public bool HomeCaptured => homeCaptured;
+
+    private IEnumerator CaptureHomeAfterDelay()
+    {
+        if (homeCaptureDelay > 0f)
+        {
+            yield return new WaitForSeconds(homeCaptureDelay);
+        }
+
+        // Skip if another script already saved it
+        if (!homeCaptured)
+        {
+            SetHomeToCurrentPosition();
+        }
     }
 
     // ======================================================================
@@ -724,7 +758,7 @@ public class PlayerDragHandler : MonoBehaviour
     {
         if (!showGizmos) return;
 
-        Vector3 home = Application.isPlaying ? homePos : transform.position;
+        Vector3 home = (Application.isPlaying && homeCaptured) ? homePos : transform.position;
 
         // Home position (magenta cross)
         Gizmos.color = Color.magenta;

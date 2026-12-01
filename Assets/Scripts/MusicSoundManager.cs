@@ -83,6 +83,11 @@ public class MusicSoundManager : MonoBehaviour
         public Sound playerCryHard = new Sound();
         public Sound playerDrop = new Sound();
         public Sound metalDrop = new Sound();
+        public Sound zoomIn = new Sound();
+        public Sound zoomOut = new Sound();
+        public Sound crowdFootsteps = new Sound();
+        [Tooltip("crowdFootsteps can only be played once within this many seconds. Calls during the cooldown are ignored")]
+        public float crowdFootstepsCooldown = 20f;
         public Sound robotSlideWalkSound = new Sound();
         public Sound irisTransition = new Sound();
     }
@@ -120,6 +125,12 @@ public class MusicSoundManager : MonoBehaviour
         [Tooltip("type1 ~ type3. One is picked at random on each call")]
         public Sound[] type = NewArray(3);
         public Sound enter = new Sound();
+    }
+
+    [Serializable]
+    public class IllustratorSFX
+    {
+        public Sound paperFlip = new Sound();
     }
 
     [Serializable]
@@ -245,6 +256,9 @@ public class MusicSoundManager : MonoBehaviour
     [Header("Typist SFX")]
     [SerializeField] private TypistSFX typist = new TypistSFX();
 
+    [Header("Illustrator SFX")]
+    [SerializeField] private IllustratorSFX illustrator = new IllustratorSFX();
+
     [Header("Composer SFX")]
     [SerializeField] private ComposerSFX composer = new ComposerSFX();
 
@@ -308,6 +322,7 @@ public class MusicSoundManager : MonoBehaviour
     private readonly List<AudioSource> sfxPool = new List<AudioSource>();
     private int sfxNext;
     private readonly Dictionary<Sound[], int> lastRandom = new Dictionary<Sound[], int>();
+    private float lastCrowdFootstepsTime = float.NegativeInfinity;
 
     private Component watchTarget;              // GameManager or SupermanGameManager
     private MemberInfo mIsGameOver, mIsLeaving, mStageCount, mFadeTime;
@@ -469,12 +484,29 @@ public class MusicSoundManager : MonoBehaviour
     public void PlayPlayerCryHard() => PlaySound(common.playerCryHard);
     public void PlayPlayerDrop() => PlaySound(common.playerDrop);
     public void PlayMetalDrop() => PlaySound(common.metalDrop);
+    public void PlayZoomIn() => PlaySound(common.zoomIn);
+    public void PlayZoomOut() => PlaySound(common.zoomOut);
+
+    /// <summary>True when crowdFootsteps is off cooldown and can be played now.</summary>
+    public bool CanPlayCrowdFootsteps =>
+        Time.unscaledTime - lastCrowdFootstepsTime >= common.crowdFootstepsCooldown;
+
+    /// <summary>Plays crowdFootsteps. Ignored if it was played less than crowdFootstepsCooldown (20 s) ago.</summary>
+    public void PlayCrowdFootsteps()
+    {
+        if (!common.crowdFootsteps.HasClip || !CanPlayCrowdFootsteps) return;
+        lastCrowdFootstepsTime = Time.unscaledTime;
+        PlaySound(common.crowdFootsteps);
+    }
     public void PlayRobotSlideWalk() => PlaySound(common.robotSlideWalkSound);
     public void PlayIrisTransition() => PlaySound(common.irisTransition);
 
     // Typist
     public void PlayType() => PlayRandom(typist.type);
     public void PlayEnter() => PlaySound(typist.enter);
+
+    // Illustrator
+    public void PlayPaperFlip() => PlaySound(illustrator.paperFlip);
 
     // Composer
     /// <summary>Plays note1 ~ note10: PlayNote(1) = note1 ... PlayNote(10) = note10.</summary>

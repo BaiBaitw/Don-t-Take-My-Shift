@@ -651,6 +651,7 @@ MonoBehaviour:
   irisBackTransitionOnGameStart: 0
   musicSoundManager: {fileID: 495624430}
   irisTransitionSoundMethod: PlayIrisTransition
+  enterLevelSoundMethod: PlayZoomOut
   enableTitleScreen: 1
   logo: {fileID: 1291092139}
   pressAny: {fileID: 1231260274}
@@ -2942,6 +2943,10 @@ PrefabInstance:
     - target: {fileID: 8278603635286862609, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
       propertyPath: currentLevelMusic
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8278603635286862609, guid: 7578999cf8296524b8cf3c17333a44c6, type: 3}
+      propertyPath: common.zoomOut.volume
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

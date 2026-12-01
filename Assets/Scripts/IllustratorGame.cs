@@ -319,6 +319,7 @@ public class IllustratorGame : MonoBehaviour
             drawing = false;
             UpdateVisuals();
             onCompleted.Invoke();
+            if (MusicSoundManager.Instance != null) MusicSoundManager.Instance.PlayPaperFlip();
             if (gm != null) gm.CompleteCurrentStage();
 
             // When GameManager says the game is finished, keep showing this drawing

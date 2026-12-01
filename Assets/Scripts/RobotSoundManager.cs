@@ -7,6 +7,7 @@ using UnityEngine;
 ///     false -> pauses it (resumes from the same position next time)
 /// - Counts the "Robot" objects in the scene (spawned ones are usually named "Robot(Clone)").
 ///   The more robots, the louder: 0 robots = minVolume, maxRobotCount (14) robots = maxVolume.
+/// - PlayMachineMoving(): plays machineMoving once; repeated calls within 20 seconds are ignored.
 /// </summary>
 public class RobotSoundManager : MonoBehaviour
 {
@@ -19,6 +20,22 @@ public class RobotSoundManager : MonoBehaviour
 
     [Tooltip("Created automatically if left empty.")]
     [SerializeField] private AudioSource audioSource;
+
+    // ------------------------------------------------------------------
+    // Machine Moving (one-shot with cooldown)
+    // ------------------------------------------------------------------
+    [Header("Machine Moving")]
+    [Tooltip("machineMoving clip. Call PlayMachineMoving() to play it.")]
+    [SerializeField] private AudioClip machineMoving;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float machineMovingVolume = 1f;
+
+    [Tooltip("After playing, further calls are ignored for this many seconds.")]
+    [SerializeField] private float machineMovingCooldown = 20f;
+
+    [Tooltip("Created automatically if left empty.")]
+    [SerializeField] private AudioSource machineMovingSource;
 
     // ------------------------------------------------------------------
     // Countdown Timer
@@ -68,6 +85,7 @@ public class RobotSoundManager : MonoBehaviour
     private float countTimer;
     private bool hasStarted;   // has Play() been called at least once
     private bool isPaused;
+    private float lastMachineMovingTime = float.NegativeInfinity;
 
     /// <summary>Current number of robots in the scene.</summary>
     public int RobotCount => currentRobotCount;
@@ -84,6 +102,11 @@ public class RobotSoundManager : MonoBehaviour
         audioSource.spatialBlend = 0f; // 2D sound
         audioSource.clip = robotMachineWorking;
         audioSource.volume = minVolume;
+
+        if (machineMovingSource == null) machineMovingSource = gameObject.AddComponent<AudioSource>();
+        machineMovingSource.playOnAwake = false;
+        machineMovingSource.loop = false;
+        machineMovingSource.spatialBlend = 0f; // 2D sound
 
         if (countdownTimer != null)
             countdownBar = countdownTimer.GetComponent<CountdownBar>();
@@ -153,6 +176,32 @@ public class RobotSoundManager : MonoBehaviour
         isPaused = false;
     }
 
+    /// <summary>
+    /// Plays machineMoving once. Calls within machineMovingCooldown seconds (default 20)
+    /// of the last play are ignored, so repeated calls only play it once.
+    /// Returns true if it actually played.
+    /// </summary>
+    public bool PlayMachineMoving()
+    {
+        if (machineMoving == null)
+        {
+            Debug.LogWarning("[RobotSoundManager] No AudioClip assigned to machineMoving.", this);
+            return false;
+        }
+
+        if (Time.time - lastMachineMovingTime < machineMovingCooldown) return false; // still cooling down
+
+        lastMachineMovingTime = Time.time;
+        machineMovingSource.PlayOneShot(machineMoving, machineMovingVolume);
+        return true;
+    }
+
+    /// <summary>True while machineMoving is cooling down (calls are being ignored).</summary>
+    public bool IsMachineMovingOnCooldown => Time.time - lastMachineMovingTime < machineMovingCooldown;
+
+    /// <summary>Clears the cooldown so the next PlayMachineMoving() call plays immediately.</summary>
+    public void ResetMachineMovingCooldown() => lastMachineMovingTime = float.NegativeInfinity;
+
     #endregion
 
     // ==================================================================
@@ -191,6 +240,14 @@ public class RobotSoundManager : MonoBehaviour
             ? target
             : Mathf.MoveTowards(audioSource.volume, target, volumeChangeSpeed * Time.deltaTime);
     }
+
+    #endregion
+
+    // ==================================================================
+    #region Testing (component context menu, Play Mode only)
+
+    [ContextMenu("Test/Play Machine Moving")] private void TestMachineMoving() => PlayMachineMoving();
+    [ContextMenu("Test/Reset Machine Moving CD")] private void TestResetCooldown() => ResetMachineMovingCooldown();
 
     #endregion
 }

@@ -32,7 +32,7 @@ public class IntroCutscene : MonoBehaviour
     [Tooltip("Game UI (RectTransform). Placed below its normal position when the scene loads")]
     [SerializeField] private RectTransform gameUI;
 
-    [Tooltip("GameObject with the MusicSoundManager script. PlayPlayerDrop() is called when the Player starts falling")]
+    [Tooltip("GameObject with the MusicSoundManager script. PlayZoomOut() is called when the intro starts, PlayPlayerDrop() when the Player starts falling")]
     [SerializeField] private GameObject musicSoundManager;
 
     [Tooltip("Play the cutscene automatically when the scene loads. If off, call PlayIntro() from another script")]
@@ -156,6 +156,7 @@ public class IntroCutscene : MonoBehaviour
     private Vector3 playerScale;
     private Rigidbody2D playerRb;
     private bool playerRbWasSimulated;
+    private PlayerDragHandler playerDragHandler;
 
     private RectTransform letterboxRoot;
     private RectTransform topBar;
@@ -190,6 +191,12 @@ public class IntroCutscene : MonoBehaviour
             playerLandPos = player.position;
             playerScale = player.localScale;
             playerRb = player.GetComponent<Rigidbody2D>();
+            playerDragHandler = player.GetComponent<PlayerDragHandler>();
+
+            if (playerDragHandler == null)
+            {
+                Debug.LogWarning("[IntroCutscene] Player has no PlayerDragHandler; SetHomeToCurrentPosition() will not be called after landing.");
+            }
         }
 
         // Boss stays hidden until the camera reaches it
@@ -315,6 +322,12 @@ public class IntroCutscene : MonoBehaviour
 
     private IEnumerator IntroRoutine()
     {
+        // Opening sound: played the moment the intro starts
+        if (musicSoundManager != null)
+        {
+            musicSoundManager.SendMessage("PlayZoomOut", SendMessageOptions.RequireReceiver);
+        }
+
         // 0. Opening zoom-out: zoomed-in first shot -> close-up on the Player's start position
         if (enableOpeningZoomOut && targetCamera != null)
         {
@@ -391,7 +404,11 @@ public class IntroCutscene : MonoBehaviour
         }
     }
 
-    /// <summary>Snap the Player onto its start position and give physics back</summary>
+    /// <summary>
+    /// Snap the Player onto its start position, give physics back,
+    /// and tell PlayerDragHandler that this is the Player's home position.
+    /// Runs once per drop: after a normal landing, or when CameraBackToDefault() skips the fall.
+    /// </summary>
     private void FinishPlayerLanding()
     {
         if (player == null || !playerInAir) return;
@@ -404,6 +421,12 @@ public class IntroCutscene : MonoBehaviour
             playerRb.simulated = playerRbWasSimulated;
         }
         playerInAir = false;
+
+        // Landing finished: set the drag "home" to where the Player is now
+        if (playerDragHandler != null)
+        {
+            playerDragHandler.SetHomeToCurrentPosition();
+        }
     }
 
     private void PlayLandingEffect()

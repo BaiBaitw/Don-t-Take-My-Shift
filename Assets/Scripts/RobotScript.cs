@@ -18,6 +18,7 @@ using UnityEngine.InputSystem;
 ///     * Order in Layer = Drag Sorting Order while held, restored on landing
 /// - Can only be grabbed after NpcScript has walked it in and called StopWalking().
 ///   The position where it stopped (including its height) is its original position.
+/// - When spawned, calls RobotSoundManager.PlayMachineMoving() (found on the "RobotSoundManager" object).
 /// Needs a Collider2D on this object or a child, so it can be clicked.
 /// </summary>
 public class RobotScript : MonoBehaviour
@@ -27,6 +28,13 @@ public class RobotScript : MonoBehaviour
     [Header("Scene Objects")]
     [Tooltip("Name of the scene object with SupermanGameManager. If it exists, Work follows CountdownBar.IsActive")]
     public string supermanManagerName = "SupermanManager";
+
+    [Tooltip("RobotSoundManager that plays the machine-moving sound when this robot is spawned. " +
+             "If empty, it is found on the RobotSoundManager object at start.")]
+    public RobotSoundManager robotSoundManager;
+
+    [Tooltip("Name of the scene object that has the RobotSoundManager script.")]
+    public string robotSoundManagerName = "RobotSoundManager";
 
     [Header("Drag Settings")]
     [Tooltip("Allow the player to grab this robot with the left mouse button (only while the countdown is running).\n" +
@@ -196,6 +204,15 @@ public class RobotScript : MonoBehaviour
 
         FindCountdownBar();
 
+        // Find the RobotSoundManager for the spawn sound
+        if (robotSoundManager == null)
+        {
+            GameObject robotSoundObj = GameObject.Find(robotSoundManagerName);
+            if (robotSoundObj != null) robotSoundManager = robotSoundObj.GetComponent<RobotSoundManager>();
+            if (robotSoundManager == null)
+                Debug.LogWarning($"[{name}] RobotScript: no RobotSoundManager found on '{robotSoundManagerName}'. Spawn sound is disabled.", this);
+        }
+
         if (enableDrag && musicSoundManager == null)
         {
             GameObject soundObj = GameObject.Find(musicSoundManagerName);
@@ -226,6 +243,15 @@ public class RobotScript : MonoBehaviour
         SaveHome();
 
         SaveOriginalSorting();
+    }
+
+    private void Start()
+    {
+        // Robot spawned: play the machine-moving sound (once, not again when a level is switched back on)
+        if (robotSoundManager != null)
+        {
+            robotSoundManager.PlayMachineMoving();
+        }
     }
 
     private void OnEnable()
