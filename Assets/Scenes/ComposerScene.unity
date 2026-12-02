@@ -6352,6 +6352,7 @@ MonoBehaviour:
   musicSoundManager: {fileID: 0}
   musicSoundManagerName: MusicSoundManager
   targetCamera: {fileID: 0}
+  homeCaptureDelay: 2
   grabbedSortingOrder: 10
   keepGrabOffset: 1
   releaseBelowTolerance: 0.5
@@ -12913,7 +12914,7 @@ PrefabInstance:
       objectReference: {fileID: 352225212}
     - target: {fileID: 3838081984079701929, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
       propertyPath: totalCounts
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3838081984079701929, guid: ce44e950cfa26d941be3d02bd6f0437c, type: 3}
       propertyPath: timerManager

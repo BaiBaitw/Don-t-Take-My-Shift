@@ -1205,8 +1205,8 @@ MonoBehaviour:
   useRealPhoneFormats: 1
   dashChance: 0.7
   starCodeChance: 0.25
-  minDigitsIncrease: 2
-  maxDigitsIncrease: 2
+  minDigitsIncrease: 1
+  maxDigitsIncrease: 1
   digitsLimit: 0
   resetProgressOnMistake: 1
   disableButtonsOnStop: 0
@@ -7326,6 +7326,7 @@ MonoBehaviour:
   musicSoundManager: {fileID: 0}
   musicSoundManagerName: MusicSoundManager
   targetCamera: {fileID: 0}
+  homeCaptureDelay: 2
   grabbedSortingOrder: 10
   keepGrabOffset: 1
   releaseBelowTolerance: 0.5

@@ -5279,7 +5279,7 @@ MonoBehaviour:
   minLength: 5
   maxLength: 10
   phraseProbability: 1
-  difficultyStep: 3
+  difficultyStep: 2
   uncompletedAlpha: 0.5
   spacePlaceholder: 105
   normalCursor: {fileID: 1426638244}
@@ -6302,6 +6302,7 @@ MonoBehaviour:
   musicSoundManager: {fileID: 0}
   musicSoundManagerName: MusicSoundManager
   targetCamera: {fileID: 0}
+  homeCaptureDelay: 2
   grabbedSortingOrder: 10
   keepGrabOffset: 1
   releaseBelowTolerance: 0.5
